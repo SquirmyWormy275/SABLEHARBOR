@@ -1,0 +1,33 @@
+{
+  "source_repository": "SquirmyWormy275/SABLEHARBOR-ALEXANDRIA-CONTROL",
+  "source_commit": "a102c75c3914cb30fd3c5ee070c6d8e4af9ddcaa",
+  "files": [
+    {
+      "path": "alexandria_workbench/company_paths/engine.py",
+      "sha256": "2a9cd0ee240a00adf5e99541a842808cdd25e20190f74d5455523c092706f70d",
+      "reuse": "Directly reused owned executable kernel; no packaged private data"
+    },
+    {
+      "path": "alexandria_workbench/company_paths/ledger.py",
+      "sha256": "d0a39d7c5a71091261d8ab6cb8d9321314fc11c0326ba07caccc59c117b63954",
+      "reuse": "Directly reused owned executable kernel; no packaged private data"
+    },
+    {
+      "path": "alexandria_workbench/company_paths/schema.py",
+      "sha256": "f0237eb8e8971bc5bb4ee3da98a8f94810b7f3b2b6ab5e0c9ec3fd2d5264d612",
+      "reuse": "Directly reused owned executable kernel; no packaged private data"
+    }
+  ],
+  "excluded": [
+    "private scenario/calibration JSON",
+    "private service and artifact presentation",
+    "evaluator keys and private owner handovers"
+  ],
+  "boundary": "Open executable mechanism, privately authored inputs remain private.",
+  "post_extraction_changes": [
+    "schema.py also accepts the explicitly synthetic public SCENARIO_COMPANY_PATH classification; original private classification remains accepted.",
+    "engine.tick accepts an optional skip_operating_lines set so the unified bridge can replace exactly mapped plan-driver flows with actual operational journals without double counting. The default empty set preserves original kernel behavior.",
+    "Original hashes above identify the retained source revision, not the modified extracted files. RL checkpoint bindings hash the current executing kernel files.",
+    "Formatting and safe lint fixes follow public package style; private regression tests exercise the retained kernel behavior. Original provenance hashes remain distinct from current execution hashes."
+  ]
+}
