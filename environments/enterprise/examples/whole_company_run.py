@@ -11,7 +11,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--periods", type=int, default=3)
-    parser.add_argument("--split", choices=("train", "validation", "test", "stress"), default="test")
+    parser.add_argument(
+        "--split", choices=("train", "validation", "test", "stress"), default="test"
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     world = WholeCompanyWorld(args.seed, args.split, args.periods)
