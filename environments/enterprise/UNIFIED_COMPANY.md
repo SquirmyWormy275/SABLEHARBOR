@@ -1,0 +1,100 @@
+# Operating and strategic decisions in one episode
+
+The unified environment connects seven operating businesses to the existing Company Paths
+engine. Its purpose is to test decisions with shared financial consequences. A capital
+payment changes the cash available to later operations; operating journals change the
+company balances used by financing, covenants and subsequent decisions.
+
+This implementation uses the existing declared-rule engine. It does not create new voting
+thresholds, board seats, legal authority, personalities or unmeasured causal responses.
+Public examples are newly authored **SCENARIO** inputs. They are not company history,
+forecasts or evidence that a proposal is economically attractive.
+
+## Start with a replayable example
+
+```bash
+python -m pip install './environments/enterprise[strategic,gym,server]'
+sable-unified example --output unified-input.json
+sable-unified run --input unified-input.json --periods 4 --output unified-trace.json
+sable-unified replay --input unified-input.json --trace unified-trace.json
+sable-unified train --input unified-input.json --periods 3 --episodes 20 --output unified-policy.json
+sable-unified evaluate --input unified-input.json --periods 3 --policy qlearning --checkpoint unified-policy.json --episodes 10
+```
+
+The example includes one authored capital proposal. The reference policy preserves capital
+and schedules operations; it does not select the proposal. To choose proposals interactively,
+use `strategic.unified.Episode`, inspect `available_actions`, and pass an action to `step`.
+Actions are identified by `sable-unified catalog`. Each proposal may be chosen once in its
+authored month. `Begin monthly operations` ends that month's strategic decision phase.
+
+For the strategic engine by itself, use `sable-strategic example`, `run`, `train`, `evaluate`
+and `replay`. It accepts authored A1–A10 proposals: executive changes, line opening/closure,
+capital projects, financing, reserve revisions, director changes, audit/control remediation
+and related-party terms, as implemented by the original engine. Existing scenarios may
+include exogenous shocks. The action catalog contains supplied proposals; it does not invent
+a proposal for every supported action type.
+
+## Shared state and accounting
+
+An input includes `scenario`, authored `forks` and an explicit `integration` contract.
+All seven businesses map one-to-one to their strategic line and original legal owner.
+Operating integer cents convert exactly to strategic USD. The monthly order is authored
+decisions, operating batch, strategic close; the adapter makes no claim about intramonth
+daily scheduling.
+
+Operating journals replace the mapped strategic plan flows. They are never added on top
+of the same projected revenue and expense. Each imported row retains its source hash.
+Strategic debt, capital projects, litigation, depreciation and unmapped line drivers retain
+the original schedules. At-cost ARU/RWH internal transfers eliminate in consolidation.
+Operating receivables, payables, deferred revenue, host obligations and inventory have
+separate subledger accounts; native strategic AR/AP retain their own settlement schedules.
+
+Every completed month feeds strategic cash back to each operating legal book through an
+explicit control transfer. That offset is a subledger control balance, not a claim of new
+equity issuance. Success requires operating controls, strategic invariants, all mapped
+subledger balances and cash to reconcile, no failed covenants, and no unpaid due operating
+obligations. Negative strategic cash produces a failed episode with a reason.
+
+Authored revenue factors and wind-down fractions adjust the associated contract fees.
+Closure or divestment holds new business while preserving prior claims, inventory, deferred
+service and host obligations. Existing paid positions and contractual support costs remain;
+no layoffs or productivity changes are inferred. Explicit additional strategic costs post
+at their authored amounts. New A3 business lines retain their authored strategic drivers,
+since the adapter does not invent a detailed operating workflow for a new industry.
+
+Opening noncash operating balances require explicit carryforward records and are currently
+rejected. Imported aggregate workforce or intercompany drivers are rejected where they
+would duplicate the operating model. This prevents a plausible-looking report from
+silently mixing incompatible company editions.
+
+## Information, learning and evidence
+
+Checkpoints bind the exact authored input, engine files, integration contract, action set,
+horizon and evaluator. Resuming preserves the training seed and completed episode count.
+Replay executes every action again and compares the complete export. A checkpoint from a
+different scenario or modified engine is rejected.
+
+The learner is tabular Q-learning with reference-guided exploration during training. Learned
+evaluation uses the Q table and released state; it does not invoke the reference policy.
+Operating seeds vary new synthetic evidence and amounts. Strategic split names do not
+manufacture unseen economics: the authored strategic scenario is the same population.
+Use learned-versus-random returns, output, failures and unseen-state counts alongside
+completion. A high completion rate alone does not establish that learning improved decisions.
+
+The liquidity component is an explicit evaluation objective. Avoiding investment can score
+well under it; this is not investment advice, profit optimality or general managerial skill.
+The environment does not train a language model or demonstrate transfer to a real company.
+
+## Sources and product boundaries
+
+- [Operating source audit](WHOLE_COMPANY_SOURCE_AUDIT.json): existing operational mechanisms
+  and governing records, pinned by path and hash.
+- [Strategic lineage](src/sable_harbor_env/strategic/SOURCE_LINEAGE.json): the original engine
+  extraction, private/public boundary and default-behavior preservation.
+- [Operating guide](WHOLE_COMPANY.md): the businesses, evidence, actions and accounting.
+- [Architecture](ARCHITECTURE.md): independent public software and private commercial Control.
+
+Public software includes the reusable engine and new example inputs. Private Company Paths
+calibration, authored scenarios and evaluator material stay in Alexandria. Its existing Team
+experiments UI queues all supported environment families and stores policies, reports and
+private inputs under workspace authority. The public CLI works without Alexandria.
