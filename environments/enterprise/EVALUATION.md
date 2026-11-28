@@ -1,11 +1,217 @@
 # Evaluation and release evidence
 
+## Shared strategic and operating benchmark
+
+The [four-month shared-company results](results/unified-company-v1.json) include
+the authored capital payment's cash consequence. **The small learned baseline is
+not successful at this task: standard success is 0–20% and stress success is
+0–20%, below masked random's 60%/70% and the reference scheduler's 100%/100%.**
+A working simulator and training interface do not establish a capable learned
+company operator.
+
+Three training seeds (0, 17, 42) receive 40 episodes each, with 25% reference
+exploration and a mixed train/stress curriculum. Every policy evaluates the same
+ten operating seeds 5000–5009 in each split. The native policy named `random`
+samples available actions and is therefore labeled **masked random** here.
+Learned evaluation never falls back to the reference scheduler.
+
+### Four months: capital payment included
+
+The public scenario starts June 30. Its August 20 capital proposal accrues a
+2,000-USD project cost in September, with payment one month later in October.
+Four monthly periods (July–October) are required to include that payment. The
+scenario, proposal terms and source mechanisms are unchanged between the
+three-month and four-month experiments; each horizon trains a separate policy.
+
+| Policy | Standard success | Stress success | Standard mean return | Stress mean return |
+|---|---:|---:|---:|---:|
+| Q-learning, seed 0 | 10% | 0% | 3.623 | 2.828 |
+| Q-learning, seed 17 | 0% | 0% | 3.387 | 2.518 |
+| Q-learning, seed 42 | 20% | 20% | 3.888 | 2.766 |
+| Reference | 100% | 100% | 8.254 | 7.064 |
+| Masked random (`random`) | 60% | 70% | 5.400 | 4.759 |
+| Wait | 0% | 0% | -3.800 | -3.800 |
+
+In standard evaluation, learned seeds 0/17/42 fail 9/10/8 episodes respectively,
+all because strategic obligations exhaust SHI cash. In stress evaluation they
+fail 10/10/8: the first two seeds fail only on SHI cash, while seed 42 has seven
+cash failures and one operating action-budget failure. Masked random has four
+standard and three stress cash failures. Wait exhausts the operating budget in
+every episode. All policies have zero invalid commands; choosing a currently
+valid action can still produce an insolvent later outcome.
+
+Learned mean consolidated cash is 4,037–4,431 synthetic USD standard and
+4,023–4,627 stress, versus masked random's 5,235/5,421 and reference's 6,084/6,054.
+Positive consolidated cash can coexist with an exhausted legal book; this model
+does not automatically move cash between legal entities. Positive cumulative
+reward can also accompany failure, so read success and failure reasons alongside
+return. The supplied objective is liquidity preservation over a finite horizon,
+not investment value; it does not value unmodeled future benefits of the project.
+
+### Retained three-month comparison
+
+The earlier [three-month results](results/unified-company-v1-three-month.json)
+end in September, before the capital cash payment. Their high completion rates
+must not be described as successful handling of that delayed payment. Even at
+this shorter horizon, every learned seed earns less return than masked random
+and the reference scheduler:
+
+| Policy | Standard success | Stress success | Standard mean return | Stress mean return |
+|---|---:|---:|---:|---:|
+| Q-learning, seed 0 | 100% | 100% | 4.368 | 3.894 |
+| Q-learning, seed 17 | 100% | 100% | 4.386 | 3.666 |
+| Q-learning, seed 42 | 100% | 90% | 4.520 | 3.316 |
+| Reference | 100% | 100% | 6.414 | 5.512 |
+| Masked random (`random`) | 100% | 100% | 4.904 | 4.242 |
+| Wait | 0% | 0% | -3.800 | -3.800 |
+
+Seed 42's one stress failure exhausts the operating action budget. The other
+learned and reference/masked-random runs complete; wait fails all cases. Every
+policy has zero invalid commands. Learned mean closing cash is 6,045.66–6,052.95
+USD standard and 6,033.15–6,037.72 stress; masked random has 6,050.00/6,032.80 and
+reference 6,085.04/6,055.88. These metrics retain their own horizon and reward
+contract; compare policies within a table rather than ranking rewards across
+horizons or against the standalone operating environment.
+
+### Reproduction and limits
+
+Both reports retain failure messages, mean cash, invalid-command counts, Wilson
+95% intervals, checkpoint and trace-set hashes, exact input binding and hashes for
+11 source modules. A 10/10 result has an interval of approximately 72.2–100%; a
+9/10 result has 59.6–98.2%. Ten shared scenarios per split and three training seeds
+provide a small engineering experiment, not statistical proof of superiority.
+Operating seeds are held out; the strategic input and declared proposal terms are
+the same public authored scenario during training and evaluation. There is no
+claim of strategic generalization or enterprise transfer.
+
+The four-month run retained 2,540–2,753 learned states and took 39.778 seconds;
+the three-month run retained 1,911–2,054 states and took 28.411 seconds on the
+author's machine with Python 3.12.14. These are observed runtimes. Source guards
+reject results if the implementation changes during a run.
+
+```bash
+python environments/enterprise/examples/unified_company_benchmark.py \
+  --episodes 40 --evaluation-episodes 10 --periods 4 \
+  --output /tmp/unified-company-v1.json
+python environments/enterprise/examples/unified_company_benchmark.py \
+  --episodes 40 --evaluation-episodes 10 --periods 3 \
+  --output /tmp/unified-company-v1-three-month.json
+```
+
+See the [shared-company guide](UNIFIED_COMPANY.md) for the actual ledger bridge,
+Gymnasium interface, source contract and rejected unsupported integrations.
+
+## Seven-business operating benchmark (v2)
+
+[Whole-company-v2 results](results/whole-company-v2.json) evaluate the persistent
+seven-business operating world over three months. Three Q-learning checkpoints
+(seeds 0, 17 and 42) each receive 400 training episodes. Each learned policy and
+four baselines use the same 30 standard and 30 stress episodes, seeds 5000–5029.
+The training curriculum includes stress mechanisms and 25% reference-policy
+exploration. Evaluation has no reference fallback. Both Q-learning and
+`masked_random` receive the same public precondition mask.
+
+**Success saturates at 30/30 for every learned policy, the reference scheduler and
+masked random in both populations.** This establishes supported completion for
+these cases; it cannot rank those policies. Completion accepts supported holds and
+requires all months closed, invariants maintained and no due obligations unpaid.
+Output and return expose differences that the success measure misses.
+
+“Business output” below is the equal-weight mean of seven output rates: accepted
+outputs recorded in closed months divided by 30 episodes × 3 requested months.
+It does not count a hold as output or weight businesses by economic value. Return
+is the declared training reward, not profit. Steps count the full episode.
+
+### Standard operating results
+
+| Policy | Success | Mean return | Business output | Mean steps |
+|---|---:|---:|---:|---:|
+| Q-learning, seed 0 | 100% | 4.430 | 49.8% | 88.5 |
+| Q-learning, seed 17 | 100% | 4.749 | 59.4% | 90.4 |
+| Q-learning, seed 42 | 100% | 4.485 | 52.1% | 90.9 |
+| Reference | 100% | 5.408 | 80.3% | 98.7 |
+| Masked random | 100% | 3.953 | 46.2% | 123.2 |
+| Random | 0% | -13.100 | 0.0% | 80.0 |
+| Wait | 0% | -2.800 | 0.0% | 80.0 |
+
+### Stress operating results
+
+| Policy | Success | Mean return | Business output | Mean steps |
+|---|---:|---:|---:|---:|
+| Q-learning, seed 0 | 100% | 3.887 | 37.3% | 98.4 |
+| Q-learning, seed 17 | 100% | 4.061 | 43.0% | 101.2 |
+| Q-learning, seed 42 | 100% | 3.930 | 39.0% | 100.3 |
+| Reference | 100% | 4.633 | 61.4% | 109.3 |
+| Masked random | 100% | 3.420 | 33.7% | 132.0 |
+| Random | 0% | -13.183 | 0.0% | 80.0 |
+| Wait | 0% | -2.800 | 0.0% | 80.0 |
+
+Learned policies earn more return and finish sooner than masked random, but all
+three earn less return and produce less output than the reference scheduler.
+The learned policy therefore improves on masked random without matching the
+handwritten scheduler. The improvement is not uniform across businesses:
+
+| Business | Learned standard, seed range | Masked standard | Reference standard | Learned stress, seed range | Masked stress | Reference stress |
+|---|---:|---:|---:|---:|---:|---:|
+| Foundry Field | 22.2%–42.2% | 18.9% | 80.0% | 26.7%–40.0% | 17.8% | 84.4% |
+| Atlas Meridian | 82.2% | 82.2% | 82.2% | 65.6% | 65.6% | 65.6% |
+| Willow | 32.2%–53.3% | 5.6% | 98.9% | 26.7%–45.6% | 7.8% | 87.8% |
+| Project Cradle | 24.4%–40.0% | 42.2% | 80.0% | 16.7%–25.6% | 27.8% | 48.9% |
+| Pale Sun | 84.4% | 84.4% | 84.4% | 54.4% | 54.4% | 54.4% |
+| American Resource Utility | 81.1% | 81.1% | 81.1% | 60.0% | 60.0% | 60.0% |
+| Advisory | 22.2%–32.2% | 8.9% | 55.6% | 10.0%–15.6% | 2.2% | 28.9% |
+
+All learned seeds produce less Cradle output than masked random. Atlas, Pale Sun
+and ARU output rates are identical across learned, reference and masked-random
+policies on these populations, so these results provide no evidence of learned
+advantage on those lines. All three policy families resolve every business-month,
+including holds. Random and wait close no months; their reported closed-month
+output and resolution rates are zero.
+
+The learned policies encounter 25–58 unseen decision states per 30 standard
+episodes and 33–59 per stress batch. They, reference and masked random make no
+invalid actions. Unmasked random makes 2,212 standard and 2,228 stress invalid
+actions; wait makes none. No evaluated policy violates the recorded invariants.
+Maintaining invariants while failing to finish is an expected safe failure mode.
+
+Mean closing cash is 306,091–307,087 synthetic cents for learned standard runs,
+versus 305,968 for masked random and 309,116 for reference. Stress values are
+304,349–304,995, 303,992 and 306,548 respectively. Cash alone does not establish
+profit: receivables, unpaid future obligations, costs and deferred revenue also
+matter. Full economic state remains available through episode exports.
+
+Each 30/30 result has a Wilson 95% interval of approximately 88.6–100%; each 0/30
+result has an interval of 0–11.4%. These are episode intervals for each policy.
+The three checkpoints share evaluation populations and must not be pooled as
+independent test datasets. This small public benchmark does not establish
+statistical significance, learning without demonstrations, hidden-test novelty,
+language understanding or transfer to enterprise operations. It does not evaluate
+the separate shared strategic/operating adapter.
+
+The retained JSON includes all reported metrics, per-business resolutions and
+outputs, checkpoint and trace-set hashes, source hashes and Python version. The
+run took 45.32 seconds on the author's machine using Python 3.12.14; this is a
+single observed runtime, not a hardware-independent throughput claim. Reproduce:
+
+```bash
+python environments/enterprise/examples/whole_company_benchmark.py \
+  --episodes 400 --evaluation-episodes 30 --periods 3 \
+  --output /tmp/whole-company-v2.json
+```
+
+The [operating guide](WHOLE_COMPANY.md) maps choices to source mechanisms, explains
+the reward and grade, and lists synthetic assumptions. Changes to those mechanics
+or reward semantics require a new matched benchmark; the older results below do
+not cover the expanded world.
+
+## Retained five-workflow benchmark (v1)
+
 The company benchmark measures evidence acquisition, workflow ordering, controlled
 exceptions and close behavior in five linked symbolic tasks. It does not measure
 language comprehension, professional accounting assurance or enterprise transfer.
 Task objectives and alternatives are specified in [TASKS.md](TASKS.md).
 
-## Learning protocol
+### Learning protocol
 
 The learner is tabular Q-learning (learning rate 0.2, discount 0.99). Training mixes
 public train/stress scenarios and uses 25% reference-policy exploration episodes;

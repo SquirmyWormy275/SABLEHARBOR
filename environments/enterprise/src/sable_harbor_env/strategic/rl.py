@@ -350,7 +350,10 @@ def validate_checkpoint(value, state):
                 and len(key) <= 2000
                 and isinstance(row, list)
                 and len(row) == len(candidates) + 1
-                and all(type(x) in (int, float) and math.isfinite(float(x)) for x in row)
+                and all(
+                    type(x) in (int, float) and abs(x) <= 1e100 and math.isfinite(float(x))
+                    for x in row
+                )
             )
         except (ValueError, TypeError, OverflowError):
             valid = False

@@ -48,6 +48,7 @@ sable-world evaluate --policy qlearning --checkpoint var/environment/world-polic
   --periods 3 --split stress --seed 5000 --episodes 20
 sable-world evaluate --policy masked_random --periods 3 --split test --seed 5000 --episodes 20
 python environments/enterprise/examples/whole_company_benchmark.py \
+  --episodes 400 --evaluation-episodes 30 --periods 3 \
   --output var/environment/whole-company-benchmark.json
 ```
 
@@ -61,6 +62,18 @@ The benchmark records its actual training settings, source hashes, per-business
 results and baseline comparisons. The older five-workflow success percentages
 in [EVALUATION.md](EVALUATION.md) do not describe this expanded world. Use the
 whole-company benchmark's own measured results and retain its failures.
+
+The [retained v2 benchmark](results/whole-company-v2.json) trains three seeds for
+400 episodes each and evaluates 30 standard and 30 stress cases per policy.
+Learned, reference and masked-random policies all complete 30/30 in each split:
+completion alone cannot distinguish them. Learned return is 4.430–4.749 standard
+and 3.887–4.061 stress, above masked random's 3.953/3.420 and below reference's
+5.408/4.633. Learned mean business output is 49.8–59.4% standard and 37.3–43.0%
+stress; masked random achieves 46.2%/33.7%, reference 80.3%/61.4%. Every learned
+seed produces less Cradle output than masked random. These results show a
+limited improvement over masked random and a remaining gap to the scheduler.
+Read the [full comparison and limitations](EVALUATION.md#seven-business-operating-benchmark-v2)
+before interpreting 100% completion as decision quality.
 
 ## Decisions and consequences
 

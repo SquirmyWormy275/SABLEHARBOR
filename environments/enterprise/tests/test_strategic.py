@@ -93,6 +93,9 @@ def test_checkpoint_resume_source_binding_and_json_integral_numbers():
     resumed["q"][next(iter(resumed["q"]))][0] = 10**400
     with pytest.raises(ScenarioError, match="Invalid strategic Q row"):
         validate_checkpoint(resumed, body)
+    resumed["q"][next(iter(resumed["q"]))][0] = 1e308
+    with pytest.raises(ScenarioError, match="Invalid strategic Q row"):
+        validate_checkpoint(resumed, body)
 
 
 def test_intake_preserves_authored_terms_and_rejects_forbidden_causes():

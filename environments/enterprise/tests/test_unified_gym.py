@@ -87,6 +87,12 @@ def test_encoding_uses_released_state_and_fixed_future_proposal_slots():
     right, _ = second.reset(seed=17)
     assert_same(left, right)
     assert first.action_space == second.action_space
+    without_proposals = copy.deepcopy(body)
+    without_proposals["forks"] = {}
+    third = UnifiedCompanyEnv(without_proposals, periods=3)
+    empty_future, _ = third.reset(seed=17)
+    assert_same(left, empty_future)
+    assert first.action_space == third.action_space
     first.world.operating._latent["assay_pass"] = not first.world.operating._latent["assay_pass"]
     assert_same(left, encode(first.world.observation()))
     public = first.world.observation()

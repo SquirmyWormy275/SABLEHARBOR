@@ -3,6 +3,8 @@
 Every amount, person placeholder, incentive, and proposal is a pedagogical input.
 The single public binding identifies Sable Harbor's existing legal-name source;
 it supplies no evidence for the synthetic financial or governance parameters.
+SUB_HEAD follows the implemented ARU President/COO default; merely declaring ARU
+does not assign it opening balances, business activity or an appointed occupant.
 """
 
 
@@ -58,7 +60,10 @@ def example():
         },
         "start": "2026-06-30",
         "months": 12,
-        "entities": [{"entity_id": "SHI", "federal_taxpayer": False, "basis": basis}],
+        "entities": [
+            {"entity_id": entity, "federal_taxpayer": False, "basis": basis}
+            for entity in ("SHI", "ARU")
+        ],
         "holders": [
             {
                 "holder_id": "SCENARIO-HOLDER",
@@ -94,7 +99,13 @@ def example():
             "basis": basis,
         },
         "seats": [
-            {"seat": seat, "entity_id": "SHI", "person": None, "start": None, "basis": basis}
+            {
+                "seat": seat,
+                "entity_id": "ARU" if seat == "SUB_HEAD" else "SHI",
+                "person": None,
+                "start": None,
+                "basis": basis,
+            }
             for seat in ["CEO", "CFO", "GC", "SUB_HEAD"]
         ],
         "directors": directors,

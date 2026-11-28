@@ -1,0 +1,683 @@
+{
+  "version": "unified-company-world-1",
+  "python": "3.12.14",
+  "periods": 3,
+  "training": [
+    {
+      "seed": 0,
+      "episodes": 40,
+      "checkpoint_sha256": "d9e5e64ef824025a04629da08b37df9630eea982794a3fd06c032a53d88fcec4",
+      "learned_states": 1911,
+      "test": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "qlearning",
+        "split": "test",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 1,
+            "mean_return": 4.36833033333334,
+            "mean_cash": 6052.946,
+            "invalid_actions": 0,
+            "failures": [],
+            "trace_set_sha256": "8d72ae940b04ccafee808fc5a8b648174a4e3ef2103d2b0d969dd3b975f9c754",
+            "success_interval_95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          }
+        },
+        "mean_success": 1,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      },
+      "stress": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "qlearning",
+        "split": "stress",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 1,
+            "mean_return": 3.8940756666666676,
+            "mean_cash": 6033.148,
+            "invalid_actions": 0,
+            "failures": [],
+            "trace_set_sha256": "fbd739e2a39cc72b3ce2953c97b34ca5f8d0772cc8efcbf54cb7eb1165b7c30c",
+            "success_interval_95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          }
+        },
+        "mean_success": 1,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      }
+    },
+    {
+      "seed": 17,
+      "episodes": 40,
+      "checkpoint_sha256": "1e8a890a623abdd18bd751f9e5c181548c934811831dc3a6955d6baaffe4bfbe",
+      "learned_states": 2054,
+      "test": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "qlearning",
+        "split": "test",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 1,
+            "mean_return": 4.386434666666673,
+            "mean_cash": 6052.906,
+            "invalid_actions": 0,
+            "failures": [],
+            "trace_set_sha256": "10bb8b59f37dec6b5b20a974b32475d18a89bba2fb3501c606bd356e477a979c",
+            "success_interval_95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          }
+        },
+        "mean_success": 1,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      },
+      "stress": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "qlearning",
+        "split": "stress",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 1,
+            "mean_return": 3.665606166666667,
+            "mean_cash": 6037.6810000000005,
+            "invalid_actions": 0,
+            "failures": [],
+            "trace_set_sha256": "811ccde355b8a0cf4c46a52b617c60519ed2258afe151d9785b92adb3904cd42",
+            "success_interval_95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          }
+        },
+        "mean_success": 1,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      }
+    },
+    {
+      "seed": 42,
+      "episodes": 40,
+      "checkpoint_sha256": "19343b868a1d7e3eedf8b45b67bb507301bbae868ede46058f157a799a925dd0",
+      "learned_states": 2009,
+      "test": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "qlearning",
+        "split": "test",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 1,
+            "mean_return": 4.52049400000001,
+            "mean_cash": 6045.66,
+            "invalid_actions": 0,
+            "failures": [],
+            "trace_set_sha256": "fc63f56b18ccc5970e8bbe8ace190f4cf58670cedad650b63cd03bff31f937e2",
+            "success_interval_95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          }
+        },
+        "mean_success": 1,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      },
+      "stress": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "qlearning",
+        "split": "stress",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 0.9,
+            "mean_return": 3.315536666666668,
+            "mean_cash": 6037.72,
+            "invalid_actions": 0,
+            "failures": [
+              "Operating month exhausted its action budget"
+            ],
+            "trace_set_sha256": "021098ad45dc99a3a28dd61ae395e5dd8ef5dd8a2f2172112f8bc7bf2b238578",
+            "success_interval_95": [
+              0.5958499732047615,
+              0.9821237869049271
+            ]
+          }
+        },
+        "mean_success": 0.9,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      }
+    }
+  ],
+  "baselines": {
+    "test": {
+      "reference": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "reference",
+        "split": "test",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 1,
+            "mean_return": 6.413807500000007,
+            "mean_cash": 6085.035,
+            "invalid_actions": 0,
+            "failures": [],
+            "trace_set_sha256": "681d345712475f8ad3371e34e70fe202e6e841a90d55091c33e9abf7d82f9efc",
+            "success_interval_95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          }
+        },
+        "mean_success": 1,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      },
+      "random": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "random",
+        "split": "test",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 1,
+            "mean_return": 4.904425500000006,
+            "mean_cash": 6049.995,
+            "invalid_actions": 0,
+            "failures": [],
+            "trace_set_sha256": "37eaba9297c7a6bd3bb35067a7cee14960d5e7a6af2e481135d01b8668dc1d3c",
+            "success_interval_95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          }
+        },
+        "mean_success": 1,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      },
+      "wait": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "wait",
+        "split": "test",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 0,
+            "mean_return": -3.8000000000000003,
+            "mean_cash": 6000.0,
+            "invalid_actions": 0,
+            "failures": [
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget"
+            ],
+            "trace_set_sha256": "e33caff4780841b070c5ab50855aed7a530e78d8c6b2d1754f6e0348a9a1294f",
+            "success_interval_95": [
+              0,
+              0.2775327998628892
+            ]
+          }
+        },
+        "mean_success": 0,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      }
+    },
+    "stress": {
+      "reference": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "reference",
+        "split": "stress",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 1,
+            "mean_return": 5.511737000000005,
+            "mean_cash": 6055.878,
+            "invalid_actions": 0,
+            "failures": [],
+            "trace_set_sha256": "e0924f7d688fb62a579c2040546e4eddac327903112c76f7d1e0e001afbabbcc",
+            "success_interval_95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          }
+        },
+        "mean_success": 1,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      },
+      "random": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "random",
+        "split": "stress",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 1,
+            "mean_return": 4.242198833333337,
+            "mean_cash": 6032.801,
+            "invalid_actions": 0,
+            "failures": [],
+            "trace_set_sha256": "51631d91e787718da76796e888c981feb84e3b3921f58344425ff520e5d9f725",
+            "success_interval_95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          }
+        },
+        "mean_success": 1,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      },
+      "wait": {
+        "environment": "unified_company",
+        "version": "unified-company-world-1",
+        "binding": {
+          "scenario_key": "PUBLIC-UNIFIED",
+          "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+          "scenario_id": "PUBLIC-UNIFIED",
+          "scenario_version": "1.0.0",
+          "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+          "engine_version": "alexandria-company-paths/1",
+          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "periods": 3,
+          "reward": {
+            "operating": "whole-company-world-2 action reward",
+            "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+            "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+            "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+          },
+          "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+          "operating_version": "whole-company-world-2",
+          "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+        },
+        "policy": "wait",
+        "split": "stress",
+        "start_seed": 5000,
+        "tasks": {
+          "shared_company": {
+            "episodes": 10,
+            "success_rate": 0,
+            "mean_return": -3.8000000000000003,
+            "mean_cash": 6000.0,
+            "invalid_actions": 0,
+            "failures": [
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget",
+              "Operating month exhausted its action budget"
+            ],
+            "trace_set_sha256": "53282712a1ee546234598b864d0eb74b2d91bd772e5e8bf9e5b58c1e1684b6bb",
+            "success_interval_95": [
+              0,
+              0.2775327998628892
+            ]
+          }
+        },
+        "mean_success": 0,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "scope": "Operating seeds are held out; strategic proposals and declared economics remain the exact authored input. No strategic transfer or profit optimality claim."
+      }
+    }
+  },
+  "duration_seconds": 28.411,
+  "source_sha256": {
+    "engine": "a3ed792a3e30f3411d02344bc83dfd014de403b1e0a832cf85402cab0c2f4a80",
+    "learning": "5a6e390f7d2017de2cc1661ae9d2edbfd93e2986c1f39a8ee984ee0002b2d3da",
+    "whole_company": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc",
+    "whole_company_learning": "355fb1b831754c5455a3b306c2891e948ac4a386a8386fb2466306a64673885e",
+    "strategic.engine": "ff8d503a1b71058e4b03dd8a655bd218037023b94892b3a9ade2b41c176325ef",
+    "strategic.ledger": "3a6924702a8bb9bfc912f0da111dcb85a87eb65d437174004500af7b91d01eae",
+    "strategic.schema": "f20d006223bb7089f06b955a6232ba80074900fd835f0c442f9155b6c93dc867",
+    "strategic.rl": "ea052d51248c0ea1f8bfae892eb40e4e1f1959592bcee95ab62b9ba37e370048",
+    "strategic.example": "be47c45b460d4e7218872ea100654c84a38adadea8ea893c92a4afcda73a1e16",
+    "strategic.unified": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+    "strategic.integration_transitions": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0"
+  },
+  "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+  "method": "Masked tabular Q-learning; 25% reference exploration; mixed train/stress. Every policy sees the same authored public strategic input and operating seeds 5000+. The native random policy samples currently available actions, so it is a masked-random baseline. Evaluation uses no reference fallback. Operating seeds are held out; strategic proposals, their declared rules and economic terms are not unseen test scenarios. No optimal investment, enterprise transfer or language model claim."
+}

@@ -304,7 +304,7 @@ class Episode:
         self.imported = len(self.operating.journals)
         self.imports.append({"month": key, "rows": len(rows), "sha256": E.digest(rows)})
         # Authored events were applied once before the operating batch. Only the
-        # mapped native plan flows are omitted; debt/projects/tax/other lines keep
+        # mapped native plan flows are omitted; debt/projects/other lines keep
         # their original source engine rules and schedules.
         self.extra_costs.extend(T.post_extra_costs(self.st, self.mapping, key))
         E.tick(
