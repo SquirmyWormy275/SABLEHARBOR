@@ -7,7 +7,7 @@ customers a managed place to organize experiments, teams and private evaluations
 
 | Capability | Public SABLE HARBOR | Private Alexandria |
 |---|---|---|
-| Simulator, scenarios, graders | CompanyWorkflow-v1 and InvoiceReview-v0 | Calls public runtime |
+| Simulator, scenarios, graders | Workflow, seven-business operations, authored strategic and unified episodes | Calls public runtime |
 | Training and evaluation | Python, CLI, Gymnasium, bounded HTTP batches | Durable queue, cancellation and recovery |
 | Policy portability | Versioned JSON checkpoint and validation | Immutable named versions, import/export, selection |
 | Evidence | Replay, fork, reports, benchmark | Comparisons and chained audit |
@@ -22,15 +22,18 @@ interfaces. The environment adapts accounting, commercial, logistics, temporal
 and export patterns to an in-memory episode. Hashing and confidence intervals are
 direct utility reuse. Original source engines are retained unchanged.
 
-Private Company Paths was reviewed in the private repository and remains private.
+The reusable Company Paths engine, ledger and schema now live in the public `strategic/`
+package. Private compatibility imports use this single implementation; source lineage records
+the extraction and the explicit integration hook. Private scenario inputs remain private.
 No private calibration, authored scenario, evaluator key or company-history text
 was copied into this package. Public numerical fixtures are new software inputs.
 No simulator result automatically becomes a historical company fact.
 
-The engine depends only on the Python standard library. Gymnasium, NumPy, FastAPI
-and Uvicorn are optional. Alexandria depends on the HTTP contract; its application
-runtime does not import public Python modules. Integration tests install the public
-package to exercise real behavior.
+The workflow and operating engines depend only on the Python standard library. Strategic
+and unified episodes use the optional Pydantic extra. Gymnasium, NumPy, FastAPI and Uvicorn
+are optional adapters. Alexandria calls the public HTTP workflow/operating contract and
+imports the public strategic kernel for authored paths and unified queue jobs. Its runtime
+therefore installs the pinned public environment package.
 
 ## Execution and information flow
 
@@ -41,7 +44,7 @@ Commands are authorized, checked against known evidence, applied atomically, tim
 graded and appended to a hash-linked trace. Reset recreates the scenario; replay
 independently executes commands and compares the entire export.
 
-The v2 runtime accepts bounded training batches and checkpoints. Alexandria owns
+The v2 workflow and v3 operating runtimes accept bounded training batches and checkpoints. Alexandria owns
 the durable queue, leases, checkpoints, evaluations and policy versions. Expired
 worker leases can be reclaimed; cancellation prevents late results becoming
 accepted state. The public runtime remains usable without the private product.

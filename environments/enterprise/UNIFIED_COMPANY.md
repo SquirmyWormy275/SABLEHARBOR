@@ -34,6 +34,14 @@ and related-party terms, as implemented by the original engine. Existing scenari
 include exogenous shocks. The action catalog contains supplied proposals; it does not invent
 a proposal for every supported action type.
 
+## Use the Gymnasium interface
+
+Install `[gym,strategic]` and instantiate
+`sable_harbor_env.strategic.unified_gym.UnifiedCompanyEnv`. Call
+`reset(seed=17)` and choose from the returned `action_mask`; `step(action)` follows
+the Gymnasium contract. The adapter supports vector environments and fixed observation
+dimensions. Numerical observations are a float view; native exports retain exact amounts.
+
 ## Shared state and accounting
 
 An input includes `scenario`, authored `forks` and an explicit `integration` contract.
