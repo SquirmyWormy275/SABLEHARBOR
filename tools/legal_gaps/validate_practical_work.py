@@ -160,6 +160,22 @@ def validate():
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
         assert update["previous_current_sha256"] == bundle_records[relative]["current_sha256"]
     updates.update(audience_records)
+    freight_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-11-30.json"
+    freight = json.loads(freight_path.read_text())
+    assert freight["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert freight["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert freight["previous_successor_sha256"] == sha(audience_path)
+    freight_records = {record["path"]: record for record in freight["records"]}
+    assert len(freight["records"]) == len(freight_records) == 3
+    assert set(freight_records) == {
+        "docs/wiki/Start-Here.md",
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in freight_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(freight_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():

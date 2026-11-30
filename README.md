@@ -25,7 +25,9 @@ There is no need to read the archive from beginning to end. Pick a question, mee
 
 ## Open an exercise
 
-For a first visit, try [tracing an invoice](docs/reader/exercises/INVOICE.md). It connects a contract, dated movements, and journal entries. The [exercise index](docs/reader/exercises/README.md) also offers an [acquisition review](docs/reader/exercises/ACQUISITION.md) and a [contract review](docs/reader/exercises/CONTRACTS.md).
+In five minutes, [follow a rail shipment into the ledger](docs/audit-suite/company-records/README.md#follow-a-rail-shipment-into-the-ledger). Match a waybill to a $210 switching charge, compare the two versions of the carrier’s invoice, and decide what evidence would establish payment. All four records open in your browser.
+
+For a customer billing case, try [tracing an invoice](docs/reader/exercises/INVOICE.md). It connects a contract, dated movements, and journal entries. The [exercise index](docs/reader/exercises/README.md) also offers an [acquisition review](docs/reader/exercises/ACQUISITION.md) and a [contract review](docs/reader/exercises/CONTRACTS.md).
 
 For a broader view, download the [operating review workbook](enterprise/operations/publications/operating-review-v1.0.0.xlsx). Start with **Results** or **Cash obligations**, then use the [finance guide](docs/finance/READER_EXERCISES.md) to follow the supporting transactions. The [accounting evidence packages](docs/finance/evidence/coverage/README.md) provide source records, reconciliations, and CSV/SQLite extracts.
 

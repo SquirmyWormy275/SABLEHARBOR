@@ -1,6 +1,6 @@
 # Three exercises using the existing records
 
-New to the company? Start with the invoice exercise, then try an acquisition or a contract review.
+For a five-minute introduction, [follow a rail shipment into the ledger](../../audit-suite/company-records/README.md#follow-a-rail-shipment-into-the-ledger) in your browser. For a longer working paper, choose one of the three exercises below.
 
 Start with a question, open the evidence, and save your own working paper. These routes require a browser and a spreadsheet application; neither SQL nor an AI assistant is needed. They are learning guides, not new company instruments, financial statements or answer keys.
 
