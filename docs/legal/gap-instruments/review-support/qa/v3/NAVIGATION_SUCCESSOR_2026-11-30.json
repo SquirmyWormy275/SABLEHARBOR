@@ -1,0 +1,38 @@
+{
+  "record_id": "SH-LEGAL-V3-NAVIGATION-SUCCESSOR-2026-11-30",
+  "state": "AUTOMATED_NAVIGATION_REVIEW",
+  "historical_receipt_sha256": "177c3e64fa7dc00df005a42c29d1e1d9192cd31cb2db711dc3e6bbf8be7321e1",
+  "previous_successor_sha256": "13ac1b8b1ca2a0da4a06898f55335f6156e0242f1e284d6652d7dd1011a75656",
+  "reviewed_reader_revision": "6386e8c6a7bdd8ad28f850587f139a4147559060",
+  "records": [
+    {
+      "path": "docs/reader/usability/RESULTS.json",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "db7f50a06446ebcef37c850092a4055bd699e9c969a367df9c0ba58d70116932",
+      "previous_current_sha256": "4f384fbd9086088eea6a21a77dcbf97f8d7e22b4f421c36a13d0b5403bec5e11",
+      "current_sha256": "adc4f48c85ee1d295b2d8a9f174b8a98079537e420fbb23096b3e00293b0a6e7",
+      "scope": "Add the History 01 freight walkthrough to reader navigation and replay the existing document routes."
+    },
+    {
+      "path": "docs/wiki/Start-Here.md",
+      "historical_revision": "75a40fffc130616cea1fc768e978c2d22c65dbf8",
+      "historical_sha256": "e8b184d551f16de39514c4c360fa4cdd24148c57143108004157468ff50ed850",
+      "current_sha256": "f53cd7b623c355eac385ffd33afd156b105dfbf3e5437205e47328d687397590",
+      "scope": "Add the History 01 freight walkthrough to reader navigation and replay the existing document routes.",
+      "previous_current_sha256": "91fc31149875f1f3218e8c10983c768d4810fa5d739ec44890ddec09f69e971a"
+    },
+    {
+      "path": "tools/legal_gaps/validate_practical_work.py",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "9d8682a15cc655ae7ed124ff459d769a0547270f17d1316eb886e40fbb363861",
+      "previous_current_sha256": "faca5981ccd017c631397f28cdbb60f769264291f096cb663eacbaaae91e0800",
+      "current_sha256": "f4aee763502e0293c42dc022943607d086d681c75b3b26da68688f2cc5741c8a",
+      "scope": "Add the History 01 freight walkthrough to reader navigation and replay the existing document routes."
+    }
+  ],
+  "verification": {
+    "complete_document_routes": 6,
+    "method": "Replay the six document routes and verify their promised PDF contents and workbook sheets. Verify each navigation hash against its predecessor.",
+    "limits": "Not a new legal-design review, human-user study or owner acceptance of draft legal instruments."
+  }
+}
