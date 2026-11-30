@@ -2,18 +2,12 @@
 
 from __future__ import annotations
 
-import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-SPEC = importlib.util.spec_from_file_location(
-    "publication_builder", ROOT / "tools/documents/build_controlled_publications.py"
-)
-assert SPEC and SPEC.loader
-BUILDER = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(BUILDER)
+from tools.company_closeout.publications import normalize_with_pypdf
+
 try:
     from pypdf import PdfReader, PdfWriter
     from pypdf.generic import DecodedStreamObject, NameObject
@@ -46,7 +40,7 @@ class PdfNormalizationTests(unittest.TestCase):
                 source = tmp / f"source-{index}.pdf"
                 writer.write(source)
                 output = tmp / f"output-{index}.pdf"
-                BUILDER.normalize_with_pypdf(source, output)
+                normalize_with_pypdf(source, output)
                 outputs.append(output.read_bytes())
                 reader = PdfReader(output)
                 self.assertIsNone(reader.metadata)
@@ -58,6 +52,18 @@ class PdfNormalizationTests(unittest.TestCase):
                 self.assertEqual(reader.trailer["/ID"][0], reader.trailer["/ID"][1])
             self.assertEqual(outputs[0], outputs[1])
 
+    def test_changed_page_has_different_identifier(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            identifiers = []
+            for width in (300, 600):
+                writer = PdfWriter()
+                writer.add_blank_page(width=width, height=792)
+                writer.write(tmp / "source.pdf")
+                normalize_with_pypdf(tmp / "source.pdf", tmp / "output.pdf")
+                identifiers.append(PdfReader(tmp / "output.pdf").trailer["/ID"][0])
+            self.assertNotEqual(identifiers[0], identifiers[1])
+
     def test_encrypted_input_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             tmp = Path(directory)
@@ -66,5 +72,5 @@ class PdfNormalizationTests(unittest.TestCase):
             writer.encrypt("publication-test-password")
             writer.write(tmp / "encrypted.pdf")
             with self.assertRaises(ValueError):
-                BUILDER.normalize_with_pypdf(tmp / "encrypted.pdf", tmp / "output.pdf")
+                normalize_with_pypdf(tmp / "encrypted.pdf", tmp / "output.pdf")
             self.assertFalse((tmp / "output.pdf").exists())

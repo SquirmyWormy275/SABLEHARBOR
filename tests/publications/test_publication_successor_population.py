@@ -35,14 +35,18 @@ class PublicationSuccessorPopulationTests(unittest.TestCase):
 
     def test_successor_restores_predecessor_population_after_run(self) -> None:
         original = predecessor.DOCS
+        original_normalizer = predecessor.normalize_with_pypdf
         calls = []
         real_main = predecessor.main
         try:
-            predecessor.main = lambda: calls.append(list(predecessor.DOCS))
+            predecessor.main = lambda: calls.append(
+                (list(predecessor.DOCS), predecessor.normalize_with_pypdf)
+            )
             successor.main()
         finally:
             predecessor.main = real_main
-        self.assertEqual(calls, [self.successor])
+        self.assertEqual(calls, [(self.successor, successor.normalize_with_pypdf)])
+        self.assertIs(predecessor.normalize_with_pypdf, original_normalizer)
         self.assertIs(predecessor.DOCS, original)
 
     def test_maintainer_docs_name_the_successor_entry_point(self) -> None:

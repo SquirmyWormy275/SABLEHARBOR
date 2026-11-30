@@ -4,8 +4,8 @@ Canonical Markdown and approved brand assets are the inputs. PDFs and the instit
 catalog are generated representations; they cannot independently approve a decision.
 
 The renderer needs LibreOffice (`libreoffice` or `soffice`) and Ghostscript (`gs`). PDF
-normalization uses qpdf when available. The owner-approved compatibility path uses pypdf
-6.10.0 instead; install `tools/documents/requirements.txt` in the publication environment.
+normalization uses qpdf when available. Install the pypdf compatibility backend from
+`tools/documents/requirements.txt` in the publication environment.
 It is a separate dependency from the finance application.
 
 ```bash
@@ -24,8 +24,8 @@ clean-main run retains all 148 manifest entries without drift.
 `--normalizer auto` is the default: prefer qpdf, otherwise require pypdf. Explicitly selecting
 an unavailable qpdf fails; it does not silently change the selected backend. The pypdf path
 copies generated page objects into a fresh document, excludes source document/page metadata,
-removes the information dictionary, and derives new identifiers from the copied object
-structure. It rejects encrypted or interactive inputs. It is not a signature-preserving
+removes the information dictionary, and sets both file identifiers to the first 16 bytes of
+the SHA-256 digest of the new document serialized without identifiers. It rejects encrypted or interactive inputs. It is not a signature-preserving
 editor or a general document-conversion service.
 
 The build records the normalizer on newly generated manifest entries. Different renderers,
