@@ -119,10 +119,11 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # edition counts (sixteen extensions, 13,073 versions). November 9: rebuilt
     # for the publication successor entry point in MAINTAINERS.md and
     # tools/documents/README.md (#204) and the README navigation successor.
-    # Exact bytes only; later drift requires another hash review.
+    # November 30: verified the freight walkthrough, three navigation entries
+    # and PDF setup guide account for all five updated reader paths.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16558080,
-        "a796c8894b08267d5e3944b167077f621dc22360cf21ce7f0304f4ce6fd29b82",
+        16562176,
+        "e4c5fb20297e316a3ae7e5aad1be3e877211aff2cd7cffce4a2ca1fbb8c7da02",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery

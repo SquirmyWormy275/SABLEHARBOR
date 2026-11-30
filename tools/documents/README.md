@@ -4,8 +4,8 @@ Canonical Markdown and approved brand assets are the inputs. PDFs and the instit
 catalog are generated representations; they cannot independently approve a decision.
 
 The renderer needs LibreOffice (`libreoffice` or `soffice`) and Ghostscript (`gs`). PDF
-normalization uses qpdf when available. The owner-approved compatibility path uses pypdf
-6.10.0 instead; install `tools/documents/requirements.txt` in the publication environment.
+normalization uses qpdf when available. Install the pypdf compatibility backend from
+`tools/documents/requirements.txt` in the publication environment.
 It is a separate dependency from the finance application.
 
 ```bash

@@ -20,8 +20,8 @@
       "result": "PASS",
       "links_followed": 3,
       "input_hashes": {
-        "README.md": "ecb0f897fd6230272e8788371c871834ec89c2efe49fba79a3b3c580a26a79fa",
-        "docs/reader/exercises/README.md": "1ec9914b454e24597d23cb1a50a06426230dbca320a602035bac8c73ff67a90b",
+        "README.md": "78b889db51d108567cb0b88533d9c28f8d2452189de76daf1306e589b8691153",
+        "docs/reader/exercises/README.md": "d22074f32b66fa99688ae28ba4cd4e419e949c07cf6582ac3ba052053bd18298",
         "docs/reader/exercises/ACQUISITION.md": "dcaecdb7b9ee29ea717fbbe52bfbc23e26052741d70b375aeafd661d41b60a3d",
         "industrial/publications/SH-IND-ARU-CLOSE-001_v1.0.0.pdf": "2db8049ce4ee571d4a681505321b73af49739adb2cbd86d1fae78e92082d7883"
       },
@@ -47,7 +47,7 @@
       "result": "PASS",
       "links_followed": 3,
       "input_hashes": {
-        "docs/wiki/Start-Here.md": "91fc31149875f1f3218e8c10983c768d4810fa5d739ec44890ddec09f69e971a",
+        "docs/wiki/Start-Here.md": "f53cd7b623c355eac385ffd33afd156b105dfbf3e5437205e47328d687397590",
         "docs/reader/exercises/INVOICE.md": "96e7b7cea62e13016a08d96b7eccd85d39f141b0545ae14f3cd837c7de9f64e6",
         "docs/finance/evidence/SH-FIN-HUMAN-001/README.md": "e0578c47c1b66c405f9a98036dc7238892e1ac9c106a11e102cbdca8503735e2",
         "docs/finance/evidence/SH-FIN-HUMAN-001/reconciliation.xlsx": "7077ec3ae8e796a6f94759fe19624ab51a11ac45b7ce538a0c447b4c9c384214"
@@ -78,7 +78,7 @@
       "result": "PASS",
       "links_followed": 3,
       "input_hashes": {
-        "README.md": "ecb0f897fd6230272e8788371c871834ec89c2efe49fba79a3b3c580a26a79fa",
+        "README.md": "78b889db51d108567cb0b88533d9c28f8d2452189de76daf1306e589b8691153",
         "docs/reader/transactions/README.md": "c483271d91fb8cdaaf99ba9343073f982d377d5ea3fbf703cc900ba5bc2ec60c",
         "docs/legal/gap-instruments/REVIEW_WORKFLOW.md": "8b54945de408dbdf77e8c2cde4efa16fb2ff2c283ed930c8f952d1f057cf3494",
         "docs/legal/gap-instruments/review-support/decisions.xlsx": "36394a1a6b2c13f1e4a721d904f6b5a956015610302b284b3121d72e2dd6823a"
@@ -104,7 +104,7 @@
       "result": "PASS",
       "links_followed": 2,
       "input_hashes": {
-        "README.md": "ecb0f897fd6230272e8788371c871834ec89c2efe49fba79a3b3c580a26a79fa",
+        "README.md": "78b889db51d108567cb0b88533d9c28f8d2452189de76daf1306e589b8691153",
         "geospatial/maps/facilities/ARTIFACT_INDEX.md": "618cde92a53b3c7a825710afb6a2bf2b6847d4f434617a96abae936c276751f8",
         "geospatial/maps/facilities/SH-MAP-SAC-024.pdf": "49c2b36fb5c641f2ac757c3fd84024d684d397123fcf9c393309617c314f00e7"
       },
@@ -148,8 +148,8 @@
       "result": "PASS",
       "links_followed": 3,
       "input_hashes": {
-        "README.md": "ecb0f897fd6230272e8788371c871834ec89c2efe49fba79a3b3c580a26a79fa",
-        "docs/reader/exercises/README.md": "1ec9914b454e24597d23cb1a50a06426230dbca320a602035bac8c73ff67a90b",
+        "README.md": "78b889db51d108567cb0b88533d9c28f8d2452189de76daf1306e589b8691153",
+        "docs/reader/exercises/README.md": "d22074f32b66fa99688ae28ba4cd4e419e949c07cf6582ac3ba052053bd18298",
         "docs/reader/exercises/ACQUISITION.md": "dcaecdb7b9ee29ea717fbbe52bfbc23e26052741d70b375aeafd661d41b60a3d",
         "industrial/finance/TRANSACTION_ACCOUNTING.md": "d13f142968958585cfc56a7b06d54b5e95bccef6d434d11bb6bba93933a0aa58"
       }

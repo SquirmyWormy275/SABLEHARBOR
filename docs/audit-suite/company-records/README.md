@@ -17,6 +17,17 @@ verified history at a time while retaining native identities and dates.
 
 Of the 16,455 files, **16,450 retain their exact original bytes**. Five are explicitly marked derivatives: only absolute workstation `source_root` or `runtime_root` values were replaced with consistent `local-source:` locators. Their original hashes and changed JSON field paths remain in the manifest. No source facts, record versions or historical errors were removed. The file extensions reflect the retained source media types: 16,437 JSON files, 12 small binary source objects and six text files.
 
+## Follow a rail shipment into the ledger
+
+Which record first shows that Blood, Sweat & Tears Railway Company approved a $210 switching charge? What would you need to see to establish that the carrier was paid? Allow five minutes. All four files open in a browser and belong to **History 01** (`HARBOR-OPERATIONS-A`), November–December 2027.
+
+1. Open the [November 29 rail waybill](history-01/logistics-history.rail_waybill/WB-LOG-0013-v0001.json). In `detail.car`, read the reporting mark and car number together. Note the waybill ID and the time of the switch under `interchange_switch.performed_at`.
+2. Open [freight invoice FI-LOG-0014, version 1](history-01/logistics-history.carrier_freight_invoice/FI-LOG-0014-v0001.json). Match its single invoice line to the waybill using the car, switch time and waybill ID. Record the amount, the vendor invoice number and `detail.status`.
+3. Compare [the same invoice, version 2](history-01/logistics-history.carrier_freight_invoice/FI-LOG-0014-v0002.json). What changed in `detail.status`, and who appears in `detail.approved_by`? Use `event_at` for the time of the action and `available_at` for the time the record became available.
+4. Read the [December 6 journal entry](history-01/finance-history.journal_entry/JE-LOG-FRT-BVSC-202711-v0001.json). Check which invoice version appears under `upstream_native_refs_available_at_event.support`. Match the vendor invoice number to the line memos and name the accounts debited and credited for $210.
+
+Write two sentences. Cite the invoice version and event date that support approval. Then explain what the journal credit establishes and name one additional record you would request to verify settlement of this particular invoice.
+
 ## Authored additions after the recovered snapshot
 
 The manifest `snapshot` keeps the recovered database hash and size together with `base_source_version_count` (5,714) and `base_source_system_count` (922). Each later addition is declared in `snapshot.authored_extensions` with its import time, origin, input sources, systems, version count and the hash of the manifest it extends; the verifier checks that declaration against the delivered records.

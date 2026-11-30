@@ -16,6 +16,7 @@ Studying accounting or audit? Start with the invoice exercise. It gives you a sp
 
 | Exercise | The question you investigate | Start here |
 |---|---|---|
+| Follow a rail shipment | When was the carrier’s invoice approved, and what would show it was paid? | [Five-minute freight walkthrough](../audit-suite/company-records/README.md#follow-a-rail-shipment-into-the-ledger) |
 | Trace an invoice | How do contract terms and dated movements connect to the journal entries? | [Invoice exercise](../reader/exercises/INVOICE.md) |
 | Review an acquisition | Does the selected consideration reconcile to the accounting records, and what support is missing? | [Acquisition exercise](../reader/exercises/ACQUISITION.md) |
 | Review contract obligations | What does the contract require, and what shows whether those obligations were met? | [Contract exercise](../reader/exercises/CONTRACTS.md) |
