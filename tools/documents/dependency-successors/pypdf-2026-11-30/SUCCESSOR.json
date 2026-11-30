@@ -1,0 +1,42 @@
+{
+  "id": "SH-PYPDF-TOOLCHAIN-SUCCESSOR-2026-11-30",
+  "limitations": [
+    "The recorded hashes apply to the current requirements. Released publications keep their original toolchain and provenance."
+  ],
+  "package": {
+    "after": "7.0.0",
+    "before": "6.21.4",
+    "name": "pypdf"
+  },
+  "paths": [
+    {
+      "after_sha256": "0911ea82dbabda5309330193b64de0dddeaf9d1d3d33d8623e78fe61fcdf6af9",
+      "before_sha256": "264c5926767fdc8a45f444b4327db6ec046d85407aae883435c3084bb99529d5",
+      "before_snapshot": "tools/documents/dependency-successors/pypdf-2026-11-30/pyproject.toml.before.txt",
+      "path": "pyproject.toml"
+    },
+    {
+      "after_sha256": "bb33365f5fb889e26165ce25c18e88c3b3c6e18282030f4f5f8fa8056696a66e",
+      "before_sha256": "307d24c3e238d2934a91cd51a926ea4392b9cc3e41bcbb3f438aa16a437691ff",
+      "before_snapshot": "tools/documents/dependency-successors/pypdf-2026-11-30/tools_documents_requirements.txt.before.txt",
+      "path": "tools/documents/requirements.txt"
+    },
+    {
+      "after_sha256": "40b8039a6b9d46340a5ec1cffca64f7b9f5a81f57aacf87dae2fc2874ecff695",
+      "before_sha256": "2d84afe41cb745aac577789909e5207107a1a57544066854aa24d155b51a4859",
+      "before_snapshot": "tools/documents/dependency-successors/pypdf-2026-11-30/geospatial_requirements.txt.before.txt",
+      "path": "geospatial/requirements.txt"
+    }
+  ],
+  "predecessor": "tools/documents/dependency-successors/geospatial-2026-11-05/SUCCESSOR.json",
+  "reason": "pypdf 7 generates random trailer identifiers. The current publication entry point derives a 16-byte ID from the SHA-256 digest of the normalized, ID-free PDF.",
+  "schema": "SH_CURRENT_TOOLCHAIN_SUCCESSOR_V1",
+  "scope": "Current developer, publication and geospatial requirements for PR275.",
+  "source_commit_before": "29137e99ca16f1e099c781aa54ebac8f2780bfc7",
+  "state": "PROPOSED_PENDING_ACCEPTANCE",
+  "upstream_release": "https://github.com/py-pdf/pypdf/releases/tag/7.0.0",
+  "verification": [
+    "The pypdf 7 before-state reproduced the volatile-metadata regression from PR275. The corrected normalization tests compare full PDF bytes and verify that changed page geometry changes the trailer identifier.",
+    "The normal publication command retained all 148 published files by source and publication hash. Two selected rebuilds of BOARD_AND_CAPITAL_GOVERNANCE_v1.0.1.md agreed byte-for-byte on this workstation."
+  ]
+}

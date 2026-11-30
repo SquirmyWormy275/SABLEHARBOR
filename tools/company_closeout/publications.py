@@ -1,9 +1,13 @@
 """Dated company publication successor using the preserved approved renderer.
 
 The predecessor module's exact bytes are pinned by immutable finance evidence.
-This entry point extends only its document population and retains the renderer,
-artwork, PDF normalization and existing publication manifest schema.
+This entry point extends the document population and supplies the reproducible
+pypdf 7 normalizer used for current builds.
 """
+
+import hashlib
+import tempfile
+from pathlib import Path
 
 from tools.documents import build_controlled_publications as predecessor
 
@@ -28,13 +32,39 @@ COMPANY_DOCS = [
 ]
 
 
+def normalize_with_pypdf(source: Path, destination: Path) -> None:
+    """Retain the pages of a generated publication and derive its ID from their bytes."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import ArrayObject, ByteStringObject
+
+    reader = PdfReader(source, strict=True)
+    if reader.is_encrypted or reader.get_fields():
+        raise ValueError("normalization supports only unencrypted, non-interactive publications")
+    writer = PdfWriter()
+    for page in reader.pages:
+        writer.add_page(page, excluded_keys=("/Metadata",))
+    writer.metadata = None
+
+    # pypdf 7 generates random IDs. Hash the ID-free serialization before adding
+    # the two matching 16-byte identifiers prescribed for a new document.
+    with tempfile.TemporaryFile() as content:
+        writer.write(content)
+        content.seek(0)
+        identifier = ByteStringObject(hashlib.file_digest(content, "sha256").digest()[:16])
+    writer._ID = ArrayObject((identifier, identifier))
+    writer.write(destination)
+
+
 def main():
     previous = predecessor.DOCS
+    previous_normalizer = predecessor.normalize_with_pypdf
     try:
         predecessor.DOCS = [*previous, *COMPANY_DOCS]
+        predecessor.normalize_with_pypdf = normalize_with_pypdf
         predecessor.main()
     finally:
         predecessor.DOCS = previous
+        predecessor.normalize_with_pypdf = previous_normalizer
 
 
 if __name__ == "__main__":
