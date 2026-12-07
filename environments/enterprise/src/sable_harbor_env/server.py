@@ -97,8 +97,15 @@ def create_app(state: Path, manager_token: str, *, max_episodes: int = 5000) -> 
         data = bytearray()
         async for chunk in request.stream():
             data.extend(chunk)
-            if len(data) > 32768:
-                return JSONResponse({"detail": "request body exceeds 32 KiB"}, status_code=413)
+            limit = (
+                16 * 1024 * 1024
+                if request.url.path in {"/v2/train", "/v2/evaluate", "/v2/checkpoints/validate"}
+                else 32768
+            )
+            if len(data) > limit:
+                return JSONResponse(
+                    {"detail": "request body exceeds endpoint limit"}, status_code=413
+                )
         request._body = bytes(data)
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
@@ -335,4 +342,7 @@ def create_app(state: Path, manager_token: str, *, max_episodes: int = 5000) -> 
             raise HTTPException(404, "completed checkpoint unavailable")
         return json.loads(row["checkpoint"])
 
+    from .company_server import install_company_api
+
+    install_company_api(app, connect, manager, bearer, max_episodes)
     return app

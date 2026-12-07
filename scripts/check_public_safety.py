@@ -121,9 +121,13 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # tools/documents/README.md (#204) and the README navigation successor.
     # November 30: verified the freight walkthrough, three navigation entries
     # and PDF setup guide account for all five updated reader paths.
+    # December 6: public environment software documentation and licensing refresh.
+    # Exact logical comparison is in environments/enterprise/results/catalog-review.json.
+    # Institutional objects, relationships, publication pairs and evidence stay equal;
+    # software guides are maintenance pages, not new corporate publications.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16562176,
-        "e4c5fb20297e316a3ae7e5aad1be3e877211aff2cd7cffce4a2ca1fbb8c7da02",
+        16625664,
+        "4506bf7e42637176ce85449d32e1122cfb83a9d89b3f305ccdb18f2bff261530",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery

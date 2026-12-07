@@ -11,11 +11,12 @@ The company is fictional. The questions are practical: follow an invoice from co
 ## Train an agent in the public environment
 
 The [Apache-2.0 agent environment](environments/enterprise/README.md) runs independently
-of Alexandria. Start with an invoice-review episode, train a small policy, compare
-it with rule-based and random baselines, and replay the exact decisions. It includes
-a Gymnasium adapter and an HTTP service for external agents. The first release uses
-new public synthetic fixtures; it does not expose private evaluation keys or claim
-real-enterprise performance. Alexandria remains the separate commercial control panel.
+of Alexandria. Operate five linked workflows—procurement, freight, revenue cutoff,
+treasury and company close—against a shared ledger, train resumable policies, compare
+standard/stress results and replay every decision. It includes Gymnasium and HTTP
+interfaces, task cards and a reproducible three-seed benchmark. Public fixtures are
+new synthetic scenarios; private evaluator inputs and company histories retain their
+separate boundaries. Alexandria remains the commercial control panel.
 
 ## Find what interests you
 

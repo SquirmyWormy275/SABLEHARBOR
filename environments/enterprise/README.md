@@ -1,136 +1,137 @@
-# SABLE HARBOR agent environment
+# SABLE HARBOR agent environments
 
-An Apache-2.0 environment for learning to review an invoice using dated evidence.
-An agent requests records, waits for delayed replies, and approves, rejects a
-duplicate, or escalates an exception. Decisions produce workflow state and, for
-approval, a balanced journal. Every run can be replayed and independently checked.
+Train an agent to operate a small company: receive inventory, resolve invoices,
+dispatch freight, collect cash, recognize earned service revenue, reconcile the
+bank and close the period. Actions change one shared balance sheet. Evidence
+arrives over time; unsupported actions fail; every decision can be replayed.
 
-**Implemented:** a standalone Python engine, Gymnasium adapter, three baselines,
-tabular Q-learning, versioned JSON checkpoints, evaluation reports, and an HTTP
-runtime with separate manager and episode credentials. No Alexandria account,
-company-archive license, model provider, or GPU is required.
+**Release 0.2.0 implements five linked workflow tasks**, a deterministic simulator,
+independent accounting checks, Gymnasium and HTTP interfaces, resumable Q-learning,
+and reproducible standard/stress benchmarks. The original InvoiceReview-v0 remains
+available. The public package works without Alexandria, a model provider or a GPU.
 
-**Scope:** one invoice-review environment with clean, duplicate, quantity-mismatch,
-and price-mismatch scenarios. Stress scenarios add delayed/missing evidence and
-combined defects. This is an initial research environment, not a complete ERP,
-real-world accounting validation, or production multi-tenant service. All fixtures
-are newly authored synthetic training examples, not SABLE HARBOR company canon.
+Alexandria is the separate commercial control panel. It adds team workspaces,
+durable experiment jobs, policy versions, private evaluation editions and reporting
+through the same runtime API. See [the product boundary](ARCHITECTURE.md).
 
-## Run your first episode
+## Start with a complete company episode
 
-From the repository root, using Python 3.11 or later:
+Python 3.11 or later; commands run from the repository root:
 
 ```bash
 python -m venv .venv-env
 source .venv-env/bin/activate
 python -m pip install './environments/enterprise[gym,server,test]'
 mkdir -p var/environment
-sable-env catalog
-sable-env run --policy evidence --seed 42 --output var/environment/episode.json
-sable-env replay var/environment/episode.json
+sable-company catalog
+sable-company run --task company_close --seed 42 --output var/environment/company.json
+sable-company replay var/environment/company.json
 ```
 
-The complete engine fits in [engine.py](src/sable_harbor_env/engine.py). It does not
-import the finance platform or any private repository. The package can also be
-built and installed as an independent wheel.
+The export contains scenario identity, observations, actions, supporting-evidence
+hashes, journals, final balances, rewards and an independent grade. Replay
+reconstructs all of it. For a smaller exercise, use `--task procure_to_pay`.
+The reference policy reads only actor observations.
 
-## Train and compare
+## Learn the system in order
+
+1. [Task cards](TASKS.md): objectives, valid alternatives, failures and assumptions.
+2. [Company contract](CONTRACT.md): commands, observations, roles, time and API.
+3. [Simulation engine](src/sable_harbor_env/company.py): shared ledger, dated evidence,
+   atomic commands and independent grading.
+4. [Training and evaluation](EVALUATION.md): learn a policy and reproduce the results.
+5. [Source audit](SOURCE_AUDIT.json) and [delivery evidence](DELIVERY.md): reuse
+   decisions and the checks supporting each capability.
+
+The implementation adapts public ledger, commercial, logistics and temporal
+mechanisms already in this repository. It directly reuses canonical hashing and
+confidence-interval utilities. It does not import the SQL finance platform,
+private Company Paths scenarios or historical company records. Quantities and
+records are newly authored SCENARIO fixtures. Source adaptation is documented
+rather than presented as a live ERP connection.
+
+## Train, resume and compare
 
 ```bash
-sable-env train --seed 17 --episodes 12000 --output var/environment/policy.json
-sable-env evaluate --policy qlearning --checkpoint var/environment/policy.json \
-  --split test --start-seed 5000 --episodes 200 --output var/environment/learned.json
-sable-env evaluate --policy random --split test --start-seed 5000 --episodes 200 \
-  --output var/environment/random.json
-sable-env evaluate --policy evidence --split test --start-seed 5000 --episodes 200 \
-  --output var/environment/evidence.json
-sable-env evaluate --policy qlearning --checkpoint var/environment/policy.json \
-  --split stress --episodes 200 --output var/environment/stress.json
+sable-company train --seed 17 --episodes 2000 --output var/environment/policy.json
+sable-company train --seed 17 --episodes 2000 --checkpoint var/environment/policy.json \
+  --output var/environment/policy-4000.json
+sable-company evaluate --policy qlearning --checkpoint var/environment/policy-4000.json \
+  --split test --seed 5000 --episodes 100 --output var/environment/test.json
+sable-company evaluate --policy qlearning --checkpoint var/environment/policy-4000.json \
+  --split stress --seed 5000 --episodes 100 --output var/environment/stress.json
+sable-company evaluate --policy random --seed 5000 --episodes 100
+sable-company evaluate --policy reference --seed 5000 --episodes 100
 ```
 
-The evidence baseline is a hand-authored policy; the Q table is learned by repeated
-interaction. Evaluate multiple training seeds before claiming consistent learning.
-Public split identifiers create distinct deterministic scenario distributions;
-they do not make test data secret or prove transfer to unseen enterprises. Reports
-include success, evidence support, return, interaction cost, truncations, and
-trajectory fingerprints. The Wilson interval describes sampled-episode uncertainty,
-not uncertainty across training seeds. See [evaluation and release criteria](EVALUATION.md).
+For the CLI, `--episodes` means **additional** training episodes. Resume preserves
+the seed and produces exactly the same checkpoint as uninterrupted training.
+Alexandria's form instead asks for the desired **total** episode count.
 
-### Measured reference result
+Q-learning uses a mixed standard/stress curriculum and 25% reference-policy
+exploration. Evaluation uses only the learned table, with no reference fallback.
+The [three-seed benchmark](results/company-v1.json) reports 97–99.6% standard success
+and 94.2–97.4% stress success, averaged equally over five workflows, after 4,000
+training episodes per seed. Failures, invalid actions and unseen states are
+reported. These compact symbolic tasks do not establish language understanding
+or transfer to real enterprises.
 
-The [recorded three-seed benchmark](results/reference-v0.1.0.json) trained each
-policy for 12,000 episodes. Each reached 100% success on the same 200 standard test
-cases; random achieved 3% and the evidence policy 100%. Stress success was 57.5%,
-60%, and 56%: standard training does not solve the harder distribution reliably.
-These small symbolic tasks do not establish enterprise transfer. Reproduce with
-`python environments/enterprise/examples/benchmark.py --output /tmp/reference.json`.
-
-## Connect a training library
+## Connect your own agent
 
 ```python
-from sable_harbor_env.gym_env import InvoiceReviewEnv
+from sable_harbor_env.company_gym import CompanyWorkflowEnv
 
-env = InvoiceReviewEnv(split="train")
+env = CompanyWorkflowEnv(task="company_close", split="train")
 observation, info = env.reset(seed=42)
-action = next(i for i, allowed in enumerate(info["action_mask"]) if allowed)
-observation, reward, terminated, truncated, info = env.step(action)
+# Replace this with your policy. Action 0 requests supporting records.
+observation, reward, terminated, truncated, info = env.step(0)
+env.close()
 ```
 
-The observation is ten bounded integers: purchase-order match, receipt match,
-payment status, three requested flags, three unavailable flags, and steps remaining.
-For the first three fields, zero means unknown; positive values reflect received
-evidence. Raw records and exact monetary values are available through the native
-Python and HTTP interfaces. [Actions and reward contract](CONTRACT.md) explain the
-differences. This initial structured adapter intentionally compresses document
-interpretation; its results do not measure language understanding.
-
-## Run the public service
+Gymnasium supplies 25 bounded integer features and 13 discrete actions; synchronous
+vector execution is tested. Native Python and HTTP observations also include exact
+amounts, balances and dated records. External agents run in their own processes.
 
 ```bash
 sable-env serve --state var/environment/service --port 8790
 ```
 
-The reference service binds to `127.0.0.1`. Its manager token is written with
-owner-only permissions to `var/environment/service/manager-token`; the token is
-never printed. API documentation is at `http://127.0.0.1:8790/docs`.
+The service binds to loopback. Its manager credential is written with owner-only
+permissions to `var/environment/service/manager-token`. API documentation is at
+`http://127.0.0.1:8790/docs`. Managers create episodes; agents receive independent
+episode credentials. [The protocol](CONTRACT.md#http-protocol) covers retries,
+private editions and bounded resumable training batches.
 
-Managers create episodes and receive a distinct episode credential. Agents use
-that credential to observe and step only their assigned episode. Manager-only
-routes retrieve latent-state exports, grades, replay receipts, and baseline reports.
-SQLite transactions enforce expected-step checks and idempotent action retries.
-Each episode is limited to 12 interactions; API baseline batches to 200 episodes.
-The default store permits 5,000 episodes and 5,000 benchmark reports. Manager
-training routes also learn Q-tables, evaluate test/stress performance, and retain
-JSON checkpoints. Training is synchronous, limited to one active job and 100 stored
-runs. Use one server process per state directory; see the [HTTP contract](CONTRACT.md).
-
-Use [the HTTP example](examples/http_agent.py) to connect an external agent:
-
-```bash
-python environments/enterprise/examples/http_agent.py \
-  --token-file var/environment/service/manager-token
-```
-
-Alexandria is an optional commercial control client of this same API. Its UI,
-customer administration, private evaluations, and hosted operations belong in the
-separate private repository. The engine and public tasks remain independently
-usable and replaceable. See [the product boundary](ARCHITECTURE.md).
-
-## Verify or contribute
+## Verify and extend
 
 ```bash
 python -m pytest environments/enterprise/tests -q
+python environments/enterprise/examples/verify_source_audit.py
+python environments/enterprise/examples/company_benchmark.py --output /tmp/company-benchmark.json
+python -m pip install build
 python -m build environments/enterprise --outdir var/environment/dist
 ```
 
-Tests exercise solvability, delayed evidence, unsupported guesses, replay tampering,
-actual learning, Gymnasium compatibility, credential boundaries, concurrent retries,
-restart persistence, and quotas. Software test success does not establish professional
-assurance. Contributions should include a task card, provenance, reference solution,
-negative examples, and tests of grading alternatives.
+Tests cover all five workflows, alternative valid orders, delayed evidence, roles,
+ledger invariants, reward exploits, replay tampering, resume, checkpoint round trips,
+vector execution, HTTP retries and credential isolation. CI also installs the wheel
+outside this checkout on Python 3.11, 3.12 and 3.13.
 
-## License
+New tasks must declare evidence, economic mechanism, success criteria, reference
+solution, valid alternatives and adversarial failures. Version changes to generator,
+reward or feature semantics; preserve old replay contracts.
 
-This directory's original code, documentation, and generated training fixtures are
-licensed under [Apache-2.0](LICENSE). The larger company archive and artwork have
-[separate terms](../../LICENSE.md). No private Control data is required or included.
+The smaller `sable-env run/train/evaluate` commands and
+[InvoiceReview-v0 contract](INVOICE_CONTRACT.md) remain supported.
+[Its earlier benchmark](results/reference-v0.1.0.json) is retained separately.
+
+## License and supported scope
+
+Original code, documentation and generated fixtures in this directory use
+[Apache-2.0](LICENSE). Company histories, artwork and third-party materials retain
+[separate terms](../../LICENSE.md). No private evaluator data is packaged.
+
+The supported release is these five workflows plus the retained invoice task.
+Hosted SaaS qualification—billing, SSO, production customer isolation, arbitrary
+agent-code sandboxing and service-level commitments—is a separate product stage.
+Finite model assumptions and measured limitations are in [TASKS.md](TASKS.md).

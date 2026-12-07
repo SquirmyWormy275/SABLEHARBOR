@@ -24,6 +24,7 @@ jobs:
       - run: ruff check environments/enterprise
       - run: ruff format --check environments/enterprise
       - run: python -m pytest environments/enterprise/tests -q
+      - run: python environments/enterprise/examples/verify_source_audit.py
       - run: python -m build environments/enterprise --outdir '${{ runner.temp }}/dist'
       - name: Install and run wheel outside the repository
         shell: bash
@@ -33,3 +34,7 @@ jobs:
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/wheel-env/bin/sable-env" run --seed 42 --output episode.json
           "$RUNNER_TEMP/wheel-env/bin/sable-env" replay episode.json
+          "$RUNNER_TEMP/wheel-env/bin/sable-company" run --seed 42 --output company.json
+          "$RUNNER_TEMP/wheel-env/bin/sable-company" replay company.json
+          "$RUNNER_TEMP/wheel-env/bin/sable-company" train --seed 17 --episodes 20 --output policy.json
+          "$RUNNER_TEMP/wheel-env/bin/sable-company" evaluate --policy qlearning --checkpoint policy.json --episodes 1

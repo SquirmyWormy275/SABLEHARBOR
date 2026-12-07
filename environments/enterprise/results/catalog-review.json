@@ -1,0 +1,34 @@
+{
+  "baseline_commit": "553404fa2d618b6887c4894edc172d98161723f1",
+  "unchanged_tables": {
+    "institutional_object": 148,
+    "relationship": 294,
+    "reader_publication_pair": 148,
+    "reader_evidence_link": 1,
+    "reader_evidence_package": 12,
+    "reader_evidence_artifact": 237
+  },
+  "reader_files_before": 1741,
+  "reader_files_after": 1748,
+  "added_reader_paths": [
+    "environments/enterprise/ARCHITECTURE.md",
+    "environments/enterprise/CONTRACT.md",
+    "environments/enterprise/DELIVERY.md",
+    "environments/enterprise/EVALUATION.md",
+    "environments/enterprise/INVOICE_CONTRACT.md",
+    "environments/enterprise/README.md",
+    "environments/enterprise/TASKS.md"
+  ],
+  "removed_reader_paths": [],
+  "changed_reader_paths": [
+    "LICENSE.md",
+    "README.md"
+  ],
+  "counterpart_audit_before": 383,
+  "counterpart_audit_after": 382,
+  "counterpart_note": "The historical LICENSE.md audit no longer applies to changed source bytes. Software/environment documents are maintenance pages; no company publication pair is invented.",
+  "sqlite_integrity": "ok",
+  "foreign_key_errors": [],
+  "catalog_sha256": "4506bf7e42637176ce85449d32e1122cfb83a9d89b3f305ccdb18f2bff261530",
+  "catalog_bytes": 16625664
+}
