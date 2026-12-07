@@ -7,7 +7,7 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 ## `.`
 
 - [Contributing to Sable Harbor](../../../CONTRIBUTING.md) — MD
-- [All Rights Reserved](../../../LICENSE.md) — MD
+- [Software and content licensing](../../../LICENSE.md) — MD
 - [Maintainer Rules](../../../MAINTAINERS.md) — MD
 - [SABLE HARBOR](../../../README.md) — MD
 - [Red Wash and Pale Sun](../../../RED_WASH.md) — MD
@@ -496,6 +496,16 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 
 - [Conditional mine utility ROT continuation](../../../enterprise/closeout/INDUSTRIAL_TAX_FUTURE.md) — MD
 - [State receipt apportionment — company closeout](../../../enterprise/closeout/STATE_APPORTIONMENT.md) — MD
+
+## `environments/enterprise`
+
+- [Open environment and commercial Control](../../../environments/enterprise/ARCHITECTURE.md) — MD
+- [CompanyWorkflow-v1 contract](../../../environments/enterprise/CONTRACT.md) — MD
+- [Environment and Control delivery contract](../../../environments/enterprise/DELIVERY.md) — MD
+- [Evaluation and release evidence](../../../environments/enterprise/EVALUATION.md) — MD
+- [InvoiceReview-v0 contract](../../../environments/enterprise/INVOICE_CONTRACT.md) — MD
+- [SABLE HARBOR agent environments](../../../environments/enterprise/README.md) — MD
+- [CompanyWorkflow-v1 task cards](../../../environments/enterprise/TASKS.md) — MD
 
 ## `evidence/closeout`
 

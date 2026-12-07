@@ -60,6 +60,26 @@ class ReaderLibraryTests(unittest.TestCase):
             # An unpaired record stays discoverable without an invented PDF link.
             self.assertEqual(unpaired.count("]("), 1)
 
+    def test_environment_software_docs_are_not_company_publications(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / "environments/enterprise").mkdir(parents=True)
+            (root / "environments/enterprise/CONTRACT.md").write_text("# Agent API")
+            (root / "LICENSE.md").write_text("# Software and content licensing")
+            (root / "corporate.md").write_text("# Company instrument")
+            subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+            with sqlite3.connect(":memory:") as db:
+                library.populate(root, db, [])
+                states = dict(
+                    db.execute("SELECT source_path,review_state FROM reader_format_review")
+                )
+            self.assertEqual(
+                states["environments/enterprise/CONTRACT.md"], "READER_OR_MAINTENANCE_PAGE"
+            )
+            self.assertEqual(states["LICENSE.md"], "READER_OR_MAINTENANCE_PAGE")
+            self.assertEqual(states["corporate.md"], "COUNTERPART_REVIEW_REQUIRED")
+
     def test_missing_manifest_target_fails(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

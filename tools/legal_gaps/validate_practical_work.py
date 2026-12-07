@@ -176,6 +176,23 @@ def validate():
         assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
     updates.update(freight_records)
+    # Public environment navigation and software licensing refresh the README-derived
+    # receipt; historical legal-design evidence remains pinned to its reviewed bytes.
+    environment_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-06.json"
+    environment = json.loads(environment_path.read_text())
+    assert environment["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert environment["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert environment["previous_successor_sha256"] == sha(freight_path)
+    environment_records = {record["path"]: record for record in environment["records"]}
+    assert len(environment["records"]) == len(environment_records) == 2
+    assert set(environment_records) == {
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in environment_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(environment_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():
