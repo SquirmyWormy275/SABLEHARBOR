@@ -45,3 +45,7 @@ releases/generated/
 .idea/
 .vscode/
 *.swp
+
+# Standalone public agent environment development
+.venv-env/
+environments/enterprise/dist/

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sable-harbor-env"
+version = "0.1.0"
+description = "Reproducible enterprise evidence environments for agent training and evaluation"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+gym = ["gymnasium>=1.0,<2", "numpy>=1.26,<3"]
+server = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+test = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[project.scripts]
+sable-env = "sable_harbor_env.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sable_harbor_env"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

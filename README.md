@@ -8,6 +8,15 @@ The company is fictional. The questions are practical: follow an invoice from co
 
 **[Meet the company](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki)** · **[Start here](docs/wiki/Start-Here.md)** · **[Try an audit exercise](docs/wiki/Audit.md)** · **[All files](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Files)**
 
+## Train an agent in the public environment
+
+The [Apache-2.0 agent environment](environments/enterprise/README.md) runs independently
+of Alexandria. Start with an invoice-review episode, train a small policy, compare
+it with rule-based and random baselines, and replay the exact decisions. It includes
+a Gymnasium adapter and an HTTP service for external agents. The first release uses
+new public synthetic fixtures; it does not expose private evaluation keys or claim
+real-enterprise performance. Alexandria remains the separate commercial control panel.
+
 ## Find what interests you
 
 There is no need to read the archive from beginning to end. Pick a question, meet the people involved, and follow the records as far as you need.
@@ -75,4 +84,4 @@ You do not need to learn the archive's decision codes to explore the company. Wh
 
 [Business dossiers](docs/business-lines/README.md) · [Controlled documents](docs/CONTROLLED_DOCUMENT_INDEX.md) · [Brand assets](assets/brand/README.md) · [Wiki publication](docs/wiki/README.md)
 
-Public access does not grant an open-source license. All rights remain reserved unless a specific file states otherwise.
+Original software and the public environment training fixtures are available under Apache-2.0. Company records, artwork, and third-party materials have separate terms. See [software and content licensing](LICENSE.md).
