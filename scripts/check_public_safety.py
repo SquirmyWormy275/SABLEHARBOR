@@ -131,9 +131,13 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # evidence and counterpart-audit tables remain exact-equal. Full SQLite
     # integrity and foreign keys pass. Exact logical comparison is retained in
     # environments/enterprise/results/catalog-review-v0.3.json; exact bytes only.
+    # December 15 benchmark entry points (PR #289): four new reader cards and
+    # six documentation hash/text refreshes; all institutional, relationship,
+    # publication and evidence rows remain unchanged. Reader regeneration and
+    # independent logical comparison passed. Preserve this exact-byte pin.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16689152,
-        "7a1c622b24585fca07a96f4024b522432c8fb7cc6f0f0de47226fb508564e413",
+        16764928,
+        "c1ea7cc40e939654aceb0a6535f1aaec14f4abb1ead767cc6e4f90882e1170ed",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery
