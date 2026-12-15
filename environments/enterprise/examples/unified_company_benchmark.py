@@ -50,16 +50,20 @@ def main():
     parser.add_argument("--episodes", type=int, default=40)
     parser.add_argument("--evaluation-episodes", type=int, default=10)
     parser.add_argument("--periods", type=int, default=3)
+    parser.add_argument("--method", choices=U.METHODS, default="online_q")
     args = parser.parse_args()
     hashes = source_hashes()
     body = U.unified_example()
     started = time.perf_counter()
     training = []
     for seed in (0, 17, 42):
-        checkpoint = U.train(body, seed=seed, episodes=args.episodes, periods=args.periods)
+        checkpoint = U.train(
+            body, seed=seed, episodes=args.episodes, periods=args.periods, method=args.method
+        )
         row = {
             "seed": seed,
             "episodes": args.episodes,
+            "method": args.method,
             "checkpoint_sha256": checkpoint["sha256"],
             "learned_states": len(checkpoint["q"]),
         }
@@ -111,7 +115,8 @@ def main():
         "duration_seconds": round(time.perf_counter() - started, 3),
         "source_sha256": hashes,
         "input_sha256": U.E.digest(body),
-        "method": "Masked tabular Q-learning; 25% reference exploration; mixed train/stress. "
+        "method": f"Masked tabular learner ({args.method}); 25% reference exploration; "
+        "mixed train/stress. "
         "Every policy sees the same authored public strategic input and operating seeds 5000+. "
         "The native random policy samples currently available actions, so it is a masked-random "
         "baseline. Evaluation uses no reference fallback. Operating seeds are held out; strategic "

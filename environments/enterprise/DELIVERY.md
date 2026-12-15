@@ -19,6 +19,7 @@ and [integration guide](UNIFIED_COMPANY.md).
 | Remote operating episodes | Persistent authenticated v3 episodes, role credentials, retries, concurrency checks, replay, fork, bounded training/evaluation and checkpoint validation | `whole_company_server.py`; restart, foreign-token, role, idempotency and horizon tests |
 | Authored strategic decisions | Reused A1–A10 engine, disclosed input binding, native proposals/shocks/board and financial consequences | Public `strategic/` kernel; strategic RL tests; private original Company Paths regression tests |
 | One shared company | Exact operating journal import, mapped plan replacement, capital/debt cash feedback, line transitions and complete subledger reconciliation | `strategic/unified.py`; cross-month capital, no-double-counting, opening/ownership, transition and replay tests |
+| Delayed strategic credit | First-visit observed episode returns; retained online-Q comparison; exact method-preserving resume | `strategic/unified.py`; 15 learner/benchmark tests, frozen [matched comparison](results/unified-policy-v2.json) and retained failure diagnostics |
 | Independent use | Native Python, operating and unified Gymnasium, five CLIs, optional HTTP, installable wheel | Package CI on Python 3.11–3.13 and wheel execution outside checkout |
 | Private Control | Four environment families, durable jobs, resume, scoped authored inputs, portable policies, editions and comparisons in the existing UI | Private `docs/ENVIRONMENT_DELIVERY.md`, queue integration and actual-service browser tests |
 
@@ -55,7 +56,7 @@ properties. [Architecture](ARCHITECTURE.md#deployment-contract) describes that b
 
 Release source and code live in Git. Distribution files, checksums and the release manifest
 are indexed in the [release guide](../../docs/releases/AGENT_ENVIRONMENT_RELEASES.md)
-and the [v0.3.0 release](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/environment-v0.3.0).
+and the [v0.3.1 release](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/environment-v0.3.1).
 An author-date experiment requested by the owner assigns November/December author metadata
 to substantive changes delivered in December. Commit messages and actual committer timestamps
 preserve when the implementation was published; those author dates do not date company facts.

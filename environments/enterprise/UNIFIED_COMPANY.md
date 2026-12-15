@@ -17,8 +17,9 @@ python -m pip install './environments/enterprise[strategic,gym,server]'
 sable-unified example --output unified-input.json
 sable-unified run --input unified-input.json --periods 4 --output unified-trace.json
 sable-unified replay --input unified-input.json --trace unified-trace.json
-sable-unified train --input unified-input.json --periods 3 --episodes 20 --output unified-policy.json
-sable-unified evaluate --input unified-input.json --periods 3 --policy qlearning --checkpoint unified-policy.json --episodes 10
+sable-unified train --input unified-input.json --periods 4 --episodes 200 --output unified-policy.json
+sable-unified evaluate --input unified-input.json --periods 4 --policy qlearning --checkpoint unified-policy.json --seed 9000 --episodes 30
+sable-unified evaluate --input unified-input.json --periods 4 --policy qlearning --checkpoint unified-policy.json --split stress --seed 9000 --episodes 30
 ```
 
 The example includes one authored capital proposal. The reference policy preserves capital
@@ -89,12 +90,27 @@ to revenue multipliers or recurring costs requires authored correction journals 
 explicitly rejected by the current kernel. Same-month collections and intercompany
 settlements execute at that month's close; they are not left in an expired schedule.
 
-The learner is tabular Q-learning with reference-guided exploration during training. Learned
-evaluation uses the Q table and released state; it does not invoke the reference policy.
+The default shared-company learner uses first-visit Monte Carlo returns: after each
+episode it credits each visited state/action once with the full observed discounted
+return (discount 0.99, update rate 0.2). This carries delayed cash consequences back
+to earlier decisions. It keeps the existing observations, rewards, legal-action mask,
+mixed train/stress curriculum and 25% reference-guided exploration. These assisted
+training results do not demonstrate discovery without examples. The original one-step
+Q learner remains available through `train --method online_q` for matched comparison.
+The CLI policy name `qlearning` selects either learned table; the checkpoint and report
+identify its actual method. Learned
+evaluation uses the table and released state; it does not invoke the reference policy.
 Operating seeds vary new synthetic evidence and amounts. Strategic split names do not
 manufacture unseen economics: the authored strategic scenario is the same population.
 Use learned-versus-random returns, output, failures and unseen-state counts alongside
 completion. A high completion rate alone does not establish that learning improved decisions.
+
+Checkpoint format `sable-unified-company-q-2` records the learning method. Resume
+inherits it and rejects an explicitly different method. As with previous source-bound
+releases, changing the runtime invalidates old bindings: keep format-1 policies with
+their original release, or train afresh under the new release. Renaming a format or
+recomputing a checksum is not a migration. The retained benchmark and failures remain
+in [evaluation evidence](EVALUATION.md).
 
 The liquidity component is an explicit evaluation objective. Avoiding investment can score
 well under it; this is not investment advice, profit optimality or general managerial skill.

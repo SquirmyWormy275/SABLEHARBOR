@@ -20,6 +20,12 @@ def main():
     p.add_argument("--periods", type=int, default=3)
     p.add_argument("--episodes", type=int, default=20)
     p.add_argument(
+        "--method", choices=U.METHODS, help="training method; resume preserves its method"
+    )
+    p.add_argument(
+        "--split", choices=["test", "validation", "stress"], default="test", help="evaluation split"
+    )
+    p.add_argument(
         "--policy", choices=["reference", "wait", "random", "qlearning"], default="reference"
     )
     a = p.parse_args()
@@ -39,7 +45,14 @@ def main():
             w.step(U.action_for(w, a.policy, rng, cp["q"] if cp else None))
         result = w.export()
     elif a.command == "train":
-        result = U.train(body, seed=a.seed, episodes=a.episodes, periods=a.periods, checkpoint=cp)
+        result = U.train(
+            body,
+            seed=a.seed,
+            episodes=a.episodes,
+            periods=a.periods,
+            checkpoint=cp,
+            method=a.method,
+        )
     elif a.command == "evaluate":
         result = U.evaluate(
             body,
@@ -48,6 +61,7 @@ def main():
             episodes=a.episodes,
             periods=a.periods,
             checkpoint=cp,
+            split=a.split,
         )
     else:
         if a.trace is None:

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sable-harbor-env"
-version = "0.3.0"
+version = "0.3.1"
 description = "Reproducible enterprise evidence environments for agent training and evaluation"
 requires-python = ">=3.11"
 license = "Apache-2.0"
