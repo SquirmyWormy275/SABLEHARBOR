@@ -308,6 +308,7 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 
 ## `docs/releases`
 
+- [Public agent environment releases](../../releases/AGENT_ENVIRONMENT_RELEASES.md) — MD
 - [Business-driven finance releases](../../releases/BUSINESS_FINANCE_RELEASES.md) — MD
 - [Business operations releases](../../releases/BUSINESS_OPERATIONS_RELEASES.md) — MD
 - [Closeout evidence releases](../../releases/CLOSEOUT_EVIDENCE_RELEASES.md) — MD

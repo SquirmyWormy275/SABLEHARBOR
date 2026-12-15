@@ -125,9 +125,15 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # Exact logical comparison is in environments/enterprise/results/catalog-review.json.
     # Institutional objects, relationships, publication pairs and evidence stay equal;
     # software guides are maintenance pages, not new corporate publications.
+    # December 15: reviewed against accepted main 13770865; reader inventory
+    # grows 1,748 -> 1,751 for the release, unified and whole-company guides,
+    # with five existing reader pages refreshed. Institutional, publication,
+    # evidence and counterpart-audit tables remain exact-equal. Full SQLite
+    # integrity and foreign keys pass. Exact logical comparison is retained in
+    # environments/enterprise/results/catalog-review-v0.3.json; exact bytes only.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16625664,
-        "4506bf7e42637176ce85449d32e1122cfb83a9d89b3f305ccdb18f2bff261530",
+        16689152,
+        "2edd2f72f861f153aed26d892f1450e2113d809ae19580f6f003cac72e05bf1b",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery
