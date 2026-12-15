@@ -1,0 +1,30 @@
+{
+  "record_id": "SH-LEGAL-V3-NAVIGATION-SUCCESSOR-2026-12-15-02",
+  "state": "AUTOMATED_NAVIGATION_REVIEW",
+  "historical_receipt_sha256": "177c3e64fa7dc00df005a42c29d1e1d9192cd31cb2db711dc3e6bbf8be7321e1",
+  "previous_successor_sha256": "6938a40db004c6c8c48a04742cdfc5852c686c2f13e66d90abb8039aae24d45f",
+  "reviewed_reader_revision": "04f1da17d462fc2a308237022598518a439c4b68",
+  "records": [
+    {
+      "path": "docs/reader/usability/RESULTS.json",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "db7f50a06446ebcef37c850092a4055bd699e9c969a367df9c0ba58d70116932",
+      "previous_current_sha256": "dfa74862c8e2f30556fd7be167fab698760ba370ede284ffa98a20e9fcf90f7c",
+      "current_sha256": "83e7339302052a238f461c507b15b1d6f10b34eee4fd28fdd939e1554d13a903",
+      "scope": "Public benchmark entry points in README.md and environments/enterprise/README.md refresh reader navigation hashes; historical legal sources, workbooks and manual review remain unchanged."
+    },
+    {
+      "path": "tools/legal_gaps/validate_practical_work.py",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "9d8682a15cc655ae7ed124ff459d769a0547270f17d1316eb886e40fbb363861",
+      "previous_current_sha256": "edef851281dc04c38905399fa260b4ead5a7c7df0a7006c3aece52b9a118a62a",
+      "current_sha256": "10c0a08a7100eb360ba4573dd9555186cad598f59f1f15e6a65a064d55f0f933",
+      "scope": "Public benchmark entry points in README.md and environments/enterprise/README.md refresh reader navigation hashes; historical legal sources, workbooks and manual review remain unchanged."
+    }
+  ],
+  "verification": {
+    "complete_document_routes": 6,
+    "method": "Replay unchanged route definitions, links, PDF contents and workbook sheet promises. The results refresh four README input hashes; preserve and verify historical legal review and successive navigation pins.",
+    "limits": "Not a new legal-design review, human-user study or owner acceptance of draft legal instruments."
+  }
+}
