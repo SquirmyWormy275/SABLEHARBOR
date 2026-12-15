@@ -1,0 +1,36 @@
+{
+  "baseline_commit": "137708652904f208b788bb8e46aa91185f4783c7",
+  "reviewed_on": "2026-12-15",
+  "schema_unchanged": true,
+  "institutional_catalog_json_unchanged": true,
+  "unchanged_tables": {
+    "institutional_object": 148,
+    "relationship": 294,
+    "institutional_search": 148,
+    "reader_publication_pair": 148,
+    "reader_evidence_link": 1,
+    "reader_evidence_package": 12,
+    "reader_evidence_artifact": 237,
+    "reader_counterpart_audit": 382
+  },
+  "reader_files_before": 1748,
+  "reader_files_after": 1751,
+  "added_reader_paths": [
+    "docs/releases/AGENT_ENVIRONMENT_RELEASES.md",
+    "environments/enterprise/UNIFIED_COMPANY.md",
+    "environments/enterprise/WHOLE_COMPANY.md"
+  ],
+  "removed_reader_paths": [],
+  "changed_reader_paths": [
+    "README.md",
+    "environments/enterprise/ARCHITECTURE.md",
+    "environments/enterprise/DELIVERY.md",
+    "environments/enterprise/EVALUATION.md",
+    "environments/enterprise/README.md"
+  ],
+  "reader_change_note": "Reader hashes, sizes and text/search bodies reflect exactly these added or changed public software guides. DELIVERY.md also changes its reader title. The new unified and whole-company format-review rows are READER_OR_MAINTENANCE_PAGE; the release guide receives the existing generator's COUNTERPART_REVIEW_REQUIRED classification, which records an unverified publication pair, not new company authority. All existing format-review rows are unchanged. No company publication pair, institutional record, evidence or counterpart-audit entry is added, changed or removed.",
+  "sqlite_integrity": "ok",
+  "foreign_key_errors": [],
+  "catalog_sha256": "7a1c622b24585fca07a96f4024b522432c8fb7cc6f0f0de47226fb508564e413",
+  "catalog_bytes": 16689152
+}

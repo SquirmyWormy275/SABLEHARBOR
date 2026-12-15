@@ -99,7 +99,15 @@ def create_app(state: Path, manager_token: str, *, max_episodes: int = 5000) -> 
             data.extend(chunk)
             limit = (
                 16 * 1024 * 1024
-                if request.url.path in {"/v2/train", "/v2/evaluate", "/v2/checkpoints/validate"}
+                if request.url.path
+                in {
+                    "/v2/train",
+                    "/v2/evaluate",
+                    "/v2/checkpoints/validate",
+                    "/v3/train",
+                    "/v3/evaluate",
+                    "/v3/checkpoints/validate",
+                }
                 else 32768
             )
             if len(data) > limit:
@@ -345,4 +353,7 @@ def create_app(state: Path, manager_token: str, *, max_episodes: int = 5000) -> 
     from .company_server import install_company_api
 
     install_company_api(app, connect, manager, bearer, max_episodes)
+    from .whole_company_server import install_whole_company_api
+
+    install_whole_company_api(app, connect, manager, bearer, max_episodes)
     return app

@@ -1,55 +1,62 @@
-# Environment and Control delivery contract
+# Whole-company environment delivery
 
-Owner authorization: implement steps 1–5 in full, commit the work to GitHub,
-and minimize local artifacts. This release's acceptance requirements are below.
-Hosted service qualification (step 6) is outside this release.
+The earlier v0.2 release delivered five connected workflows. That was useful but did not
+satisfy the owner's broader request to operate the company across its businesses. Version
+0.3 adds the seven-business operating world, reuses the existing Company Paths decision
+engine, and connects the two through exact shared financial state.
 
-1. **Audit:** inspect public financial, operating, temporal and source mechanisms,
-   private authoring and Control services; record exact source hashes, reuse decisions,
-   content boundaries and gaps. Check the source inventory mechanically.
-2. **Scope:** document five linked workflows, actor roles, observations, clocks,
-   commands, reset/termination, rewards, source lineage and the public/private contract.
-3. **Foundation:** execute a shared company world with inventory, payable, receivable,
-   cash, deferred revenue, revenue and expense balances. Support delayed evidence,
-   effects across workflows, strict commands, time limits, independent invariants,
-   deterministic reset, replay, forks, Gymnasium and authenticated remote episodes.
-4. **Tasks:** ship procurement/payment, freight/cash, service revenue cutoff,
-   treasury reconciliation and integrated close tasks, task cards, reference policies,
-   negative/adversarial cases, alternative valid sequences, actual learning and a
-   reproducible multi-seed standard/stress evaluation. Public benchmarks are inspectable;
-   privately authored editions remain private and are accessible only to evaluators.
-5. **Control:** provide durable queued train/evaluate jobs, worker recovery,
-   cancellation, immutable policy versions, comparisons, private edition execution,
-   team roles/revocation, audit events and downloadable reports in the existing UI.
-   Prove boundaries and the full user journey using real services and browser tests.
+The implementation follows accepted source mechanisms and the owner's public environment /
+private commercial Control split. It does not establish new company governance. See the
+[operating source audit](WHOLE_COMPANY_SOURCE_AUDIT.json), [strategic extraction lineage](src/sable_harbor_env/strategic/SOURCE_LINEAGE.json)
+and [integration guide](UNIFIED_COMPANY.md).
 
-Completion requires passing acceptance tests, retained results, working instructions,
-GitHub commits and accepted public changes. A feature list or a mock response is not
-completion evidence. These five workflows define the supported release: no claim of
-an unrestricted ERP, professional accounting certification, general intelligence,
-production tenancy or support for every possible company activity is made.
+## What is delivered
 
-## Implementation and acceptance map
-
-| Step | Delivered implementation | Verification |
+| Capability | Implementation | Evidence |
 |---|---|---|
-| 1 | Ten reviewed public mechanism files, exact hashes/interfaces and reuse decisions; eight private mechanisms reviewed in Alexandria | `examples/verify_source_audit.py`; private source snapshot verifier |
-| 2 | Five explicit task cards and the action/observation/time/role/reward/API contract | `TASKS.md`, `CONTRACT.md`, `ARCHITECTURE.md`; schema and temporal tests |
-| 3 | Shared company ledger/inventory, transactional commands, independent invariants, deterministic replay/fork, native/Gym/HTTP | `company.py`, `company_gym.py`, `company_server.py`; reference, vector, retry and tampering tests |
-| 4 | Reference/random/wait policies, demonstration-assisted Q-learning, exact resume, multi-seed standard/stress report | `company_learning.py`, `tests/test_company.py`, `results/company-v1.json` |
-| 5 | Existing private Control application extended with durable jobs, leases/recovery/cancellation, immutable policies/import, private editions, team authority and reports | Private `docs/ENVIRONMENT_DELIVERY.md`, `tests/test_experiments.py`, actual-service browser acceptance |
+| Seven businesses across 1–12 months | Operating decisions, shared legal books, workforce costs, research qualification, supply, service, subscriptions, Cradle custody and advisory value | `whole_company.py`; operating, adversarial, liquidity and replay tests |
+| Operating learning | Resumable tabular Q-learning, reference-guided training, teacher-free evaluation, mask-aware random control | `whole_company_learning.py`; exact-resume and independent baseline tests; [benchmark](results/whole-company-v2.json) |
+| Remote operating episodes | Persistent authenticated v3 episodes, role credentials, retries, concurrency checks, replay, fork, bounded training/evaluation and checkpoint validation | `whole_company_server.py`; restart, foreign-token, role, idempotency and horizon tests |
+| Authored strategic decisions | Reused A1–A10 engine, disclosed input binding, native proposals/shocks/board and financial consequences | Public `strategic/` kernel; strategic RL tests; private original Company Paths regression tests |
+| One shared company | Exact operating journal import, mapped plan replacement, capital/debt cash feedback, line transitions and complete subledger reconciliation | `strategic/unified.py`; cross-month capital, no-double-counting, opening/ownership, transition and replay tests |
+| Delayed strategic credit | First-visit observed episode returns; retained online-Q comparison; exact method-preserving resume | `strategic/unified.py`; 15 learner/benchmark tests, frozen [matched comparison](results/unified-policy-v2.json) and retained failure diagnostics |
+| Independent use | Native Python, operating and unified Gymnasium, five CLIs, optional HTTP, installable wheel | Package CI on Python 3.11–3.13 and wheel execution outside checkout |
+| Private Control | Four environment families, durable jobs, resume, scoped authored inputs, portable policies, editions and comparisons in the existing UI | Private `docs/ENVIRONMENT_DELIVERY.md`, queue integration and actual-service browser tests |
 
-The public environment suite passes 32 tests. The three-seed benchmark records
-standard mean success of 99.0%, 97.0%, 99.6% and stress mean success of 97.4%, 94.2%,
-97.0%; all per-workflow failures remain visible. Replay and learning checks run on
-Python 3.11–3.13 in the public environment workflow. Wheel execution is checked
-outside the source tree. Root repository checks retain their existing scope.
+The public package retains v1 whole-company trace replay and the v2 five-workflow service.
+New checkpoints identify their environment, horizon and exact implementation. Historical
+company records and evaluator keys are not republished with this software.
 
-Alexandria's browser acceptance trains through the real public service, imports a
-downloaded checkpoint, executes a private evaluation, denies legacy access to team
-credentials, revokes a mobile viewer and preserves policies after a process restart.
-Its private GitHub workflow retains browser evidence without exporting private data.
+## How to assess the results
 
-No company history is rewritten by these additions. Newly generated fixtures are
-explicit SCENARIO software inputs. Step 6 remains outside this release; see the
-[deployment boundary](ARCHITECTURE.md#deployment-contract).
+The operating benchmark uses three training seeds and identical test/stress seeds for
+reference, learned, mask-aware random, unrestricted random and wait policies. Reports retain
+return, completed periods, business outputs, invalid actions, unseen states and source hashes.
+Completion can saturate even for mask-aware random policies. Read outputs and returns before
+claiming a learning improvement. The reference policy is a separate baseline, never a fallback
+inside learned evaluation.
+
+Strategic examples and private authored paths are exact scenario populations. Calling a run
+`test` does not create unseen strategic economics. Unified runs vary operating fixtures while
+keeping their authored strategic input fixed. The objective includes liquidity preservation;
+no profit-optimal management, language-model training or real-company transfer is claimed.
+
+## Remaining boundaries
+
+This is a finite source-grounded simulation, not an unrestricted ERP or a simulation of every
+person and transaction. New industries use explicitly authored strategic drivers until an
+operating mechanism is supplied. Importing nonzero operating opening balances requires
+subledger carryforward; duplicate aggregate workforce/intercompany models are rejected.
+Company Paths' declared/provisional governance inputs retain their status and do not become
+accepted legal doctrine because a simulation executes them.
+
+Hosted commercial deployment, billing, SSO and production tenancy require separately supplied
+infrastructure and service qualification. Local and CI browser results do not establish those
+properties. [Architecture](ARCHITECTURE.md#deployment-contract) describes that boundary.
+
+Release source and code live in Git. Distribution files, checksums and the release manifest
+are indexed in the [release guide](../../docs/releases/AGENT_ENVIRONMENT_RELEASES.md)
+and the [v0.3.1 release](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/environment-v0.3.1).
+An author-date experiment requested by the owner assigns November/December author metadata
+to substantive changes delivered in December. Commit messages and actual committer timestamps
+preserve when the implementation was published; those author dates do not date company facts.
