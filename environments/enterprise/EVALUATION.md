@@ -1,6 +1,96 @@
 # Evaluation and release evidence
 
-## Shared strategic and operating benchmark
+## Shared-company delayed-credit benchmark (v2)
+
+The [frozen final comparison](results/unified-policy-v2.json) evaluates two learners
+at the same 200-episode training budget. **First-visit Monte Carlo reaches
+93.3–100% standard and 96.7–100% stress success across three training seeds; the
+retained one-step Q learner reaches 0–26.7% and 0–33.3%.** Every policy uses the
+same 30 operating seeds (9000–9029) in each split, four monthly periods and the
+same authored strategic scenario. Rewards, observations, masks and curriculum are
+unchanged. The [protocol](results/unified-policy-v2-freeze.json) was committed at
+`3e467705` before final evaluation. No final result was used to retune the learner.
+
+| Policy | Standard success | Stress success | Standard mean return | Stress mean return |
+|---|---:|---:|---:|---:|
+| First-visit MC, seed 0 | 30/30 (100%) | 30/30 (100%) | 7.943 | 6.903 |
+| First-visit MC, seed 17 | 30/30 (100%) | 30/30 (100%) | 7.946 | 7.182 |
+| First-visit MC, seed 42 | 28/30 (93.3%) | 29/30 (96.7%) | 7.468 | 6.975 |
+| Online Q, seed 0 | 2/30 (6.7%) | 10/30 (33.3%) | 1.751 | 2.211 |
+| Online Q, seed 17 | 8/30 (26.7%) | 8/30 (26.7%) | 2.572 | 1.751 |
+| Online Q, seed 42 | 0/30 (0%) | 0/30 (0%) | 1.350 | 0.670 |
+| Reference | 30/30 (100%) | 30/30 (100%) | 8.116 | 7.355 |
+| Masked random | 13/30 (43.3%) | 14/30 (46.7%) | 5.011 | 4.329 |
+| Wait | 0/30 (0%) | 0/30 (0%) | -3.800 | -3.800 |
+
+All three MC checkpoints outperform both online Q and masked random in these
+success and return measurements. All earn less return than the reference. Seed
+42's two standard failures and one stress failure selected the capital proposal
+and exhausted the operating action budget; those episodes did not complete the
+later cash close. Seeds 0 and 17 select no capital proposal on this population.
+All policies make zero invalid commands. MC still encounters 152–323 unseen
+operating/strategic decision states per standard batch and 194–460 per stress
+batch. Successful completion does not mean every state was learned.
+
+Paired comparisons retain each episode, not only the favorable averages. MC
+improves 20–29 outcomes per matching 30-case online-Q comparison and regresses
+none, but these are descriptive results rather than a significance claim. The
+same 60 operating cases are shared across training seeds and must not be counted
+as 180 independent cases. Wilson 95% intervals are 88.6–100% for 30/30,
+78.7–98.2% for 28/30 and 83.3–99.4% for 29/30.
+
+The method credits the first occurrence of each state/action with its full
+observed discounted episode return. It does not bootstrap from optimistic
+unvisited actions. It retains update rate 0.2, discount 0.99, epsilon exploration,
+mixed train/stress training and 25% reference-guided episodes. This is assisted
+Monte Carlo control, not one-step Q-learning or discovery without demonstrations.
+The runtime policy selector's existing name `qlearning` selects the learned table;
+checkpoints and reports separately identify the method.
+
+The report retains complete episode grades, selected proposals, legal-book cash,
+unseen states, paired deltas, trace hashes, all six checkpoint hashes, and exact
+source/input/protocol identities. Checkpoints are included in the
+[v0.3.1 release](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/environment-v0.3.1)
+policy archive. The complete run took 291.523 seconds on the author's machine with
+Python 3.12.14; that is one observed runtime. The strategic scenario is fixed and
+public. Avoiding a project under a finite liquidity objective does not establish
+investment skill, economic calibration or transfer to a real enterprise. The
+retained development stress failure below remains a counterexample to universal
+success, even for seeds 0 and 17's perfect final batches.
+
+Reproduce the frozen comparison with the matching release source. The command
+refuses a changed learner, runner, scenario or evaluation population:
+
+```bash
+python environments/enterprise/examples/unified_policy_benchmark.py \
+  --mode final --freeze-from environments/enterprise/results/unified-policy-v2-freeze.json \
+  --methods online_q first_visit_mc --baseline-method online_q --episodes 200 \
+  --output /tmp/unified-policy-v2.json --checkpoint-dir /tmp/unified-policy-checkpoints
+```
+
+## Delayed-credit development experiment
+
+The shared-company learner now defaults to first-visit Monte Carlo returns, while
+`online_q` retains the original one-step learner. Both use the same authored input,
+observations, reward, legal-action mask, update rate 0.2, discount 0.99 and training
+curriculum. Only the update rule changes. The [development record](results/unified-policy-diagnosis.json)
+retains all six tested combinations: online updates, one extra reverse TD sweep and
+first-visit returns, each at 40 and 200 episodes with training seed 17. Candidate
+selection used only operating seeds 7000–7009, on validation and stress splits.
+
+The original learner preferred the capital proposal's zero immediate reward to
+beginning operations, even though the proposal's later payment exhausted SHI cash.
+More one-step training and a reverse TD sweep did not resolve this. First-visit
+returns reached 10/10 validation and 9/10 stress completion at both budgets. The
+remaining stress failure used an unseen decision state and selected the project
+on a zero-value tie. This is a retained limitation, not a reference-policy fallback.
+
+The final comparison above uses the reserved operating seeds 9000–9029 in each split, three training
+seeds (0, 17, 42), and 200 episodes per method and training seed. The benchmark
+freezes source, input, methods and populations before running that comparison;
+the diagnosis population is not reported as final test performance.
+
+## Retained shared strategic and operating benchmark (v1)
 
 The [four-month shared-company results](results/unified-company-v1.json) include
 the authored capital payment's cash consequence. **The small learned baseline is
