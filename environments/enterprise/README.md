@@ -14,6 +14,17 @@ Alexandria is the separate commercial control panel. It adds team workspaces,
 durable experiment jobs, policy versions, private evaluation editions and reporting
 through the same runtime API. See [the product boundary](ARCHITECTURE.md).
 
+## Operate all seven businesses across months
+
+The [whole-company operating guide](WHOLE_COMPANY.md) introduces
+`whole-company-world-2`: seven linked businesses, 1–12 months, 37 actions,
+observation-only action masks, persistent books and obligations, and real choices
+to correct or stop research, defer work, preserve cash or deliver supported output.
+Its mechanisms follow the existing public governance and operating sources;
+[the source audit](WHOLE_COMPANY_SOURCE_AUDIT.json) distinguishes those rules from
+new synthetic quantities. `sable-world` supplies execution, replay, training and
+comparison. The five-workflow tutorial below remains independently supported.
+
 ## Start with a complete company episode
 
 Python 3.11 or later; commands run from the repository root:

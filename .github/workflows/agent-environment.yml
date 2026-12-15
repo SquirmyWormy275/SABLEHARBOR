@@ -25,6 +25,7 @@ jobs:
       - run: ruff format --check environments/enterprise
       - run: python -m pytest environments/enterprise/tests -q
       - run: python environments/enterprise/examples/verify_source_audit.py
+      - run: python environments/enterprise/examples/verify_whole_company_source_audit.py
       - run: python -m build environments/enterprise --outdir '${{ runner.temp }}/dist'
       - name: Install and run wheel outside the repository
         shell: bash
