@@ -1,0 +1,121 @@
+{
+  "repository": "https://github.com/SquirmyWormy275/SABLEHARBOR.git",
+  "inspected_base": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+  "engine_version": "whole-company-world-2",
+  "classification": "PUBLIC_SYNTHETIC_SCENARIO_MECHANISM_ADAPTATION",
+  "records": [
+    {
+      "path": "docs/governance/GOVERNANCE_CONSTITUTION.md",
+      "sha256": "efa3e78c9d86786f66159c6470a163dffc77f811679d16b876f049bc23498cef",
+      "mechanism": "Local envelope authority; no invented monthly board vote or numeric delegation threshold.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "docs/governance/ENTERPRISE_AUTHORITY_CAPITAL_AND_EXECUTIVE_RHYTHM.md",
+      "sha256": "ae3593997b0bba2ace0cd4d9864374278b7a54f9c3c527c63a9b7143aecd997b",
+      "mechanism": "Continuous local decisions; no use-it-or-lose-it budget.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "docs/organization/DECISION_RIGHTS_AND_OPERATING_GATES.md",
+      "sha256": "590b398c3c44b872a52b932a1aec64bf4b7ac372aba5bab556458e4e18296d41",
+      "mechanism": "Bounded experiments; independent field qualification and accountable operating owner; change, kill or transfer.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "docs/governance/2026_ENTITY_AND_BOARD_GOVERNANCE_DECISIONS.md",
+      "sha256": "ae8001b487a7196a697022de965f79e58c447e922e65383ad6446eaf4e763800",
+      "mechanism": "Entity boundaries follow necessity, not product names.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "docs/finance/evidence/company-closeout/ADOPTED_PARENT_TAX.md",
+      "sha256": "e16949da85e3a13ee709a3c3b26c4ac7396f3cb60d519aa848f3cc53450f8673",
+      "mechanism": "Six legal book identities; management-accrual basis; do not claim tax or GAAP completion from this operating fixture.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "enterprise/operations/docs/management.md",
+      "sha256": "dde57353a66314163d791dc872c6299a754e2533884c039a14c72a4c5a954145",
+      "mechanism": "Authorized occupied positions; paid leave retains salary without capacity.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "enterprise/operations/workforce.py",
+      "sha256": "c529639f3ef9e50256d3db2459a93a4dc617ee445937476c0b1640bcf67798ef",
+      "mechanism": "Single payroll allocation and finite workforce-derived capacity.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations.",
+      "top_level_interfaces": [
+        "start_scenario",
+        "_apply",
+        "WorkforceMixin",
+        "validate"
+      ]
+    },
+    {
+      "path": "enterprise/operations/docs/research.md",
+      "sha256": "f6a7af1361ad4bfc6a0c0a9c4c6c51182db3d66b7782eafa1ab9089b0e6f47d2",
+      "mechanism": "Independent corrected replicate; qualified receiver and maintenance owner; costed capture, quarantine and downstream acceptance.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "enterprise/operations/research.py",
+      "sha256": "4933e61dcf8fd5958b386ff7936c7a014ee6bb14c31e21611c3cfbe8e730141b",
+      "mechanism": "Research validation and recovery accounting patterns.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations.",
+      "top_level_interfaces": [
+        "digest",
+        "split",
+        "start_scenario",
+        "ResearchMixin",
+        "validate",
+        "_apportion",
+        "_service_days",
+        "build_industrial_detail"
+      ]
+    },
+    {
+      "path": "enterprise/operations/docs/commercial.md",
+      "sha256": "ef896e84c66e03eff7adecb3e3f6b7c082b28e618f4183ec37fc7568f2b45416",
+      "mechanism": "Support and incidents reserve capacity before deployments; annual deferred revenue and monthly service recognition.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "enterprise/operations/docs/matters.md",
+      "sha256": "bd4602b653dd2839cc5cccc1d2c04db1db69362285633655cc24b52ce8cc2176",
+      "mechanism": "Matter permission before work, independent review and client-owned deliverables; no automatic Atlas license transfer.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "enterprise/operations/docs/advisory-policy.md",
+      "sha256": "11b227e208c61a1f518b5d29db3cbeba28b0191e93ea7ea5255a2f873a621cde",
+      "mechanism": "ADV-217 payout thresholds and contract cap; synthetic value component only.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "enterprise/operations/docs/credit.md",
+      "sha256": "409103fc098d56b060001db09a7c7d0321ce8ac633ea130e6cd3e17a1d319b00",
+      "mechanism": "Finite Treasury, retained unpaid obligations and host payment after customer collection.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    },
+    {
+      "path": "enterprise/operations/docs/controls.md",
+      "sha256": "6181b48cb4e63a9598a3370ed610ee40366d287aefc74a167931f00e4f902ee8",
+      "mechanism": "Source-specific independent review; retain failed qualification and custody rather than relabeling them as success.",
+      "reuse": "Adapt public mechanism; new SCENARIO quantities; do not import historical record populations."
+    }
+  ],
+  "fixture_assumptions": [
+    "New integer-cent amounts, occupancy counts, probabilities, cash and bounded private edition inputs; not company history.",
+    "Four capacity units per available fixture position and one additional later-month unit per qualified transfer are explicit toy scaling, not calibrated causal elasticities.",
+    "The per-month spending ceiling covers authored payroll, supplier purchase, two research attempts and one capture lot; it is not a legal delegation threshold.",
+    "One supplier lot, one deployment opportunity, one bounded research phase, one capture batch and one selected Advisory value component per month; existing unpaid liabilities and stock carry forward.",
+    "Annual Atlas fee is prepaid billed and recognized monthly when permitted service occurs.",
+    "80 actions per month and 1\u201312 months are software training horizons, not real operating calendars."
+  ],
+  "excluded": [
+    "No private authored Company Paths scenario values or historical personnel records.",
+    "No fabricated board rules, legal thresholds, new entity creation or authoritative operating permission.",
+    "No claim of real-world causal calibration, language understanding, accounting certification or production tenancy."
+  ]
+}

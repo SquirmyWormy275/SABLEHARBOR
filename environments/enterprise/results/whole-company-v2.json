@@ -1,0 +1,849 @@
+{
+  "version": "whole-company-world-2",
+  "python": "3.12.14",
+  "periods": 3,
+  "training": [
+    {
+      "seed": 0,
+      "episodes": 400,
+      "checkpoint_sha256": "2d95658c7ede33cf2642762585ff76b2a27fceb29cb13f7813891c583c79e386",
+      "learned_states": 5566,
+      "test": {
+        "version": "whole-company-world-2",
+        "policy": "qlearning",
+        "split": "test",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ],
+            "mean_return": 4.430111,
+            "mean_steps": 88.53333333333333,
+            "mean_periods_closed": 3,
+            "mean_closing_cash": 306090.8333333333,
+            "invalid_actions": 0,
+            "unseen_states": 25,
+            "invariant_failures": 0,
+            "trace_set_sha256": "96a6085dfb838943f13a017f398f3281219a965b512c9f5c50c69363a0f4add3"
+          }
+        },
+        "mean_success": 1.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.2222222222222222
+          },
+          "atlas-meridian": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8222222222222222
+          },
+          "willow": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.32222222222222224
+          },
+          "project-cradle": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.24444444444444444
+          },
+          "pale-sun": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8444444444444444
+          },
+          "american-resource-utility": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8111111111111111
+          },
+          "advisory": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.2222222222222222
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      },
+      "stress": {
+        "version": "whole-company-world-2",
+        "policy": "qlearning",
+        "split": "stress",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ],
+            "mean_return": 3.8872293333333334,
+            "mean_steps": 98.36666666666666,
+            "mean_periods_closed": 3,
+            "mean_closing_cash": 304656.23333333334,
+            "invalid_actions": 0,
+            "unseen_states": 33,
+            "invariant_failures": 0,
+            "trace_set_sha256": "0239af2d7c378aa9798dea5c868410b2fb276f73b68a9fc00a9dffe6c5a98a2d"
+          }
+        },
+        "mean_success": 1.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.26666666666666666
+          },
+          "atlas-meridian": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.6555555555555556
+          },
+          "willow": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.26666666666666666
+          },
+          "project-cradle": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.16666666666666666
+          },
+          "pale-sun": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.5444444444444444
+          },
+          "american-resource-utility": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.6
+          },
+          "advisory": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.1111111111111111
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      }
+    },
+    {
+      "seed": 17,
+      "episodes": 400,
+      "checkpoint_sha256": "e18025a58d07d6221f7bbec0811ee65136f42fad8d2b22702cbfac1e954638bb",
+      "learned_states": 5886,
+      "test": {
+        "version": "whole-company-world-2",
+        "policy": "qlearning",
+        "split": "test",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ],
+            "mean_return": 4.7486180000000004,
+            "mean_steps": 90.43333333333334,
+            "mean_periods_closed": 3,
+            "mean_closing_cash": 307087.0333333333,
+            "invalid_actions": 0,
+            "unseen_states": 58,
+            "invariant_failures": 0,
+            "trace_set_sha256": "d1bb32b9d7e35962e39bfff91661653550986d989abf8b11258a1f9e1eaac4de"
+          }
+        },
+        "mean_success": 1.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.4222222222222222
+          },
+          "atlas-meridian": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8222222222222222
+          },
+          "willow": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.5333333333333333
+          },
+          "project-cradle": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.4
+          },
+          "pale-sun": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8444444444444444
+          },
+          "american-resource-utility": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8111111111111111
+          },
+          "advisory": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.32222222222222224
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      },
+      "stress": {
+        "version": "whole-company-world-2",
+        "policy": "qlearning",
+        "split": "stress",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ],
+            "mean_return": 4.060838666666666,
+            "mean_steps": 101.23333333333333,
+            "mean_periods_closed": 3,
+            "mean_closing_cash": 304994.7,
+            "invalid_actions": 0,
+            "unseen_states": 59,
+            "invariant_failures": 0,
+            "trace_set_sha256": "f19813b56566c45ae346a8ffa09af7a1a10fdcbe0a757637665132c35a593974"
+          }
+        },
+        "mean_success": 1.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.4
+          },
+          "atlas-meridian": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.6555555555555556
+          },
+          "willow": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.45555555555555555
+          },
+          "project-cradle": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.25555555555555554
+          },
+          "pale-sun": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.5444444444444444
+          },
+          "american-resource-utility": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.6
+          },
+          "advisory": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.1
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      }
+    },
+    {
+      "seed": 42,
+      "episodes": 400,
+      "checkpoint_sha256": "ab23d58076146c9cc87d570a79b9dbec41d4c5e85be4d00ace92c7759999fc46",
+      "learned_states": 5708,
+      "test": {
+        "version": "whole-company-world-2",
+        "policy": "qlearning",
+        "split": "test",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ],
+            "mean_return": 4.485398666666667,
+            "mean_steps": 90.9,
+            "mean_periods_closed": 3,
+            "mean_closing_cash": 306331.3,
+            "invalid_actions": 0,
+            "unseen_states": 56,
+            "invariant_failures": 0,
+            "trace_set_sha256": "4066b4bd746e0c5305b1b6fc905768d1251ba8e62c1f6046cf01286c915f21a4"
+          }
+        },
+        "mean_success": 1.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.28888888888888886
+          },
+          "atlas-meridian": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8222222222222222
+          },
+          "willow": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.4
+          },
+          "project-cradle": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.24444444444444444
+          },
+          "pale-sun": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8444444444444444
+          },
+          "american-resource-utility": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8111111111111111
+          },
+          "advisory": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.23333333333333334
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      },
+      "stress": {
+        "version": "whole-company-world-2",
+        "policy": "qlearning",
+        "split": "stress",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ],
+            "mean_return": 3.929992,
+            "mean_steps": 100.3,
+            "mean_periods_closed": 3,
+            "mean_closing_cash": 304349.1666666667,
+            "invalid_actions": 0,
+            "unseen_states": 41,
+            "invariant_failures": 0,
+            "trace_set_sha256": "8c6b45b953ec38a1c855cbe2cb3b1b82b3cdf446ef93558ed88f3fbb58a07c51"
+          }
+        },
+        "mean_success": 1.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.2777777777777778
+          },
+          "atlas-meridian": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.6555555555555556
+          },
+          "willow": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.3333333333333333
+          },
+          "project-cradle": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.16666666666666666
+          },
+          "pale-sun": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.5444444444444444
+          },
+          "american-resource-utility": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.6
+          },
+          "advisory": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.15555555555555556
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      }
+    }
+  ],
+  "baselines": {
+    "test": {
+      "reference": {
+        "version": "whole-company-world-2",
+        "policy": "reference",
+        "split": "test",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ],
+            "mean_return": 5.408124,
+            "mean_steps": 98.73333333333333,
+            "mean_periods_closed": 3,
+            "mean_closing_cash": 309116.2,
+            "invalid_actions": 0,
+            "unseen_states": 0,
+            "invariant_failures": 0,
+            "trace_set_sha256": "b1f32b5e69c782048179681a1fd3d67f030a0bf69010890bbd5f9f661929be1a"
+          }
+        },
+        "mean_success": 1.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8
+          },
+          "atlas-meridian": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8222222222222222
+          },
+          "willow": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.9888888888888889
+          },
+          "project-cradle": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8
+          },
+          "pale-sun": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8444444444444444
+          },
+          "american-resource-utility": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8111111111111111
+          },
+          "advisory": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.5555555555555556
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      },
+      "masked_random": {
+        "version": "whole-company-world-2",
+        "policy": "masked_random",
+        "split": "test",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ],
+            "mean_return": 3.952813,
+            "mean_steps": 123.16666666666667,
+            "mean_periods_closed": 3,
+            "mean_closing_cash": 305968.4666666667,
+            "invalid_actions": 0,
+            "unseen_states": 0,
+            "invariant_failures": 0,
+            "trace_set_sha256": "44b49426894e4ec598ae477151b0fa60d12486776ae8d2d651fcff75a98e1b51"
+          }
+        },
+        "mean_success": 1.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.18888888888888888
+          },
+          "atlas-meridian": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8222222222222222
+          },
+          "willow": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.05555555555555555
+          },
+          "project-cradle": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.4222222222222222
+          },
+          "pale-sun": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8444444444444444
+          },
+          "american-resource-utility": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8111111111111111
+          },
+          "advisory": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.08888888888888889
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      },
+      "random": {
+        "version": "whole-company-world-2",
+        "policy": "random",
+        "split": "test",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 0.0,
+            "success_interval_95": [
+              0,
+              0.11351339317396876
+            ],
+            "mean_return": -13.100358333333334,
+            "mean_steps": 80,
+            "mean_periods_closed": 0,
+            "mean_closing_cash": 299376.36666666664,
+            "invalid_actions": 2212,
+            "unseen_states": 0,
+            "invariant_failures": 0,
+            "trace_set_sha256": "aeb3368a7c49579975c6da705ea97c345449bbc6f9dfe24b5d81331f64a68f8c"
+          }
+        },
+        "mean_success": 0.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "atlas-meridian": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "willow": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "project-cradle": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "pale-sun": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "american-resource-utility": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "advisory": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      },
+      "wait": {
+        "version": "whole-company-world-2",
+        "policy": "wait",
+        "split": "test",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 0.0,
+            "success_interval_95": [
+              0,
+              0.11351339317396876
+            ],
+            "mean_return": -2.8,
+            "mean_steps": 80,
+            "mean_periods_closed": 0,
+            "mean_closing_cash": 300000,
+            "invalid_actions": 0,
+            "unseen_states": 0,
+            "invariant_failures": 0,
+            "trace_set_sha256": "5d0fb69aefb2b5c2bdeb34bf973e491c5c1d333e1dc05c84b0da2d006f6d1aeb"
+          }
+        },
+        "mean_success": 0.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "atlas-meridian": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "willow": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "project-cradle": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "pale-sun": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "american-resource-utility": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "advisory": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      }
+    },
+    "stress": {
+      "reference": {
+        "version": "whole-company-world-2",
+        "policy": "reference",
+        "split": "stress",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ],
+            "mean_return": 4.632603333333333,
+            "mean_steps": 109.26666666666667,
+            "mean_periods_closed": 3,
+            "mean_closing_cash": 306547.76666666666,
+            "invalid_actions": 0,
+            "unseen_states": 0,
+            "invariant_failures": 0,
+            "trace_set_sha256": "8fcc5be476a794f0bdb5d8871571708bf95660a5912da44ffbaac8ce8f953ada"
+          }
+        },
+        "mean_success": 1.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8444444444444444
+          },
+          "atlas-meridian": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.6555555555555556
+          },
+          "willow": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.8777777777777778
+          },
+          "project-cradle": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.4888888888888889
+          },
+          "pale-sun": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.5444444444444444
+          },
+          "american-resource-utility": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.6
+          },
+          "advisory": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.28888888888888886
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      },
+      "masked_random": {
+        "version": "whole-company-world-2",
+        "policy": "masked_random",
+        "split": "stress",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ],
+            "mean_return": 3.419710333333333,
+            "mean_steps": 132.03333333333333,
+            "mean_periods_closed": 3,
+            "mean_closing_cash": 303991.63333333336,
+            "invalid_actions": 0,
+            "unseen_states": 0,
+            "invariant_failures": 0,
+            "trace_set_sha256": "187e1ba5f2548d35e5b9d7fafe984f4b1f0b25239c95c756745b02bd819d0b23"
+          }
+        },
+        "mean_success": 1.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.17777777777777778
+          },
+          "atlas-meridian": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.6555555555555556
+          },
+          "willow": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.07777777777777778
+          },
+          "project-cradle": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.2777777777777778
+          },
+          "pale-sun": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.5444444444444444
+          },
+          "american-resource-utility": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.6
+          },
+          "advisory": {
+            "resolution_rate": 1.0,
+            "output_rate": 0.022222222222222223
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      },
+      "random": {
+        "version": "whole-company-world-2",
+        "policy": "random",
+        "split": "stress",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 0.0,
+            "success_interval_95": [
+              0,
+              0.11351339317396876
+            ],
+            "mean_return": -13.182983333333333,
+            "mean_steps": 80,
+            "mean_periods_closed": 0,
+            "mean_closing_cash": 299313.8,
+            "invalid_actions": 2228,
+            "unseen_states": 0,
+            "invariant_failures": 0,
+            "trace_set_sha256": "acc1dda96d0ab7887bc5f9bbbba6ff2509a89edd50aba3959bb8fcbe81ff0751"
+          }
+        },
+        "mean_success": 0.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "atlas-meridian": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "willow": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "project-cradle": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "pale-sun": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "american-resource-utility": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "advisory": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      },
+      "wait": {
+        "version": "whole-company-world-2",
+        "policy": "wait",
+        "split": "stress",
+        "periods": 3,
+        "start_seed": 5000,
+        "tasks": {
+          "whole_company": {
+            "episodes": 30,
+            "success_rate": 0.0,
+            "success_interval_95": [
+              0,
+              0.11351339317396876
+            ],
+            "mean_return": -2.8,
+            "mean_steps": 80,
+            "mean_periods_closed": 0,
+            "mean_closing_cash": 300000,
+            "invalid_actions": 0,
+            "unseen_states": 0,
+            "invariant_failures": 0,
+            "trace_set_sha256": "8d495560ecf79346bd18084c60d45c83e713b1a23f2302410b637499e285f130"
+          }
+        },
+        "mean_success": 0.0,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "business_results": {
+          "foundry-field": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "atlas-meridian": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "willow": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "project-cradle": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "pale-sun": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "american-resource-utility": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          },
+          "advisory": {
+            "resolution_rate": 0.0,
+            "output_rate": 0.0
+          }
+        },
+        "scope": "Source-bound SCENARIO model. Holds and outputs reported separately. Public precondition masks are shared by learned and masked-random baselines. No reference fallback at evaluation; no real-enterprise transfer claim."
+      }
+    }
+  },
+  "duration_seconds": 45.32,
+  "source_sha256": {
+    "whole_company.py": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc",
+    "whole_company_learning.py": "355fb1b831754c5455a3b306c2891e948ac4a386a8386fb2466306a64673885e"
+  },
+  "method": "Masked tabular Q-learning; 25% reference exploration; mixed train/stress. Each baseline receives identical evaluation seeds. Masked-random controls for the public action precondition mask. Success is evidence-supported company completion, not profit optimality. No trained language model or external transfer is claimed."
+}

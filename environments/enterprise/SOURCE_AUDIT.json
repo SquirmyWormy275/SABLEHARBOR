@@ -1,0 +1,151 @@
+{
+  "repository": "https://github.com/SquirmyWormy275/SABLEHARBOR.git",
+  "inspected_base": "553404fa2d618b6887c4894edc172d98161723f1",
+  "records": [
+    {
+      "path": "src/sable_harbor/accounting/ledger.py",
+      "sha256": "b76f66aa8656ab09307d41009a74412af2293cd2c3cc7be118c5cc43e2ef527e",
+      "capability": "Balanced postings; immutable closed periods; run lineage",
+      "decision": "Adapt invariants to an in-memory episode ledger; preserve the SQL ledger unchanged.",
+      "top_level_interfaces": [
+        "posting_timestamp",
+        "LedgerError",
+        "post_entry",
+        "post_draft_entries",
+        "close_period",
+        "reverse_entry",
+        "reject_posted_mutations",
+        "reject_completed_run_content_mutations",
+        "attach_generation_context",
+        "trial_balance",
+        "compare_trial_balances"
+      ]
+    },
+    {
+      "path": "src/sable_harbor/commercial/contract_to_cash.py",
+      "sha256": "708d29f2113937a7f4ce54f97f4d6ec4c460bc1b25f416a53d35c3302f6623fe",
+      "capability": "Invoice, deferred revenue, recognition and cash receipt transitions",
+      "decision": "Use the same direction of causality and debit/credit relationships in the service workflow.",
+      "top_level_interfaces": [
+        "account_id",
+        "_missing",
+        "_line",
+        "create_foundry_contract_flow",
+        "recognize_month",
+        "receive_cash"
+      ]
+    },
+    {
+      "path": "src/sable_harbor/logistics/flows.py",
+      "sha256": "9f498bdf67dce59a9166a8aac9ecd3a1ae74be2087279cb1ac05f95859341c78",
+      "capability": "Waybill revenue, cost, custody and cash flow",
+      "decision": "Separate dispatch, acceptance, billing and collection into agent-controlled steps.",
+      "top_level_interfaces": [
+        "_account",
+        "_line",
+        "_post",
+        "operate_waybill"
+      ]
+    },
+    {
+      "path": "enterprise/business/model.py",
+      "sha256": "e1d795b155cb268245622f9ba2c9387c1f8d4863b3f95bea36edc56c3c62fa8f",
+      "capability": "Conditional operational drivers; receivables, inventory, deferred income",
+      "decision": "Reuse balance-sheet categories and finite settlement assumptions; do not import calibration data.",
+      "top_level_interfaces": [
+        "amount",
+        "money",
+        "period",
+        "load_inputs",
+        "fingerprint",
+        "check_inputs",
+        "BusinessModel"
+      ]
+    },
+    {
+      "path": "enterprise/operations/workforce.py",
+      "sha256": "c529639f3ef9e50256d3db2459a93a4dc617ee445937476c0b1640bcf67798ef",
+      "capability": "Effective staffing events; finite delivery capacity",
+      "decision": "Retain as a reusable source engine; staffing decisions are not part of the five accepted task families.",
+      "top_level_interfaces": [
+        "start_scenario",
+        "_apply",
+        "WorkforceMixin",
+        "validate"
+      ]
+    },
+    {
+      "path": "enterprise/runtime/temporal.py",
+      "sha256": "72f025e713bf1b5b19c49d283eafd4d9d4fab9492e0423dba3ccd3b2692e712d",
+      "capability": "Effective/recorded clocks; evidence-required transitions",
+      "decision": "Adapt knowledge-cutoff checks and predecessor guards to delayed documents.",
+      "top_level_interfaces": [
+        "construction",
+        "baseline_events"
+      ]
+    },
+    {
+      "path": "enterprise/runtime/security.py",
+      "sha256": "7f80307e4a730c6e1b6760d650ff3d49f1b5bdf458bc7f3afca59ce6efa757fb",
+      "capability": "Explicit security boundaries for runtime evidence",
+      "decision": "Keep original policies; authorize environment actors independently.",
+      "top_level_interfaces": [
+        "authorize",
+        "disclosed_context",
+        "delegate",
+        "revoke_graph",
+        "restore",
+        "assess_evidence",
+        "sla"
+      ]
+    },
+    {
+      "path": "enterprise/operations/exports.py",
+      "sha256": "e85cbea242e0b26afbc521c85c9714843576f9b986a6a3b133ce28634a51cf18",
+      "capability": "Allowlisted exports and declared schema",
+      "decision": "Use explicit actor/evaluator projections, not recursive file exports.",
+      "top_level_interfaces": [
+        "write_json",
+        "columns",
+        "csv_table",
+        "validate_schema",
+        "proposed_scope",
+        "database",
+        "verify_database",
+        "inventory",
+        "collect_tables",
+        "write_packages",
+        "content_hash"
+      ]
+    },
+    {
+      "path": "environments/enterprise/src/sable_harbor_env/engine.py",
+      "sha256": "a3ed792a3e30f3411d02344bc83dfd014de403b1e0a832cf85402cab0c2f4a80",
+      "capability": "Versioned trace hashes and replay",
+      "decision": "Reuse canonical digest; retain original InvoiceReview-v0 unchanged.",
+      "top_level_interfaces": [
+        "digest",
+        "Scenario",
+        "generate",
+        "Episode",
+        "replay"
+      ]
+    },
+    {
+      "path": "environments/enterprise/src/sable_harbor_env/learning.py",
+      "sha256": "5a6e390f7d2017de2cc1661ae9d2edbfd93e2986c1f39a8ee984ee0002b2d3da",
+      "capability": "Baselines and sampled-episode confidence intervals",
+      "decision": "Reuse Wilson interval; separately version the company learner.",
+      "top_level_interfaces": [
+        "state_key",
+        "evidence_policy",
+        "choose",
+        "run_episode",
+        "interval",
+        "evaluate",
+        "train",
+        "load_checkpoint"
+      ]
+    }
+  ]
+}

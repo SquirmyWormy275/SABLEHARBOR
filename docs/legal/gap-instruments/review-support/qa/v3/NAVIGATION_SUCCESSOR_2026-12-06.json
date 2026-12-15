@@ -1,0 +1,30 @@
+{
+  "record_id": "SH-LEGAL-V3-NAVIGATION-SUCCESSOR-2026-12-06",
+  "state": "AUTOMATED_NAVIGATION_REVIEW",
+  "historical_receipt_sha256": "177c3e64fa7dc00df005a42c29d1e1d9192cd31cb2db711dc3e6bbf8be7321e1",
+  "previous_successor_sha256": "74aacc6b5cbf427498fc1b4a729f0a98fec1f4ba59a44575bd8b1db29339dc16",
+  "reviewed_reader_revision": "553404fa2d618b6887c4894edc172d98161723f1",
+  "records": [
+    {
+      "path": "docs/reader/usability/RESULTS.json",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "db7f50a06446ebcef37c850092a4055bd699e9c969a367df9c0ba58d70116932",
+      "previous_current_sha256": "adc4f48c85ee1d295b2d8a9f174b8a98079537e420fbb23096b3e00293b0a6e7",
+      "current_sha256": "0234b91cd71eaf09cedbdb83af477b29e07a17e45aba7f844b91beafce0e8e32",
+      "scope": "Public environment README and software-license navigation; preserve historical legal-design review."
+    },
+    {
+      "path": "tools/legal_gaps/validate_practical_work.py",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "9d8682a15cc655ae7ed124ff459d769a0547270f17d1316eb886e40fbb363861",
+      "previous_current_sha256": "f4aee763502e0293c42dc022943607d086d681c75b3b26da68688f2cc5741c8a",
+      "current_sha256": "2d3b71ee5faedf684158ac766fe4f97744e70bcc4b19bf1726940a868e4f563d",
+      "scope": "Public environment README and software-license navigation; preserve historical legal-design review."
+    }
+  ],
+  "verification": {
+    "complete_document_routes": 6,
+    "method": "Replay the six document routes and verify their promised PDF contents and workbook sheets. Verify each navigation hash against its predecessor.",
+    "limits": "Not a new legal-design review, human-user study or owner acceptance of draft legal instruments."
+  }
+}

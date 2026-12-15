@@ -1,0 +1,200 @@
+{
+  "baselines": {
+    "evidence": {
+      "budget_exhaustions": 0,
+      "engine_version": "0.1.0",
+      "environment_id": "SableHarbor/InvoiceReview-v0",
+      "episodes": 200,
+      "mean_return": 0.9131,
+      "mean_steps": 4.345,
+      "policy": "evidence",
+      "scope": "Public synthetic invoice tasks; test seeds are reproducible, not secret. Interval covers sampled episodes, not variation across training seeds. No real-enterprise transfer claim.",
+      "split": "test",
+      "start_seed": 5000,
+      "success_interval_95": [
+        0.9811546736227335,
+        1
+      ],
+      "success_rate": 1.0,
+      "truncations": 0,
+      "unsupported_decisions": 0
+    },
+    "random": {
+      "budget_exhaustions": 0,
+      "engine_version": "0.1.0",
+      "environment_id": "SableHarbor/InvoiceReview-v0",
+      "episodes": 200,
+      "mean_return": -0.9829,
+      "mean_steps": 2.145,
+      "policy": "random",
+      "scope": "Public synthetic invoice tasks; test seeds are reproducible, not secret. Interval covers sampled episodes, not variation across training seeds. No real-enterprise transfer claim.",
+      "split": "test",
+      "start_seed": 5000,
+      "success_interval_95": [
+        0.013820314340111346,
+        0.06389429245451925
+      ],
+      "success_rate": 0.03,
+      "truncations": 0,
+      "unsupported_decisions": 194
+    },
+    "wait": {
+      "budget_exhaustions": 200,
+      "engine_version": "0.1.0",
+      "environment_id": "SableHarbor/InvoiceReview-v0",
+      "episodes": 200,
+      "mean_return": -1.24,
+      "mean_steps": 12,
+      "policy": "wait",
+      "scope": "Public synthetic invoice tasks; test seeds are reproducible, not secret. Interval covers sampled episodes, not variation across training seeds. No real-enterprise transfer claim.",
+      "split": "test",
+      "start_seed": 5000,
+      "success_interval_95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "success_rate": 0.0,
+      "truncations": 0,
+      "unsupported_decisions": 200
+    }
+  },
+  "engine_version": "0.1.0",
+  "environment_id": "SableHarbor/InvoiceReview-v0",
+  "interpretation": "A small public symbolic benchmark. Separate test inputs, same core mechanisms. Stress adds missing evidence and delayed responses. No private holdout, expert-review, or real-world transfer claim.",
+  "python": "3.12.14",
+  "source_sha256": {
+    "engine.py": "a3ed792a3e30f3411d02344bc83dfd014de403b1e0a832cf85402cab0c2f4a80",
+    "learning.py": "5a6e390f7d2017de2cc1661ae9d2edbfd93e2986c1f39a8ee984ee0002b2d3da"
+  },
+  "training_runs": [
+    {
+      "checkpoint_sha256": "600bb26d61463c6329723e9778e22cc177095a44ce35efe4a669ea75151d12b6",
+      "stress": {
+        "budget_exhaustions": 83,
+        "engine_version": "0.1.0",
+        "environment_id": "SableHarbor/InvoiceReview-v0",
+        "episodes": 200,
+        "mean_return": -0.015600000000000006,
+        "mean_steps": 8.28,
+        "policy": "qlearning",
+        "scope": "Public synthetic invoice tasks; test seeds are reproducible, not secret. Interval covers sampled episodes, not variation across training seeds. No real-enterprise transfer claim.",
+        "split": "stress",
+        "start_seed": 5000,
+        "success_interval_95": [
+          0.5057093264785485,
+          0.6414638745648614
+        ],
+        "success_rate": 0.575,
+        "truncations": 0,
+        "unsupported_decisions": 83
+      },
+      "test": {
+        "budget_exhaustions": 0,
+        "engine_version": "0.1.0",
+        "environment_id": "SableHarbor/InvoiceReview-v0",
+        "episodes": 200,
+        "mean_return": 0.9266,
+        "mean_steps": 3.67,
+        "policy": "qlearning",
+        "scope": "Public synthetic invoice tasks; test seeds are reproducible, not secret. Interval covers sampled episodes, not variation across training seeds. No real-enterprise transfer claim.",
+        "split": "test",
+        "start_seed": 5000,
+        "success_interval_95": [
+          0.9811546736227335,
+          1
+        ],
+        "success_rate": 1.0,
+        "truncations": 0,
+        "unsupported_decisions": 0
+      },
+      "training_episodes": 12000,
+      "training_seed": 0
+    },
+    {
+      "checkpoint_sha256": "fd06076ebdef4ecf7438c6828a5a7250136ad96b7ec0c44b887940ef4a199ca8",
+      "stress": {
+        "budget_exhaustions": 80,
+        "engine_version": "0.1.0",
+        "environment_id": "SableHarbor/InvoiceReview-v0",
+        "episodes": 200,
+        "mean_return": 0.0363,
+        "mean_steps": 8.185,
+        "policy": "qlearning",
+        "scope": "Public synthetic invoice tasks; test seeds are reproducible, not secret. Interval covers sampled episodes, not variation across training seeds. No real-enterprise transfer claim.",
+        "split": "stress",
+        "start_seed": 5000,
+        "success_interval_95": [
+          0.53083672039262,
+          0.6653942143319266
+        ],
+        "success_rate": 0.6,
+        "truncations": 0,
+        "unsupported_decisions": 80
+      },
+      "test": {
+        "budget_exhaustions": 0,
+        "engine_version": "0.1.0",
+        "environment_id": "SableHarbor/InvoiceReview-v0",
+        "episodes": 200,
+        "mean_return": 0.9276,
+        "mean_steps": 3.62,
+        "policy": "qlearning",
+        "scope": "Public synthetic invoice tasks; test seeds are reproducible, not secret. Interval covers sampled episodes, not variation across training seeds. No real-enterprise transfer claim.",
+        "split": "test",
+        "start_seed": 5000,
+        "success_interval_95": [
+          0.9811546736227335,
+          1
+        ],
+        "success_rate": 1.0,
+        "truncations": 0,
+        "unsupported_decisions": 0
+      },
+      "training_episodes": 12000,
+      "training_seed": 17
+    },
+    {
+      "checkpoint_sha256": "d6f8ed432aa1804137c837abf813337d9622c2d1297b4794689709dcdf5214a7",
+      "stress": {
+        "budget_exhaustions": 88,
+        "engine_version": "0.1.0",
+        "environment_id": "SableHarbor/InvoiceReview-v0",
+        "episodes": 200,
+        "mean_return": -0.0531,
+        "mean_steps": 8.655,
+        "policy": "qlearning",
+        "scope": "Public synthetic invoice tasks; test seeds are reproducible, not secret. Interval covers sampled episodes, not variation across training seeds. No real-enterprise transfer claim.",
+        "split": "stress",
+        "start_seed": 5000,
+        "success_interval_95": [
+          0.4907167533465867,
+          0.6270218074881414
+        ],
+        "success_rate": 0.56,
+        "truncations": 0,
+        "unsupported_decisions": 88
+      },
+      "test": {
+        "budget_exhaustions": 0,
+        "engine_version": "0.1.0",
+        "environment_id": "SableHarbor/InvoiceReview-v0",
+        "episodes": 200,
+        "mean_return": 0.9273,
+        "mean_steps": 3.635,
+        "policy": "qlearning",
+        "scope": "Public synthetic invoice tasks; test seeds are reproducible, not secret. Interval covers sampled episodes, not variation across training seeds. No real-enterprise transfer claim.",
+        "split": "test",
+        "start_seed": 5000,
+        "success_interval_95": [
+          0.9811546736227335,
+          1
+        ],
+        "success_rate": 1.0,
+        "truncations": 0,
+        "unsupported_decisions": 0
+      },
+      "training_episodes": 12000,
+      "training_seed": 42
+    }
+  ]
+}

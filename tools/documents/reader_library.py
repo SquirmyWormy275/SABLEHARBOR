@@ -281,10 +281,8 @@ def populate(
                 "Manifested Markdown/PDF pair; native transactional coverage is a separate check."
             )
             queue = "Existing controlled-publication maintenance"
-        elif path.startswith(("docs/wiki/", "docs/reader/")) or Path(path).name in {
-            "README.md",
-            "MAINTAINERS.md",
-        }:
+        elif (path.startswith(("docs/wiki/", "docs/reader/", "environments/enterprise/"))
+              or path == "LICENSE.md" or Path(path).name in {"README.md", "MAINTAINERS.md"}):
             state = "READER_OR_MAINTENANCE_PAGE"
             reason = (
                 "Navigation/maintenance text; not presented as an in-universe corporate instrument."

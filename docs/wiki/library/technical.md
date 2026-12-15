@@ -7,7 +7,7 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 ## `.`
 
 - [Contributing to Sable Harbor](../../../CONTRIBUTING.md) — MD
-- [All Rights Reserved](../../../LICENSE.md) — MD
+- [Software and content licensing](../../../LICENSE.md) — MD
 - [Maintainer Rules](../../../MAINTAINERS.md) — MD
 - [SABLE HARBOR](../../../README.md) — MD
 - [Red Wash and Pale Sun](../../../RED_WASH.md) — MD
@@ -308,6 +308,7 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 
 ## `docs/releases`
 
+- [Public agent environment releases](../../releases/AGENT_ENVIRONMENT_RELEASES.md) — MD
 - [Business-driven finance releases](../../releases/BUSINESS_FINANCE_RELEASES.md) — MD
 - [Business operations releases](../../releases/BUSINESS_OPERATIONS_RELEASES.md) — MD
 - [Closeout evidence releases](../../releases/CLOSEOUT_EVIDENCE_RELEASES.md) — MD
@@ -496,6 +497,25 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 
 - [Conditional mine utility ROT continuation](../../../enterprise/closeout/INDUSTRIAL_TAX_FUTURE.md) — MD
 - [State receipt apportionment — company closeout](../../../enterprise/closeout/STATE_APPORTIONMENT.md) — MD
+
+## `environments/enterprise`
+
+- [Open environment and commercial Control](../../../environments/enterprise/ARCHITECTURE.md) — MD
+- [CompanyWorkflow-v1 contract](../../../environments/enterprise/CONTRACT.md) — MD
+- [Whole-company environment delivery](../../../environments/enterprise/DELIVERY.md) — MD
+- [Evaluation and release evidence](../../../environments/enterprise/EVALUATION.md) — MD
+- [InvoiceReview-v0 contract](../../../environments/enterprise/INVOICE_CONTRACT.md) — MD
+- [SABLE HARBOR agent environments](../../../environments/enterprise/README.md) — MD
+- [CompanyWorkflow-v1 task cards](../../../environments/enterprise/TASKS.md) — MD
+- [Operating and strategic decisions in one episode](../../../environments/enterprise/UNIFIED_COMPANY.md) — MD
+- [Operate the seven-business company world](../../../environments/enterprise/WHOLE_COMPANY.md) — MD
+
+## `environments/enterprise/benchmarks`
+
+- [Capability matrix: measured strengths and remaining gaps](../../../environments/enterprise/benchmarks/capability-matrix.md) — MD
+- [Liquidity and delayed obligation survival](../../../environments/enterprise/benchmarks/liquidity-delayed-obligation.md) — MD
+- [Multi-business operating output under constraints](../../../environments/enterprise/benchmarks/multi-business-operating-output.md) — MD
+- [Transactional integrity and evidence timing](../../../environments/enterprise/benchmarks/transactional-integrity.md) — MD
 
 ## `evidence/closeout`
 

@@ -121,9 +121,23 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # tools/documents/README.md (#204) and the README navigation successor.
     # November 30: verified the freight walkthrough, three navigation entries
     # and PDF setup guide account for all five updated reader paths.
+    # December 6: public environment software documentation and licensing refresh.
+    # Exact logical comparison is in environments/enterprise/results/catalog-review.json.
+    # Institutional objects, relationships, publication pairs and evidence stay equal;
+    # software guides are maintenance pages, not new corporate publications.
+    # December 15: reviewed against accepted main 13770865; reader inventory
+    # grows 1,748 -> 1,751 for the release, unified and whole-company guides,
+    # with five existing reader pages refreshed. Institutional, publication,
+    # evidence and counterpart-audit tables remain exact-equal. Full SQLite
+    # integrity and foreign keys pass. Exact logical comparison is retained in
+    # environments/enterprise/results/catalog-review-v0.3.json; exact bytes only.
+    # December 15 benchmark entry points (PR #289): four new reader cards and
+    # six documentation hash/text refreshes; all institutional, relationship,
+    # publication and evidence rows remain unchanged. Reader regeneration and
+    # independent logical comparison passed. Preserve this exact-byte pin.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16562176,
-        "e4c5fb20297e316a3ae7e5aad1be3e877211aff2cd7cffce4a2ca1fbb8c7da02",
+        16764928,
+        "c1ea7cc40e939654aceb0a6535f1aaec14f4abb1ead767cc6e4f90882e1170ed",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery

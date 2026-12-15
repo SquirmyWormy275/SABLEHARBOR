@@ -1,0 +1,942 @@
+{
+  "version": "company-world-1",
+  "python": "3.12.14",
+  "training": [
+    {
+      "seed": 0,
+      "episodes": 4000,
+      "checkpoint_sha256": "d6bce886b4ac05dc334a96734fa948a902a4855019b807bc9462fc0093dd50a1",
+      "test": {
+        "version": "company-world-1",
+        "policy": "qlearning",
+        "split": "test",
+        "start_seed": 5000,
+        "tasks": {
+          "procure_to_pay": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 2.1568,
+            "mean_steps": 8.44,
+            "invalid_actions": 42,
+            "unseen_states": 0,
+            "trace_set_sha256": "f0c9e8af9873204e796f3f163ce84df5bfd138b2d332a688976ec737f0e66627"
+          },
+          "freight_to_cash": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 2.1559,
+            "mean_steps": 7.69,
+            "invalid_actions": 48,
+            "unseen_states": 0,
+            "trace_set_sha256": "dc7b4a9a940bacbd5848e4561e9e9576492fc6b57a1ae9bc492adc8356a20d49"
+          },
+          "revenue_cutoff": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 1.9772999999999998,
+            "mean_steps": 6.11,
+            "invalid_actions": 44,
+            "unseen_states": 0,
+            "trace_set_sha256": "860ad17397f34999bbcbd111638e4744b2fa2a68a858867ff7465a9e905c274e"
+          },
+          "treasury_close": {
+            "episodes": 100,
+            "success_rate": 0.95,
+            "success_interval_95": [
+              0.8882495307680808,
+              0.9784563208456319
+            ],
+            "mean_return": 1.5478,
+            "mean_steps": 19.1,
+            "invalid_actions": 183,
+            "unseen_states": 115,
+            "trace_set_sha256": "a14445c2d15f92e30e3fe38e2e6041d6b4f4b62c0b7e5071a838d934e91f76c6"
+          },
+          "company_close": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 2.58,
+            "mean_steps": 18,
+            "invalid_actions": 100,
+            "unseen_states": 0,
+            "trace_set_sha256": "bcf79f53076da707204bca2c741432e7f87fc2a231a50fe739b79de9d3943016"
+          }
+        },
+        "mean_success": 0.99,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+      },
+      "stress": {
+        "version": "company-world-1",
+        "policy": "qlearning",
+        "split": "stress",
+        "start_seed": 5000,
+        "tasks": {
+          "procure_to_pay": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 1.9865,
+            "mean_steps": 12.87,
+            "invalid_actions": 132,
+            "unseen_states": 0,
+            "trace_set_sha256": "fa300e1e9fadce549814ed716034ad853a686864ee6153713b77f24711519ef8"
+          },
+          "freight_to_cash": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 1.7432999999999998,
+            "mean_steps": 15.49,
+            "invalid_actions": 287,
+            "unseen_states": 14,
+            "trace_set_sha256": "67ac90398e0f342b8a46a25309f915bb16e8e633bab9a87f15c534db61675d0c"
+          },
+          "revenue_cutoff": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 1.786,
+            "mean_steps": 10.68,
+            "invalid_actions": 148,
+            "unseen_states": 0,
+            "trace_set_sha256": "c69ebe3391c479c78eea9d0cd9fc55bf60c2d81676dc64b2a54f3c3d35a021ee"
+          },
+          "treasury_close": {
+            "episodes": 100,
+            "success_rate": 0.96,
+            "success_interval_95": [
+              0.9016292856411208,
+              0.9843366960084523
+            ],
+            "mean_return": 1.6288,
+            "mean_steps": 18.88,
+            "invalid_actions": 156,
+            "unseen_states": 0,
+            "trace_set_sha256": "424ece40383d376e71a78d2ec2329d7254a1b9cddae1b1e4d239d73dd42d2951"
+          },
+          "company_close": {
+            "episodes": 100,
+            "success_rate": 0.91,
+            "success_interval_95": [
+              0.837737871472837,
+              0.9519274599974348
+            ],
+            "mean_return": 1.4964,
+            "mean_steps": 22.34,
+            "invalid_actions": 573,
+            "unseen_states": 103,
+            "trace_set_sha256": "42f4c21ae968473a1a8679b178350658d86a828724d45e2ffc673ee488fe839d"
+          }
+        },
+        "mean_success": 0.974,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+      }
+    },
+    {
+      "seed": 17,
+      "episodes": 4000,
+      "checkpoint_sha256": "286a131fac3e4f94e77ff17038d71c2dba3c4789f5e0b749c1f9833e8dc457b8",
+      "test": {
+        "version": "company-world-1",
+        "policy": "qlearning",
+        "split": "test",
+        "start_seed": 5000,
+        "tasks": {
+          "procure_to_pay": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 2.2014,
+            "mean_steps": 7.62,
+            "invalid_actions": 16,
+            "unseen_states": 0,
+            "trace_set_sha256": "886f36fc15d4ee436a1b6aa541983d0fbd69dbda89c3df9747bf05237810ad03"
+          },
+          "freight_to_cash": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 2.2224,
+            "mean_steps": 7.76,
+            "invalid_actions": 0,
+            "unseen_states": 0,
+            "trace_set_sha256": "2039148c45a31e42e4913ea7a22f78402868cc0d3d23856749904661a96e7a1e"
+          },
+          "revenue_cutoff": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 2.0401,
+            "mean_steps": 5.99,
+            "invalid_actions": 0,
+            "unseen_states": 0,
+            "trace_set_sha256": "5e47cef01b967085fb0d3194406a95c3348b5a019959c18f6b19fc49fcb64138"
+          },
+          "treasury_close": {
+            "episodes": 100,
+            "success_rate": 0.88,
+            "success_interval_95": [
+              0.8018790057328857,
+              0.9300059356298052
+            ],
+            "mean_return": 1.2866,
+            "mean_steps": 17.78,
+            "invalid_actions": 174,
+            "unseen_states": 25,
+            "trace_set_sha256": "4fb7bae6b08ac03065c7dcfbb707c8380c0b6792e4382a292ce7a553933c1b4c"
+          },
+          "company_close": {
+            "episodes": 100,
+            "success_rate": 0.97,
+            "success_interval_95": [
+              0.9154806357094724,
+              0.9897454759759611
+            ],
+            "mean_return": 2.4330000000000003,
+            "mean_steps": 18.66,
+            "invalid_actions": 106,
+            "unseen_states": 36,
+            "trace_set_sha256": "56653f80bff5b682ba6711c83289504c862153f55ed90a665742af71263dff84"
+          }
+        },
+        "mean_success": 0.97,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+      },
+      "stress": {
+        "version": "company-world-1",
+        "policy": "qlearning",
+        "split": "stress",
+        "start_seed": 5000,
+        "tasks": {
+          "procure_to_pay": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 2.0496,
+            "mean_steps": 12.3,
+            "invalid_actions": 91,
+            "unseen_states": 9,
+            "trace_set_sha256": "73d945be4a94b3007b934456bcf357ddf385b058a477fb4ff8fa589892e367a8"
+          },
+          "freight_to_cash": {
+            "episodes": 100,
+            "success_rate": 0.77,
+            "success_interval_95": [
+              0.6784561697712622,
+              0.8415673411969654
+            ],
+            "mean_return": 0.1856,
+            "mean_steps": 20.06,
+            "invalid_actions": 692,
+            "unseen_states": 82,
+            "trace_set_sha256": "a0589ed8a00a31ff0d4ead39fd6a9ebe46a59bc38e152b95a95aa70fc191fcba"
+          },
+          "revenue_cutoff": {
+            "episodes": 100,
+            "success_rate": 0.97,
+            "success_interval_95": [
+              0.9154806357094724,
+              0.9897454759759611
+            ],
+            "mean_return": 1.4372,
+            "mean_steps": 13.24,
+            "invalid_actions": 291,
+            "unseen_states": 120,
+            "trace_set_sha256": "cfb3b105f02e6ed230f25edf4f40b112292c15a5d449376d93c27c5a970545ab"
+          },
+          "treasury_close": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 1.8104,
+            "mean_steps": 18.66,
+            "invalid_actions": 145,
+            "unseen_states": 0,
+            "trace_set_sha256": "aa14ae14b4551dac3a0257af1f887d9451091582de6ec7819b9ac6f094fbd63a"
+          },
+          "company_close": {
+            "episodes": 100,
+            "success_rate": 0.97,
+            "success_interval_95": [
+              0.9154806357094724,
+              0.9897454759759611
+            ],
+            "mean_return": 2.1122,
+            "mean_steps": 21.32,
+            "invalid_actions": 314,
+            "unseen_states": 146,
+            "trace_set_sha256": "62dcc25c8c835db9484ee49404d9ff8a988f7fdd2dc98c5c3c9d00eb19f883db"
+          }
+        },
+        "mean_success": 0.942,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+      }
+    },
+    {
+      "seed": 42,
+      "episodes": 4000,
+      "checkpoint_sha256": "2c71aa952fc86b2440eaea1b3510f4124496e449766b8cb6e6a81cb6113f28c2",
+      "test": {
+        "version": "company-world-1",
+        "policy": "qlearning",
+        "split": "test",
+        "start_seed": 5000,
+        "tasks": {
+          "procure_to_pay": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 2.2236,
+            "mean_steps": 7.64,
+            "invalid_actions": 0,
+            "unseen_states": 0,
+            "trace_set_sha256": "7854393cd88e60c2e23efa8de26c6dd4b4d2dc44c5c18ceb5706ba539bf38bbf"
+          },
+          "freight_to_cash": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 2.2221,
+            "mean_steps": 7.79,
+            "invalid_actions": 0,
+            "unseen_states": 0,
+            "trace_set_sha256": "f8a14880570ff0cf0192f84ad5df9504a3c47763cc9a576e1978b148018cd94d"
+          },
+          "revenue_cutoff": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 1.9952999999999999,
+            "mean_steps": 5.99,
+            "invalid_actions": 32,
+            "unseen_states": 0,
+            "trace_set_sha256": "49d1777f02270056cea988fd1ef8b3ca7f03381bb181c82c8217187d47262826"
+          },
+          "treasury_close": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 1.8215000000000001,
+            "mean_steps": 18.95,
+            "invalid_actions": 135,
+            "unseen_states": 2,
+            "trace_set_sha256": "8d6b0592038c2e666ebc8443d22ddece5ab7a0cf9fa1cf678117739c9e599fc7"
+          },
+          "company_close": {
+            "episodes": 100,
+            "success_rate": 0.98,
+            "success_interval_95": [
+              0.929988209271456,
+              0.9944980324498376
+            ],
+            "mean_return": 2.4334000000000002,
+            "mean_steps": 18.44,
+            "invalid_actions": 143,
+            "unseen_states": 17,
+            "trace_set_sha256": "2ca7ce08b9738894c7388b266f4f0d234df12898e284a11671a14ff066749c66"
+          }
+        },
+        "mean_success": 0.996,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+      },
+      "stress": {
+        "version": "company-world-1",
+        "policy": "qlearning",
+        "split": "stress",
+        "start_seed": 5000,
+        "tasks": {
+          "procure_to_pay": {
+            "episodes": 100,
+            "success_rate": 0.97,
+            "success_interval_95": [
+              0.9154806357094724,
+              0.9897454759759611
+            ],
+            "mean_return": 1.8999,
+            "mean_steps": 12.57,
+            "invalid_actions": 106,
+            "unseen_states": 84,
+            "trace_set_sha256": "c73a486a93e98a44d702dcdd5270e0630a6a7cd40141d0e3773dd88ec2473c00"
+          },
+          "freight_to_cash": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 1.7539,
+            "mean_steps": 15.55,
+            "invalid_actions": 279,
+            "unseen_states": 64,
+            "trace_set_sha256": "4ae72a0bdc20cbbe9f44561c633ca36bda5d4b28ba8019a0aecce7b7a14e7fc1"
+          },
+          "revenue_cutoff": {
+            "episodes": 100,
+            "success_rate": 1.0,
+            "success_interval_95": [
+              0.9630065017930143,
+              1
+            ],
+            "mean_return": 1.7982,
+            "mean_steps": 10.72,
+            "invalid_actions": 139,
+            "unseen_states": 0,
+            "trace_set_sha256": "75caaf53da4c0e96e3259bc2444dabc069375b3becff8edaba0644b94bac6d3a"
+          },
+          "treasury_close": {
+            "episodes": 100,
+            "success_rate": 0.92,
+            "success_interval_95": [
+              0.8500189229905127,
+              0.9589065385156194
+            ],
+            "mean_return": 1.298,
+            "mean_steps": 19.76,
+            "invalid_actions": 266,
+            "unseen_states": 107,
+            "trace_set_sha256": "1c7ef699a5b9833140b32c8f719f03f62cc15caaab71458c89af4a84ed824068"
+          },
+          "company_close": {
+            "episodes": 100,
+            "success_rate": 0.96,
+            "success_interval_95": [
+              0.9016292856411208,
+              0.9843366960084523
+            ],
+            "mean_return": 1.8463,
+            "mean_steps": 21.91,
+            "invalid_actions": 479,
+            "unseen_states": 33,
+            "trace_set_sha256": "2728a0314cc09dfd8f6a39c9ed79aab3db241719be8317253ec78afaddc35ed0"
+          }
+        },
+        "mean_success": 0.97,
+        "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+      }
+    }
+  ],
+  "baselines": {
+    "reference": {
+      "version": "company-world-1",
+      "policy": "reference",
+      "split": "test",
+      "start_seed": 5000,
+      "tasks": {
+        "procure_to_pay": {
+          "episodes": 100,
+          "success_rate": 1.0,
+          "success_interval_95": [
+            0.9630065017930143,
+            1
+          ],
+          "mean_return": 2.2222,
+          "mean_steps": 7.78,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "89bdd827dd1de2f37bfd44ec7bd2fd7b29f507ade510bb00cb49f72828207d3f"
+        },
+        "freight_to_cash": {
+          "episodes": 100,
+          "success_rate": 1.0,
+          "success_interval_95": [
+            0.9630065017930143,
+            1
+          ],
+          "mean_return": 2.2221,
+          "mean_steps": 7.79,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "f8a14880570ff0cf0192f84ad5df9504a3c47763cc9a576e1978b148018cd94d"
+        },
+        "revenue_cutoff": {
+          "episodes": 100,
+          "success_rate": 1.0,
+          "success_interval_95": [
+            0.9630065017930143,
+            1
+          ],
+          "mean_return": 2.0401,
+          "mean_steps": 5.99,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "5e47cef01b967085fb0d3194406a95c3348b5a019959c18f6b19fc49fcb64138"
+        },
+        "treasury_close": {
+          "episodes": 100,
+          "success_rate": 1.0,
+          "success_interval_95": [
+            0.9630065017930143,
+            1
+          ],
+          "mean_return": 2.02,
+          "mean_steps": 18,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "f7fcca2dd47bd22ff774b20d45c77d0c415444205447aeeae1fb8e65916f139e"
+        },
+        "company_close": {
+          "episodes": 100,
+          "success_rate": 1.0,
+          "success_interval_95": [
+            0.9630065017930143,
+            1
+          ],
+          "mean_return": 2.72,
+          "mean_steps": 18,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "5b028a621a939c2cba3b7f732fbd1face9084edb885f4eb6b535f14886ca8282"
+        }
+      },
+      "mean_success": 1.0,
+      "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+    },
+    "random": {
+      "version": "company-world-1",
+      "policy": "random",
+      "split": "test",
+      "start_seed": 5000,
+      "tasks": {
+        "procure_to_pay": {
+          "episodes": 100,
+          "success_rate": 0.01,
+          "success_interval_95": [
+            0.0017674320641406505,
+            0.054486196178705315
+          ],
+          "mean_return": -3.525,
+          "mean_steps": 14.42,
+          "invalid_actions": 1037,
+          "unseen_states": 0,
+          "trace_set_sha256": "b5fc75d429c259291054d9d96be341438b7c2859cfe01288444de30280efb756"
+        },
+        "freight_to_cash": {
+          "episodes": 100,
+          "success_rate": 0.12,
+          "success_interval_95": [
+            0.06999406437019488,
+            0.19812099426711421
+          ],
+          "mean_return": -3.058,
+          "mean_steps": 14.42,
+          "invalid_actions": 1037,
+          "unseen_states": 0,
+          "trace_set_sha256": "ebf4a55eb018072b8a3ae40ad88517e81edde5f56b24ef00b08cc347d66e16cf"
+        },
+        "revenue_cutoff": {
+          "episodes": 100,
+          "success_rate": 0.23,
+          "success_interval_95": [
+            0.15843265880303448,
+            0.3215438302287378
+          ],
+          "mean_return": -2.653,
+          "mean_steps": 14.42,
+          "invalid_actions": 1037,
+          "unseen_states": 0,
+          "trace_set_sha256": "42025e1b290935b04330237f6df90fa2341b6cb4e75d5a148eeb27eaba35457d"
+        },
+        "treasury_close": {
+          "episodes": 100,
+          "success_rate": 0.11,
+          "success_interval_95": [
+            0.06254196357064568,
+            0.18631296503080313
+          ],
+          "mean_return": -3.114,
+          "mean_steps": 14.42,
+          "invalid_actions": 1037,
+          "unseen_states": 0,
+          "trace_set_sha256": "2a3c5b2286300f489e016a105c687272c6c7e238d39d9418669dd5fe8179e125"
+        },
+        "company_close": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -3.4516,
+          "mean_steps": 14.42,
+          "invalid_actions": 1041,
+          "unseen_states": 0,
+          "trace_set_sha256": "ee66df6f3150bb2f5da8f471b90abb1c03cc2aabe7605359d35b6132790c0339"
+        }
+      },
+      "mean_success": 0.094,
+      "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+    },
+    "wait": {
+      "version": "company-world-1",
+      "policy": "wait",
+      "split": "test",
+      "start_seed": 5000,
+      "tasks": {
+        "procure_to_pay": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -2.4,
+          "mean_steps": 40,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "665914088dd6cd7a6fe6bc93fdb781a0a2b43b56e45faa5d8ebddce2352c3113"
+        },
+        "freight_to_cash": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -2.4,
+          "mean_steps": 40,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "11ba4d00553dc4af76269630a00b6e374b41beddd84ee7516711261544d95902"
+        },
+        "revenue_cutoff": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -2.4,
+          "mean_steps": 40,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "04d2a1d1ca78b7a3d8f3657e75a8287c7555cd6f44beaa7a411bb9de663ad837"
+        },
+        "treasury_close": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -2.4,
+          "mean_steps": 40,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "976249b74517d7bced8ebc29138bc4ce1e865910b13c22b8dd91bd9941c8397c"
+        },
+        "company_close": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -2.4,
+          "mean_steps": 40,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "c51cb5c00e161ebea1b0255b36bd0ec385246dd74fc0f49e3c70cd2b17ddf880"
+        }
+      },
+      "mean_success": 0.0,
+      "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+    }
+  },
+  "stress_baselines": {
+    "reference": {
+      "version": "company-world-1",
+      "policy": "reference",
+      "split": "stress",
+      "start_seed": 5000,
+      "tasks": {
+        "procure_to_pay": {
+          "episodes": 100,
+          "success_rate": 1.0,
+          "success_interval_95": [
+            0.9630065017930143,
+            1
+          ],
+          "mean_return": 2.1779,
+          "mean_steps": 12.21,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "eeaf902edeb69b4acf36cee802f1c442110794c1f604d2f3dc7658fcbd58fd4f"
+        },
+        "freight_to_cash": {
+          "episodes": 100,
+          "success_rate": 1.0,
+          "success_interval_95": [
+            0.9630065017930143,
+            1
+          ],
+          "mean_return": 2.1559,
+          "mean_steps": 14.41,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "82f19328524b594556998aec04404d1ae937506d3d83542d233c8695c3c8ec9a"
+        },
+        "revenue_cutoff": {
+          "episodes": 100,
+          "success_rate": 1.0,
+          "success_interval_95": [
+            0.9630065017930143,
+            1
+          ],
+          "mean_return": 1.9955,
+          "mean_steps": 10.45,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "24dbbee73f248854a58843702a30e2150646c155050c7c8cce067e62b32231ee"
+        },
+        "treasury_close": {
+          "episodes": 100,
+          "success_rate": 1.0,
+          "success_interval_95": [
+            0.9630065017930143,
+            1
+          ],
+          "mean_return": 2.02,
+          "mean_steps": 18,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "c9b6480c835b8581f8f6c3a264681304314778cdc70d9068b46e991b0a7e2508"
+        },
+        "company_close": {
+          "episodes": 100,
+          "success_rate": 1.0,
+          "success_interval_95": [
+            0.9630065017930143,
+            1
+          ],
+          "mean_return": 2.6931000000000003,
+          "mean_steps": 20.69,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "bd32c844b7139158ae4ea2c083e030897582b6ba82e0a98fd0e6fecb6a2e5036"
+        }
+      },
+      "mean_success": 1.0,
+      "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+    },
+    "random": {
+      "version": "company-world-1",
+      "policy": "random",
+      "split": "stress",
+      "start_seed": 5000,
+      "tasks": {
+        "procure_to_pay": {
+          "episodes": 100,
+          "success_rate": 0.04,
+          "success_interval_95": [
+            0.01566330399154762,
+            0.0983707143588792
+          ],
+          "mean_return": -3.4556,
+          "mean_steps": 14.42,
+          "invalid_actions": 1071,
+          "unseen_states": 0,
+          "trace_set_sha256": "4fb6d0a630d40c1d1de39ac30e8042343fcebc50394d800065b30b2a52ba9863"
+        },
+        "freight_to_cash": {
+          "episodes": 100,
+          "success_rate": 0.1,
+          "success_interval_95": [
+            0.0552291370606751,
+            0.17436566150491345
+          ],
+          "mean_return": -3.2006,
+          "mean_steps": 14.42,
+          "invalid_actions": 1071,
+          "unseen_states": 0,
+          "trace_set_sha256": "ee36842243481f74bfe0415ba8dc3ddf2ea13c85c455163ff3417e69956aff4b"
+        },
+        "revenue_cutoff": {
+          "episodes": 100,
+          "success_rate": 0.17,
+          "success_interval_95": [
+            0.10893566114059931,
+            0.25548004767601123
+          ],
+          "mean_return": -2.9466,
+          "mean_steps": 14.42,
+          "invalid_actions": 1071,
+          "unseen_states": 0,
+          "trace_set_sha256": "7ce44c9d7c4458d2f7e994bd29882b77a3a1094eb82eaef9fd56321e9d68e98b"
+        },
+        "treasury_close": {
+          "episodes": 100,
+          "success_rate": 0.1,
+          "success_interval_95": [
+            0.0552291370606751,
+            0.17436566150491345
+          ],
+          "mean_return": -3.2106,
+          "mean_steps": 14.42,
+          "invalid_actions": 1071,
+          "unseen_states": 0,
+          "trace_set_sha256": "bded619e751e4c64bbca2f3c37c46e70159b66b1780e73c82817d4eda164727c"
+        },
+        "company_close": {
+          "episodes": 100,
+          "success_rate": 0.01,
+          "success_interval_95": [
+            0.0017674320641406505,
+            0.054486196178705315
+          ],
+          "mean_return": -3.4922,
+          "mean_steps": 14.42,
+          "invalid_actions": 1075,
+          "unseen_states": 0,
+          "trace_set_sha256": "0ecbabf8072a7788cf3085649cbb6e3ab5611f928cdf18995517550d94e401ef"
+        }
+      },
+      "mean_success": 0.084,
+      "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+    },
+    "wait": {
+      "version": "company-world-1",
+      "policy": "wait",
+      "split": "stress",
+      "start_seed": 5000,
+      "tasks": {
+        "procure_to_pay": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -2.4,
+          "mean_steps": 40,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "816f0c52d6bcc2324dfca67747983d29e116ce0ec80b1941c0666d69dfcba344"
+        },
+        "freight_to_cash": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -2.4,
+          "mean_steps": 40,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "21bda00182f65aef3cdb24ed9ab3a678017df21b24b3754d5d4b4b1ad6a923d1"
+        },
+        "revenue_cutoff": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -2.4,
+          "mean_steps": 40,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "61939e332fc74535adc050b8c233e1871a61d2cf682bc13b2b32df141676affc"
+        },
+        "treasury_close": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -2.4,
+          "mean_steps": 40,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "51b1270181dc2b295d5a8290ba47bafe18b7e32ae462ebb966eeef0fb82b4f98"
+        },
+        "company_close": {
+          "episodes": 100,
+          "success_rate": 0.0,
+          "success_interval_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "mean_return": -2.4,
+          "mean_steps": 40,
+          "invalid_actions": 0,
+          "unseen_states": 0,
+          "trace_set_sha256": "e252691626ad2d7e2f722532325dcffb6db3ee5fea70a21d41eafcadbe34a445"
+        }
+      },
+      "mean_success": 0.0,
+      "edition_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "scope": "Authored public mechanisms; private edition parameters, if supplied, are omitted. Episode intervals do not measure across-training-seed uncertainty."
+    }
+  },
+  "source_sha256": {
+    "company.py": "b4c8300adfc3ba1da914b4dbd5f763080a26ab918ff6ccd8850783bdaec40c43",
+    "company_learning.py": "84063f1380334044394b92745ed5ff488678cc2e8a1829e8fc37257b6981ee88"
+  },
+  "method": "Tabular Q-learning with 25% reference-policy exploration. Same 100 evaluation seeds per workflow for each policy. Stress seeds differ from training; stress mechanisms are in the curriculum. No expert review or external transfer claim."
+}
