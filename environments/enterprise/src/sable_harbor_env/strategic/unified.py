@@ -29,7 +29,9 @@ from .example import example
 from .schema import ScenarioError
 
 VERSION = "unified-company-world-1"
-FORMAT = "sable-unified-company-q-1"
+FORMAT = "sable-unified-company-q-2"
+METHODS = ("online_q", "first_visit_mc")
+DEFAULT_METHOD = "first_visit_mc"
 BEGIN = len(W.ACTIONS)
 OWNERS = {
     line: "ARU" if line == "american-resource-utility" else "RWH" if line == "pale-sun" else "SHI"
@@ -502,6 +504,7 @@ def validate_checkpoint(value, state):
         "binding",
         "training_seed",
         "training_episodes",
+        "method",
         "q",
         "sha256",
     }
@@ -510,6 +513,7 @@ def validate_checkpoint(value, state):
         or set(value) != fields
         or value["format"] != FORMAT
         or value["version"] != VERSION
+        or value["method"] not in METHODS
     ):
         raise ScenarioError("Invalid unified checkpoint")
     world = Episode(state, value["scenario_key"], value["periods"], value["training_seed"])
@@ -542,7 +546,35 @@ def validate_checkpoint(value, state):
     return normalized
 
 
-def train(state, seed=17, episodes=10, periods=3, checkpoint=None, scenario_key="PUBLIC-UNIFIED"):
+def _episode_returns(q, trajectory):
+    """Credit the first visit using only rewards observed in this episode.
+
+    A one-step backup may never carry a distant payment through hundreds of
+    sparsely visited states. Full discounted returns include that consequence.
+    Repeated visits to a coarse state/action get one update, not extra weight
+    from waiting until the operating budget expires.
+    """
+    returns, value = [], 0.0
+    for _, _, reward in reversed(trajectory):
+        value = reward + 0.99 * value
+        returns.append(value)
+    seen = set()
+    for (key, action, _), value in zip(trajectory, reversed(returns), strict=True):
+        if (key, action) not in seen:
+            q[key][action] += 0.2 * (value - q[key][action])
+            seen.add((key, action))
+
+
+def train(
+    state,
+    seed=17,
+    episodes=10,
+    periods=3,
+    checkpoint=None,
+    scenario_key="PUBLIC-UNIFIED",
+    *,
+    method=None,
+):
     first = Episode(state, scenario_key, periods, seed)
     if type(episodes) is not int or not 1 <= episodes <= 200:
         raise ScenarioError("Unified training batches permit 1–200 episodes")
@@ -551,7 +583,13 @@ def train(state, seed=17, episodes=10, periods=3, checkpoint=None, scenario_key=
         checkpoint = validate_checkpoint(checkpoint, state)
         if checkpoint["binding"] != first.binding or checkpoint["training_seed"] != seed:
             raise ScenarioError("Resume must preserve the seed and exact binding")
+        if method is not None and method != checkpoint["method"]:
+            raise ScenarioError("Resume must preserve the learning method")
+        method = checkpoint["method"]
         start, q = checkpoint["training_episodes"], copy.deepcopy(checkpoint["q"])
+    method = DEFAULT_METHOD if method is None else method
+    if method not in METHODS:
+        raise ScenarioError("Unknown unified learning method")
     if start + episodes > 20000:
         raise ScenarioError("Unified training lifetime exceeded")
     width = BEGIN + 1 + len(first.candidates)
@@ -564,8 +602,10 @@ def train(state, seed=17, episodes=10, periods=3, checkpoint=None, scenario_key=
             rng.randrange(2**31),
             "stress" if number % 3 == 0 else "train",
         )
+        trajectory = []
         while not world.terminated:
-            row = q.setdefault(qkey(world.observation()), [0.0] * width)
+            key = qkey(world.observation())
+            row = q.setdefault(key, [0.0] * width)
             action = (
                 action_for(world, "reference", rng)
                 if number % 4 == 0
@@ -574,11 +614,16 @@ def train(state, seed=17, episodes=10, periods=3, checkpoint=None, scenario_key=
                 else action_for(world, "qlearning", rng, q)
             )
             result = world.step(action)
-            nxt = q.setdefault(qkey(result["observation"]), [0.0] * width)
-            target = result["reward"] + (
-                0 if world.terminated else 0.99 * max(nxt[i] for i in world.available())
-            )
-            row[action] += 0.2 * (target - row[action])
+            if method == "online_q":
+                nxt = q.setdefault(qkey(result["observation"]), [0.0] * width)
+                target = result["reward"] + (
+                    0 if world.terminated else 0.99 * max(nxt[i] for i in world.available())
+                )
+                row[action] += 0.2 * (target - row[action])
+            else:
+                trajectory.append((key, action, result["reward"]))
+        if method == "first_visit_mc":
+            _episode_returns(q, trajectory)
     body = {
         "format": FORMAT,
         "version": VERSION,
@@ -587,6 +632,7 @@ def train(state, seed=17, episodes=10, periods=3, checkpoint=None, scenario_key=
         "binding": first.binding,
         "training_seed": seed,
         "training_episodes": start + episodes,
+        "method": method,
         "q": q,
     }
     return {**body, "sha256": E.digest(body)}
@@ -640,6 +686,7 @@ def evaluate(
         "version": VERSION,
         "binding": world.binding,
         "policy": policy,
+        "learning_method": checkpoint["method"] if policy == "qlearning" else None,
         "split": split,
         "start_seed": start_seed,
         "tasks": {"shared_company": result},

@@ -1,0 +1,99 @@
+{
+  "format": "sable-unified-policy-freeze-1",
+  "created_utc": "2026-12-15T19:57:15.659228+00:00",
+  "configuration": {
+    "methods": [
+      "online_q",
+      "first_visit_mc"
+    ],
+    "baseline_method": "online_q",
+    "training_episodes": 200,
+    "training_seeds": [
+      0,
+      17,
+      42
+    ],
+    "periods": 4
+  },
+  "final_population": {
+    "start_seed": 9000,
+    "episodes": 30,
+    "splits": [
+      "test",
+      "stress"
+    ]
+  },
+  "selection": {
+    "note": "Selected first-visit Monte Carlo using training seed 17 and validation/stress operating seeds 7000\u20137009 only. The development record retains online Q, reverse TD and first-visit MC at 40 and 200 episodes, including the remaining unseen-state stress failure. Rewards, observations, masks, scenario and curriculum remain unchanged. Final comparison uses 200 episodes for each method and training seed 0, 17 and 42, with operating seeds 9000\u20139029 reserved in test and stress. No final evaluation was used to select or tune the candidate.",
+    "development_population": {
+      "start_seed": 7000,
+      "episodes": 10,
+      "splits": [
+        "validation",
+        "stress"
+      ]
+    },
+    "diagnostic_training_seeds": [
+      17
+    ]
+  },
+  "diagnostic_checkpoints": [
+    {
+      "method": "online_q",
+      "seed": 17,
+      "episodes": 200,
+      "q_sha256": "5c2339682d39ce55c25c0e1d246082b5bf829025042ed09ea0d9a132d2063cb0",
+      "checkpoint_payload_sha256": "134266875a4302ad53b0f20551eb086ff9fc3b9302f745aebfd5196a4b0cb574",
+      "checkpoint_file_sha256": "611c68127a11485cdd5f961365c741357768bce214ab3bcb7df46cf869b8d5d3",
+      "checkpoint_format": "sable-unified-company-q-1",
+      "binding_sha256": "c0089c86ad3b7bf09a1283c542442c12cf9b3ef48717bbc529219fb61a0bcc54"
+    },
+    {
+      "method": "first_visit_mc",
+      "seed": 17,
+      "episodes": 200,
+      "q_sha256": "466b3272946cdae67d977a347b33cee432786993408a255a4ccc818f9a3667a4",
+      "checkpoint_payload_sha256": "a54de816d2406b6ae4b0f05cc4f60189000e008cb05fd5063c2438911eb043d3",
+      "checkpoint_file_sha256": "06d467927e8c22c688ab988d1a7799b1f8c406a43522a935292b60cbd17169fa",
+      "checkpoint_format": "sable-unified-company-q-1",
+      "binding_sha256": "c0089c86ad3b7bf09a1283c542442c12cf9b3ef48717bbc529219fb61a0bcc54"
+    }
+  ],
+  "source_sha256": {
+    "engine": "a3ed792a3e30f3411d02344bc83dfd014de403b1e0a832cf85402cab0c2f4a80",
+    "learning": "5a6e390f7d2017de2cc1661ae9d2edbfd93e2986c1f39a8ee984ee0002b2d3da",
+    "whole_company": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc",
+    "whole_company_learning": "355fb1b831754c5455a3b306c2891e948ac4a386a8386fb2466306a64673885e",
+    "strategic.engine": "bed82d7be60503f738d0c61d15b4808b9dc75fbc46150e8255dd0784b4a63132",
+    "strategic.ledger": "3a6924702a8bb9bfc912f0da111dcb85a87eb65d437174004500af7b91d01eae",
+    "strategic.schema": "f20d006223bb7089f06b955a6232ba80074900fd835f0c442f9155b6c93dc867",
+    "strategic.rl": "ea052d51248c0ea1f8bfae892eb40e4e1f1959592bcee95ab62b9ba37e370048",
+    "strategic.example": "be47c45b460d4e7218872ea100654c84a38adadea8ea893c92a4afcda73a1e16",
+    "strategic.unified": "94880374552170e00ce4dcff4df18f56c0e7f8771193da4e9994ca0590685e93",
+    "strategic.integration_transitions": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0"
+  },
+  "benchmark_sha256": "e1404b00ecab06868be9773bd3e55608ba123ce85fb1cdc75a72dfbb95741d47",
+  "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+  "binding": {
+    "scenario_key": "PUBLIC-UNIFIED",
+    "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+    "scenario_id": "PUBLIC-UNIFIED",
+    "scenario_version": "1.0.0",
+    "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+    "engine_version": "alexandria-company-paths/2",
+    "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
+    "periods": 4,
+    "reward": {
+      "operating": "whole-company-world-2 action reward",
+      "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+      "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+      "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+    },
+    "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+    "operating_version": "whole-company-world-2",
+    "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+    "adapter_sha256": "94880374552170e00ce4dcff4df18f56c0e7f8771193da4e9994ca0590685e93",
+    "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+  },
+  "sha256": "9a1d5b33cbb2a0f55d20730a12531af175f83aca557d936865f0d9e418d0c9cf"
+}

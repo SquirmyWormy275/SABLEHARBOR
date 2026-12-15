@@ -1,6 +1,28 @@
 # Evaluation and release evidence
 
-## Shared strategic and operating benchmark
+## Delayed-credit development experiment
+
+The shared-company learner now defaults to first-visit Monte Carlo returns, while
+`online_q` retains the original one-step learner. Both use the same authored input,
+observations, reward, legal-action mask, update rate 0.2, discount 0.99 and training
+curriculum. Only the update rule changes. The [development record](results/unified-policy-diagnosis.json)
+retains all six tested combinations: online updates, one extra reverse TD sweep and
+first-visit returns, each at 40 and 200 episodes with training seed 17. Candidate
+selection used only operating seeds 7000–7009, on validation and stress splits.
+
+The original learner preferred the capital proposal's zero immediate reward to
+beginning operations, even though the proposal's later payment exhausted SHI cash.
+More one-step training and a reverse TD sweep did not resolve this. First-visit
+returns reached 10/10 validation and 9/10 stress completion at both budgets. The
+remaining stress failure used an unseen decision state and selected the project
+on a zero-value tie. This is a retained limitation, not a reference-policy fallback.
+
+Final comparison reserves operating seeds 9000–9029 in each split, three training
+seeds (0, 17, 42), and 200 episodes per method and training seed. The benchmark
+freezes source, input, methods and populations before running that comparison;
+the diagnosis population is not reported as final test performance.
+
+## Retained shared strategic and operating benchmark (v1)
 
 The [four-month shared-company results](results/unified-company-v1.json) include
 the authored capital payment's cash consequence. **The small learned baseline is
