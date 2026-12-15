@@ -510,6 +510,13 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 - [Operating and strategic decisions in one episode](../../../environments/enterprise/UNIFIED_COMPANY.md) — MD
 - [Operate the seven-business company world](../../../environments/enterprise/WHOLE_COMPANY.md) — MD
 
+## `environments/enterprise/benchmarks`
+
+- [Capability matrix: measured strengths and remaining gaps](../../../environments/enterprise/benchmarks/capability-matrix.md) — MD
+- [Liquidity and delayed obligation survival](../../../environments/enterprise/benchmarks/liquidity-delayed-obligation.md) — MD
+- [Multi-business operating output under constraints](../../../environments/enterprise/benchmarks/multi-business-operating-output.md) — MD
+- [Transactional integrity and evidence timing](../../../environments/enterprise/benchmarks/transactional-integrity.md) — MD
+
 ## `evidence/closeout`
 
 - [Closeout evidence](../../../evidence/closeout/README.md) — MD
