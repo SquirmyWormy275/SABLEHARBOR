@@ -5,16 +5,36 @@ dispatch freight, collect cash, recognize earned service revenue, reconcile the
 bank and close the period. Actions change one shared balance sheet. Evidence
 arrives over time; unsupported actions fail; every decision can be replayed.
 
-**Release 0.2.0 implements five linked workflow tasks**, a deterministic simulator,
-independent accounting checks, Gymnasium and HTTP interfaces, resumable Q-learning,
-and reproducible standard/stress benchmarks. The original InvoiceReview-v0 remains
-available. The public package works without Alexandria, a model provider or a GPU.
+**Release 0.3.0 connects seven-business operations and authored strategic decisions**
+through shared company books. It includes independent accounting checks, Gymnasium
+and HTTP interfaces, resumable Q-learning and reproducible standard/stress benchmarks.
+The five-workflow and InvoiceReview environments remain available. The public
+package works without Alexandria, a model provider or a GPU.
 
 Alexandria is the separate commercial control panel. It adds team workspaces,
 durable experiment jobs, policy versions, private evaluation editions and reporting
 through the same runtime API. See [the product boundary](ARCHITECTURE.md).
 
-## Start with a complete company episode
+## Operate all seven businesses across months
+
+The [whole-company operating guide](WHOLE_COMPANY.md) introduces
+`whole-company-world-2`: seven linked businesses, 1–12 months, 37 actions,
+observation-only action masks, persistent books and obligations, and real choices
+to correct or stop research, defer work, preserve cash or deliver supported output.
+Its mechanisms follow the existing public governance and operating sources;
+[the source audit](WHOLE_COMPANY_SOURCE_AUDIT.json) distinguishes those rules from
+new synthetic quantities. `sable-world` supplies execution, replay, training and
+comparison. The five-workflow tutorial below remains independently supported.
+
+## Connect operations and strategic decisions
+
+The [unified company guide](UNIFIED_COMPANY.md) shows how real operating journals
+replace projected flows and how capital, financing, line changes and obligations
+affect subsequent operating months. Start with `sable-unified example`, then run
+and replay it. `sable-strategic` also exposes the reusable Company Paths engine
+independently. Install the `strategic` extra for those commands.
+
+## Start with a workflow episode
 
 Python 3.11 or later; commands run from the repository root:
 
@@ -131,7 +151,10 @@ Original code, documentation and generated fixtures in this directory use
 [Apache-2.0](LICENSE). Company histories, artwork and third-party materials retain
 [separate terms](../../LICENSE.md). No private evaluator data is packaged.
 
-The supported release is these five workflows plus the retained invoice task.
+Version 0.3 supports the seven-business operating world, authored strategic decisions,
+their unified shared company, and the retained five workflows and invoice task.
+See [delivery and boundaries](DELIVERY.md) for the complete scope.
 Hosted SaaS qualification—billing, SSO, production customer isolation, arbitrary
 agent-code sandboxing and service-level commitments—is a separate product stage.
-Finite model assumptions and measured limitations are in [TASKS.md](TASKS.md).
+Finite model assumptions and measured limitations are in the [evaluation report](EVALUATION.md)
+and the [workflow task guide](TASKS.md).

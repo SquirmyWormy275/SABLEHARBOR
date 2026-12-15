@@ -11,12 +11,17 @@ The company is fictional. The questions are practical: follow an invoice from co
 ## Train an agent in the public environment
 
 The [Apache-2.0 agent environment](environments/enterprise/README.md) runs independently
-of Alexandria. Operate five linked workflows—procurement, freight, revenue cutoff,
-treasury and company close—against a shared ledger, train resumable policies, compare
-standard/stress results and replay every decision. It includes Gymnasium and HTTP
-interfaces, task cards and a reproducible three-seed benchmark. Public fixtures are
-new synthetic scenarios; private evaluator inputs and company histories retain their
-separate boundaries. Alexandria remains the commercial control panel.
+of Alexandria. Start with a workflow, operate the [seven-business monthly world](environments/enterprise/WHOLE_COMPANY.md),
+or connect operating results to authored financing, capital and company decisions in
+[one shared episode](environments/enterprise/UNIFIED_COMPANY.md). Train resumable policies,
+compare learned and unlearned baselines, and replay decisions against exact source bindings.
+
+The work combines source-grounded operating controls, a double-entry ledger, delayed
+evidence, reinforcement learning, authenticated services and a private experiment UI.
+[Delivery and evidence](environments/enterprise/DELIVERY.md) distinguishes the released
+capabilities, measured results and remaining limitations. Numerical examples are explicitly
+synthetic inputs; existing company records and private evaluations retain their boundaries.
+Alexandria remains the commercial control panel.
 
 ## Find what interests you
 

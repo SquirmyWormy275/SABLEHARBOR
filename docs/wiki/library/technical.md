@@ -308,6 +308,7 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 
 ## `docs/releases`
 
+- [Public agent environment releases](../../releases/AGENT_ENVIRONMENT_RELEASES.md) — MD
 - [Business-driven finance releases](../../releases/BUSINESS_FINANCE_RELEASES.md) — MD
 - [Business operations releases](../../releases/BUSINESS_OPERATIONS_RELEASES.md) — MD
 - [Closeout evidence releases](../../releases/CLOSEOUT_EVIDENCE_RELEASES.md) — MD
@@ -501,11 +502,13 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 
 - [Open environment and commercial Control](../../../environments/enterprise/ARCHITECTURE.md) — MD
 - [CompanyWorkflow-v1 contract](../../../environments/enterprise/CONTRACT.md) — MD
-- [Environment and Control delivery contract](../../../environments/enterprise/DELIVERY.md) — MD
+- [Whole-company environment delivery](../../../environments/enterprise/DELIVERY.md) — MD
 - [Evaluation and release evidence](../../../environments/enterprise/EVALUATION.md) — MD
 - [InvoiceReview-v0 contract](../../../environments/enterprise/INVOICE_CONTRACT.md) — MD
 - [SABLE HARBOR agent environments](../../../environments/enterprise/README.md) — MD
 - [CompanyWorkflow-v1 task cards](../../../environments/enterprise/TASKS.md) — MD
+- [Operating and strategic decisions in one episode](../../../environments/enterprise/UNIFIED_COMPANY.md) — MD
+- [Operate the seven-business company world](../../../environments/enterprise/WHOLE_COMPANY.md) — MD
 
 ## `evidence/closeout`
 
