@@ -5,9 +5,9 @@ dispatch freight, collect cash, recognize earned service revenue, reconcile the
 bank and close the period. Actions change one shared balance sheet. Evidence
 arrives over time; unsupported actions fail; every decision can be replayed.
 
-**Release 0.3.0 connects seven-business operations and authored strategic decisions**
+**Release 0.3.1 connects seven-business operations and authored strategic decisions**
 through shared company books. It includes independent accounting checks, Gymnasium
-and HTTP interfaces, resumable Q-learning and reproducible standard/stress benchmarks.
+and HTTP interfaces, resumable tabular learning and reproducible standard/stress benchmarks.
 The five-workflow and InvoiceReview environments remain available. The public
 package works without Alexandria, a model provider or a GPU.
 
@@ -33,6 +33,13 @@ replace projected flows and how capital, financing, line changes and obligations
 affect subsequent operating months. Start with `sable-unified example`, then run
 and replay it. `sable-strategic` also exposes the reusable Company Paths engine
 independently. Install the `strategic` extra for those commands.
+
+Version 0.3.1 learns from full observed episode returns to credit delayed cash costs.
+The [matched four-month evaluation](EVALUATION.md#shared-company-delayed-credit-benchmark-v2)
+reports 93.3–100% standard and 96.7–100% stress completion across three training
+seeds, with all failures retained. The reference policy still earns higher returns.
+The new checkpoint format records its learning method; older policies keep their
+original release binding.
 
 ## Start with a workflow episode
 
