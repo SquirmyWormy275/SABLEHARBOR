@@ -14,11 +14,11 @@ Browse company documents by subject, including Markdown records, PDFs and Excel 
 | [Identity and collateral](library/identity.md) | 19 |
 | [Canon, history and decisions](library/history.md) | 58 |
 | [Reader guides and subject pages](library/reader.md) | 81 |
-| [Implementation, source guides and delivery evidence](library/technical.md) | 391 |
+| [Implementation, source guides and delivery evidence](library/technical.md) | 395 |
 
 ## Format coverage
 
-The inventory contains 1242 Markdown files, 459 PDFs and 50 Excel workbooks. The existing publication manifest verifies 148 Markdown/PDF pairs.
+The inventory contains 1246 Markdown files, 459 PDFs and 50 Excel workbooks. The existing publication manifest verifies 148 Markdown/PDF pairs.
 
 ## Published formats
 
