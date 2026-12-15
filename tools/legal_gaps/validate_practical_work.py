@@ -193,6 +193,40 @@ def validate():
         assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
     updates.update(environment_records)
+    # Whole-company release navigation changes only the README hashes in the
+    # replayed routes; retain the preceding automated and legal-design receipts.
+    whole_company_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-15.json"
+    whole_company = json.loads(whole_company_path.read_text())
+    assert whole_company["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert whole_company["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert whole_company["previous_successor_sha256"] == sha(environment_path)
+    whole_company_records = {record["path"]: record for record in whole_company["records"]}
+    assert len(whole_company["records"]) == len(whole_company_records) == 2
+    assert set(whole_company_records) == {
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in whole_company_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(whole_company_records)
+    # Benchmark entry points refresh the same README-derived reader hashes;
+    # retain the earlier same-day navigation and historical legal-design receipts.
+    benchmark_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-15-02.json"
+    benchmark = json.loads(benchmark_path.read_text())
+    assert benchmark["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert benchmark["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert benchmark["previous_successor_sha256"] == sha(whole_company_path)
+    benchmark_records = {record["path"]: record for record in benchmark["records"]}
+    assert len(benchmark["records"]) == len(benchmark_records) == 2
+    assert set(benchmark_records) == {
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in benchmark_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(benchmark_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():

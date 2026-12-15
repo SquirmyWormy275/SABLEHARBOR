@@ -2,21 +2,79 @@
 
 <img src="assets/brand/logos/sable-harbor__reverse-horizontal.png" alt="Sable Harbor" width="360">
 
+Source-grounded synthetic enterprise simulator with defended operating mechanisms,
+exact replay, and published results where learned policies still fail specific
+constraint cases: evidence timing, delayed cash obligations, and business output
+versus mere period close.
+
+The contribution is an executable company with dated evidence, role constraints,
+shared books and independently checked journals, plus reproducible agent baselines.
+In the published seven-business task, learned policies finish every evaluated period
+but trail the reference scheduler on output; all three learned checkpoints also
+trail masked random on Cradle. In the separate cash-constrained task, the current
+learner beats masked random but still trails the reference on return and retains
+three failures. The cards distinguish measured outcomes from unmeasured rates.
+
+**Cite or reproduce:** [Transactional integrity and evidence timing](environments/enterprise/benchmarks/transactional-integrity.md) ·
+[Liquidity and delayed obligations](environments/enterprise/benchmarks/liquidity-delayed-obligation.md) ·
+[Multi-business operating output](environments/enterprise/benchmarks/multi-business-operating-output.md)
+
+[Capability matrix](environments/enterprise/benchmarks/capability-matrix.md) ·
+[Minimal Gymnasium example](environments/enterprise/examples/graded_gym_episode.py) ·
+[Why the numbers look like this](environments/enterprise/EVALUATION.md)
+
+## Train an agent in the public environment
+
+From the cloned repository root, in an active Python 3.11+ virtual environment,
+install, run a short graded company-close episode, then replay its full journal:
+
+```bash
+python -m pip install './environments/enterprise[gym]'
+python environments/enterprise/examples/graded_gym_episode.py --seed 42 --output var/environment/company.json
+sable-company replay var/environment/company.json
+```
+
+Actual seed-42 output (grade excerpt): `success: true`, `elapsed_steps: 18`,
+`invalid_actions: 0`; all nine goals and fourteen invariants pass. Replay returns
+`"matches": true`. One journal posting, with the amount in integer cents:
+
+```json
+{"amount_minor": 4731, "credit": "goods_received", "debit": "inventory", "effective_at": 5, "id": "J-1", "recorded_at": 5, "source": "receipt"}
+```
+
+The [environment guide](environments/enterprise/README.md) explains the contracts,
+training and seven-business episodes. Everything above runs locally from public
+files, without a model provider, GPU or Alexandria account. Alexandria is the
+separate commercial control panel; [delivery and boundaries](environments/enterprise/DELIVERY.md)
+distinguishes the released capabilities from remaining product work.
+
+This is not a live ERP, a coding/terminal/browser benchmark, evidence of real-company
+transfer, or an overall composite score. A successful tutorial is not a benchmark
+result. The retained populations are small, synthetic and public.
+
+<details>
+<summary>Clone and prepare a Python environment</summary>
+
+```bash
+git clone https://github.com/SquirmyWormy275/SABLEHARBOR.git
+cd SABLEHARBOR
+python -m venv .venv-env
+source .venv-env/bin/activate
+```
+
+On Windows, activate with `.venv-env\Scripts\activate` instead. Then run the three
+commands above. The example uses the existing reference scheduler through Gymnasium;
+replace its action selection to try your own policy.
+
+</details>
+
+## Explore the synthetic company
+
 Sable Harbor is a synthetic enterprise and business-world sandbox with source-linked institutional records, models, and publications. It is a fully documented fictional company (industrial software, resource businesses, and professional services) whose contracts, accounts, organization charts, operating records, controls, and facility plans can be read, traced, and used without installing anything.
 
 The company is fictional. The questions are practical: follow an invoice from contract to journal entry, investigate an acquisition, explore a mine or supply chain, or determine who makes a decision and who checks the work. The archive is designed so you can test audit, compliance, institutional-memory, or decision-support tooling against realistic source-linked records (including separate CLEAN and MESSY company histories) rather than synthetic tables that lack provenance.
 
 **[Meet the company](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki)** · **[Start here](docs/wiki/Start-Here.md)** · **[Try an audit exercise](docs/wiki/Audit.md)** · **[All files](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Files)**
-
-## Train an agent in the public environment
-
-The [Apache-2.0 agent environment](environments/enterprise/README.md) runs independently
-of Alexandria. Operate five linked workflows—procurement, freight, revenue cutoff,
-treasury and company close—against a shared ledger, train resumable policies, compare
-standard/stress results and replay every decision. It includes Gymnasium and HTTP
-interfaces, task cards and a reproducible three-seed benchmark. Public fixtures are
-new synthetic scenarios; private evaluator inputs and company histories retain their
-separate boundaries. Alexandria remains the commercial control panel.
 
 ## Find what interests you
 

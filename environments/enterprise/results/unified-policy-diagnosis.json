@@ -1,0 +1,295 @@
+{
+  "purpose": "Read-only learner diagnosis on development populations; not final held-out evaluation.",
+  "source_commit": "0bc1bc794e467523d46cd50d16dd83ab92d70d69",
+  "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
+  "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+  "training_seed": 17,
+  "periods": 4,
+  "validation_seeds": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007,
+    7008,
+    7009
+  ],
+  "validation_splits": [
+    "validation",
+    "stress"
+  ],
+  "reserved_evaluation_seeds_used": [],
+  "alpha": 0.2,
+  "gamma": 0.99,
+  "unchanged": [
+    "authored scenario and governance",
+    "economic mechanics",
+    "rewards",
+    "success criteria",
+    "observations and state key",
+    "legal-action masks",
+    "25% full reference exploration episodes",
+    "mixed train/stress curriculum",
+    "epsilon schedule",
+    "no reference fallback at evaluation"
+  ],
+  "methods": {
+    "baseline": "Existing online one-step Q-learning",
+    "reverse_td": "Same online Q updates plus one reverse one-step Q sweep per actual episode",
+    "mc": "First-visit Monte Carlo: replace online TD updates with one full observed discounted-return update per state/action per episode"
+  },
+  "results": [
+    {
+      "method": "baseline",
+      "training_episodes": 40,
+      "training_seconds_cumulative": 6.911,
+      "learned_states": 2753,
+      "checkpoint_sha256": "957069540c260352ba98ca70cb053acb02c28d6b209e459c538a7523c3d5e308",
+      "validation": {
+        "validation": {
+          "success": 0,
+          "episodes": 10,
+          "mean_return": 3.0446926666666867,
+          "selected_project": 10,
+          "failure_counts": {
+            "Strategic obligations exhausted SHI cash": 10
+          },
+          "mean_unseen_states": 143.6,
+          "mean_steps": 251,
+          "mean_SHI_cash_USD": -920.522
+        },
+        "stress": {
+          "success": 0,
+          "episodes": 10,
+          "mean_return": 2.456913666666681,
+          "selected_project": 10,
+          "failure_counts": {
+            "Strategic obligations exhausted SHI cash": 10
+          },
+          "mean_unseen_states": 164.0,
+          "mean_steps": 266.7,
+          "mean_SHI_cash_USD": -920.564
+        }
+      }
+    },
+    {
+      "method": "baseline",
+      "training_episodes": 200,
+      "training_seconds_cumulative": 34.991,
+      "learned_states": 8129,
+      "checkpoint_sha256": "134266875a4302ad53b0f20551eb086ff9fc3b9302f745aebfd5196a4b0cb574",
+      "validation": {
+        "validation": {
+          "success": 2,
+          "episodes": 10,
+          "mean_return": 2.390576333333352,
+          "selected_project": 8,
+          "failure_counts": {
+            "Operating month exhausted its action budget": 7,
+            "Strategic obligations exhausted SHI cash": 1
+          },
+          "mean_unseen_states": 33.1,
+          "mean_steps": 178.1,
+          "mean_SHI_cash_USD": 876.9649999999999
+        },
+        "stress": {
+          "success": 1,
+          "episodes": 10,
+          "mean_return": 1.2409866666666878,
+          "selected_project": 9,
+          "failure_counts": {
+            "Operating month exhausted its action budget": 8,
+            "Strategic obligations exhausted SHI cash": 1
+          },
+          "mean_unseen_states": 63.2,
+          "mean_steps": 203.3,
+          "mean_SHI_cash_USD": 876.793
+        }
+      }
+    },
+    {
+      "method": "reverse_td",
+      "training_episodes": 40,
+      "training_seconds_cumulative": 7.106,
+      "learned_states": 2694,
+      "checkpoint_sha256": "741265aa2b2f8506b8d14d06c3a4fd23a6acd85b7a50074d82324d806fcd9d7f",
+      "validation": {
+        "validation": {
+          "success": 0,
+          "episodes": 10,
+          "mean_return": 3.2627676666666874,
+          "selected_project": 10,
+          "failure_counts": {
+            "Strategic obligations exhausted SHI cash": 10
+          },
+          "mean_unseen_states": 108.0,
+          "mean_steps": 212.2,
+          "mean_SHI_cash_USD": -928.269
+        },
+        "stress": {
+          "success": 0,
+          "episodes": 10,
+          "mean_return": 2.9025930000000164,
+          "selected_project": 10,
+          "failure_counts": {
+            "Strategic obligations exhausted SHI cash": 10
+          },
+          "mean_unseen_states": 116.3,
+          "mean_steps": 220.5,
+          "mean_SHI_cash_USD": -920.334
+        }
+      }
+    },
+    {
+      "method": "reverse_td",
+      "training_episodes": 200,
+      "training_seconds_cumulative": 34.725,
+      "learned_states": 8132,
+      "checkpoint_sha256": "db0260a8f367293edc6c6332671eb0017ef343505ecc694e83e5cf0943ef4dac",
+      "validation": {
+        "validation": {
+          "success": 0,
+          "episodes": 10,
+          "mean_return": 1.3458096666666866,
+          "selected_project": 10,
+          "failure_counts": {
+            "Operating month exhausted its action budget": 10
+          },
+          "mean_unseen_states": 27.3,
+          "mean_steps": 176.8,
+          "mean_SHI_cash_USD": 1091.961
+        },
+        "stress": {
+          "success": 0,
+          "episodes": 10,
+          "mean_return": 0.8305505000000188,
+          "selected_project": 10,
+          "failure_counts": {
+            "Operating month exhausted its action budget": 10
+          },
+          "mean_unseen_states": 34.1,
+          "mean_steps": 193.6,
+          "mean_SHI_cash_USD": 1088.987
+        }
+      }
+    },
+    {
+      "method": "mc",
+      "training_episodes": 40,
+      "training_seconds_cumulative": 6.294,
+      "learned_states": 2577,
+      "checkpoint_sha256": "63b51ce62e0a3a8fab887df23a5647ce69cfeb0facf9ed02b6daced94a7168bb",
+      "validation": {
+        "validation": {
+          "success": 10,
+          "episodes": 10,
+          "mean_return": 7.800698833333347,
+          "selected_project": 0,
+          "failure_counts": {},
+          "mean_unseen_states": 26.9,
+          "mean_steps": 144,
+          "mean_SHI_cash_USD": 1115.728
+        },
+        "stress": {
+          "success": 9,
+          "episodes": 10,
+          "mean_return": 6.628009500000013,
+          "selected_project": 1,
+          "failure_counts": {
+            "Strategic obligations exhausted SHI cash": 1
+          },
+          "mean_unseen_states": 35.8,
+          "mean_steps": 160.5,
+          "mean_SHI_cash_USD": 901.483
+        }
+      }
+    },
+    {
+      "method": "mc",
+      "training_episodes": 200,
+      "training_seconds_cumulative": 31.388,
+      "learned_states": 8486,
+      "checkpoint_sha256": "a54de816d2406b6ae4b0f05cc4f60189000e008cb05fd5063c2438911eb043d3",
+      "validation": {
+        "validation": {
+          "success": 10,
+          "episodes": 10,
+          "mean_return": 8.164606833333346,
+          "selected_project": 0,
+          "failure_counts": {},
+          "mean_unseen_states": 1.5,
+          "mean_steps": 136,
+          "mean_SHI_cash_USD": 1120.768
+        },
+        "stress": {
+          "success": 9,
+          "episodes": 10,
+          "mean_return": 6.870456333333346,
+          "selected_project": 1,
+          "failure_counts": {
+            "Strategic obligations exhausted SHI cash": 1
+          },
+          "mean_unseen_states": 18.6,
+          "mean_steps": 154.9,
+          "mean_SHI_cash_USD": 905.076
+        }
+      }
+    }
+  ],
+  "findings": [
+    "All baseline at 40 episodes validation cases selected the $2000 SHI capital proposal. SHI opens with $1000; payment is in October, after the three-month benchmark horizon.",
+    "At seed 7000 baseline at 40 episodes, August Q(begin)=-0.0114573153 versus Q(select proposal)=-0.0038165561. The zero-reward selection delays immediate negative action rewards; its eventual cash cost has not propagated back.",
+    "At baseline at 200 episodes seed 7000, 28 of the final 30 actions are wait. With 3, 2, 1 actions remaining, the same coarse key gives Q(close)=-0.2552063282 versus Q(wait)=-0.01982095665, then the operating budget expires.",
+    "Extra reverse one-step max backups did not solve credit assignment at 40 or 200 episodes.",
+    "First-visit MC at 200 episodes produced10/10 validation and 9/10 stress success. The remaining stress seed 7002 decision key was unseen at both 40 and 200 episodes; unchanged zero-row tie-breaking selected the proposal. No hidden reference fallback was used.",
+    "Unified keys combine month, phase, coarse operating mask/time/cash and selected-proposal IDs. This fragments states, and unseen strategic choices remain a limitation.",
+    "Train and validation use the same non-stress parameter distributions; split labels change deterministic fixture draws. Stress mechanisms occur during both training and validation. No curriculum/evaluation mechanics mismatch was found."
+  ],
+  "recommendation": "Implement explicitly named first_visit_mc with method-bound checkpoints and exact resume. Retain online_q as an ablation; freeze candidate before matched three-seed evaluation on untouched seeds 9000\u20139029.",
+  "limitations": [
+    "One training seed",
+    "Ten reused development seeds per split",
+    "One authored strategic scenario",
+    "No claim of strategic generalization or optimal investment",
+    "Residual unseen-state failure remains"
+  ],
+  "prototype_sha256": {
+    "credit_probe.py": "d19c7d985426b4fdc40a8b411732d8c5366eaab41116c04bf52f1214f8e24252",
+    "mc_probe.py": "50d70854454db47b6e141d7be006148d831c80a390a8076136d4dff2e92d31bc"
+  },
+  "implementation_parity": {
+    "method": "first_visit_mc",
+    "seed": 17,
+    "periods": 4,
+    "source_sha256": "94880374552170e00ce4dcff4df18f56c0e7f8771193da4e9994ca0590685e93",
+    "results": [
+      {
+        "episodes": 40,
+        "states": 2577,
+        "prototype_q_sha256": "04c6cb67411547046d0bcafc7b5a3eb8b67eba35929a3e86a888b880a4eb0cd2",
+        "current_q_sha256": "04c6cb67411547046d0bcafc7b5a3eb8b67eba35929a3e86a888b880a4eb0cd2",
+        "matched": true,
+        "seconds": 6.648
+      },
+      {
+        "episodes": 200,
+        "states": 8486,
+        "prototype_q_sha256": "466b3272946cdae67d977a347b33cee432786993408a255a4ccc818f9a3667a4",
+        "current_q_sha256": "466b3272946cdae67d977a347b33cee432786993408a255a4ccc818f9a3667a4",
+        "matched": true,
+        "seconds": 25.529
+      }
+    ],
+    "description": "The version 2 production checkpoint implementation exactly matched the selected external prototype Q tables at both training sizes. Checkpoint envelopes differ because source and method bindings were added.",
+    "runtime_source_stable_during_check": true,
+    "source_path": "environments/enterprise/src/sable_harbor_env/strategic/unified.py",
+    "targeted_test_result": {
+      "file": "environments/enterprise/tests/test_unified_learning.py",
+      "passed": 6,
+      "seconds": 12.61
+    }
+  }
+}
