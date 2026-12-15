@@ -26,7 +26,9 @@
   "boundary": "Open executable mechanism, privately authored inputs remain private.",
   "post_extraction_changes": [
     "schema.py also accepts the explicitly synthetic public SCENARIO_COMPANY_PATH classification; original private classification remains accepted.",
-    "engine.tick accepts an optional skip_operating_lines set so the unified bridge can replace exactly mapped plan-driver flows with actual operational journals without double counting. The default empty set preserves original kernel behavior.",
+    "engine.tick accepts an optional skip_operating_lines set so the unified bridge can replace exactly mapped plan-driver flows with actual operational journals without double counting. The default empty set retains standalone plan-driver execution.",
+    "Kernel version alexandria-company-paths/2 corrects zero-lag collections and intercompany settlements so they execute in their originating month instead of remaining in an expired schedule.",
+    "Late-recorded neutral-driver regulatory penalties enter state at discovery, with retrospective journals in the original accounting periods and explicit recording dates. Original snapshots remain immutable. Delayed revenue-factor or cost-driver revisions are rejected until authored correction journals are supported; they are not silently projected as earlier knowledge.",
     "Original hashes above identify the retained source revision, not the modified extracted files. RL checkpoint bindings hash the current executing kernel files.",
     "Formatting and safe lint fixes follow public package style; private regression tests exercise the retained kernel behavior. Original provenance hashes remain distinct from current execution hashes."
   ]

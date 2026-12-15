@@ -25,11 +25,11 @@ three-month and four-month experiments; each horizon trains a separate policy.
 
 | Policy | Standard success | Stress success | Standard mean return | Stress mean return |
 |---|---:|---:|---:|---:|
-| Q-learning, seed 0 | 10% | 0% | 3.623 | 2.828 |
-| Q-learning, seed 17 | 0% | 0% | 3.387 | 2.518 |
-| Q-learning, seed 42 | 20% | 20% | 3.888 | 2.766 |
+| Q-learning, seed 0 | 10% | 0% | 3.321 | 2.467 |
+| Q-learning, seed 17 | 0% | 0% | 3.051 | 2.182 |
+| Q-learning, seed 42 | 20% | 20% | 3.620 | 2.531 |
 | Reference | 100% | 100% | 8.254 | 7.064 |
-| Masked random (`random`) | 60% | 70% | 5.400 | 4.759 |
+| Masked random (`random`) | 60% | 70% | 5.266 | 4.659 |
 | Wait | 0% | 0% | -3.800 | -3.800 |
 
 In standard evaluation, learned seeds 0/17/42 fail 9/10/8 episodes respectively,
@@ -50,7 +50,7 @@ not investment value; it does not value unmodeled future benefits of the project
 
 ### Retained three-month comparison
 
-The earlier [three-month results](results/unified-company-v1-three-month.json)
+The companion [three-month results](results/unified-company-v1-three-month.json)
 end in September, before the capital cash payment. Their high completion rates
 must not be described as successful handling of that delayed payment. Even at
 this shorter horizon, every learned seed earns less return than masked random
@@ -77,15 +77,20 @@ horizons or against the standalone operating environment.
 
 Both reports retain failure messages, mean cash, invalid-command counts, Wilson
 95% intervals, checkpoint and trace-set hashes, exact input binding and hashes for
-11 source modules. A 10/10 result has an interval of approximately 72.2–100%; a
+11 source modules. Cash rewards include immediate financing postings and actual
+cash losses posted before a failed close; every ledger delta is counted once.
+The public benchmark has no delayed regulatory shock or zero-lag native plan
+collection. Dedicated regression tests cover their recording dates, board
+information and settlement behavior separately. A 10/10 result has an interval
+of approximately 72.2–100%; a
 9/10 result has 59.6–98.2%. Ten shared scenarios per split and three training seeds
 provide a small engineering experiment, not statistical proof of superiority.
 Operating seeds are held out; the strategic input and declared proposal terms are
 the same public authored scenario during training and evaluation. There is no
 claim of strategic generalization or enterprise transfer.
 
-The four-month run retained 2,540–2,753 learned states and took 39.778 seconds;
-the three-month run retained 1,911–2,054 states and took 28.411 seconds on the
+The four-month run retained 2,540–2,753 learned states and took 40.197 seconds;
+the three-month run retained 1,911–2,054 states and took 28.296 seconds on the
 author's machine with Python 3.12.14. These are observed runtimes. Source guards
 reject results if the implementation changes during a run.
 

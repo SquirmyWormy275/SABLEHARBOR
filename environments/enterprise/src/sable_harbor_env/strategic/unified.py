@@ -262,12 +262,13 @@ class Episode:
             *self.scenario.events,
             *[self.candidates[i] for i in self.pending],
         ]
+        dated = [(E.event_dispatch_date(e), e) for e in events]
         events = sorted(
-            (e for e in events if L.month_key(e.effective_at) == key),
-            key=lambda e: (e.effective_at, 0 if e.kind == "CANON" else 1, e.event_id),
+            ((on, e) for on, e in dated if L.month_key(on) == key),
+            key=lambda item: (item[0], 0 if item[1].kind == "CANON" else 1, item[1].event_id),
         )
         E._apply_scheduled_markers(self.st, key)
-        for event in events:
+        for _, event in events:
             E.apply_event(self.st, event, self.snapshots)
         self._sync_cash()
         self.transitions.extend(T.apply_transitions(self.operating, self.st, self.mapping, key))
@@ -319,7 +320,7 @@ class Episode:
     def step(self, action):
         if self.terminated:
             raise ScenarioError("Unified episode terminated")
-        before_cash = float(E.consolidated_cash(self.st))
+        before_cash = E.consolidated_cash(self.st)
         before_covenants = sum(not x["pass"] for x in self.st.covenant_tests)
         reward = 0.0
         if type(action) is not int or action not in self.available():
@@ -340,10 +341,6 @@ class Episode:
                     reward = result["reward"]
                     if len(self.operating.closes) > closed:
                         self._close()
-                        reward += (float(E.consolidated_cash(self.st)) - before_cash) / self.scale
-                        reward -= 0.25 * (
-                            sum(not x["pass"] for x in self.st.covenant_tests) - before_covenants
-                        )
                     elif self.operating.terminated:
                         self.failure, self.terminated = (
                             "Operating month exhausted its action budget",
@@ -351,6 +348,11 @@ class Episode:
                         )
             except (ValueError, E.CloseFailure) as exc:
                 self.failure, self.terminated = str(exc), True
+        # Cash may post at the decision boundary or before a close fails.
+        # Each actual ledger delta is counted once; step deltas sum to the
+        # declared monthly cash change without dropping immediate financing.
+        reward += float(E.consolidated_cash(self.st) - before_cash) / self.scale
+        reward -= 0.25 * (sum(not x["pass"] for x in self.st.covenant_tests) - before_covenants)
         if len(self.steps) >= self.periods * (W.HORIZON + 1) + len(self.candidates) + 12:
             self.failure, self.terminated = "Unified action budget exhausted", True
         if self.terminated:

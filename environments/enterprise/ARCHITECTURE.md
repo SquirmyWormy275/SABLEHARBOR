@@ -20,11 +20,13 @@ customers a managed place to organize experiments, teams and private evaluations
 [SOURCE_AUDIT.json](SOURCE_AUDIT.json) inventories exact public source bytes and
 interfaces. The environment adapts accounting, commercial, logistics, temporal
 and export patterns to an in-memory episode. Hashing and confidence intervals are
-direct utility reuse. Original source engines are retained unchanged.
+direct utility reuse. The public source modules inventoried there are retained unchanged.
 
 The reusable Company Paths engine, ledger and schema now live in the public `strategic/`
 package. Private compatibility imports use this single implementation; source lineage records
-the extraction and the explicit integration hook. Private scenario inputs remain private.
+the extraction, explicit integration hook and subsequent accounting-timing corrections.
+The corrected kernel identifies itself as `alexandria-company-paths/2`; original source
+hashes remain in the lineage record. Private scenario inputs remain private.
 No private calibration, authored scenario, evaluator key or company-history text
 was copied into this package. Public numerical fixtures are new software inputs.
 No simulator result automatically becomes a historical company fact.

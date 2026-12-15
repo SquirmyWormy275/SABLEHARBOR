@@ -22,7 +22,7 @@ from . import ledger as L
 from .ledger import ZERO, Journal, Ledger, Line, cents
 from .schema import Event, Scenario, ScenarioError, check_payload_namespaces, money
 
-ENGINE_VERSION = "alexandria-company-paths/1"
+ENGINE_VERSION = "alexandria-company-paths/2"
 BOUNDARY = (
     "SCENARIO — Alexandria Control company path. Not Sable Harbor canon. "
     "Management-accrual basis; no GAAP-compliance or audit claim."
@@ -400,6 +400,48 @@ def schedule(st: State, when: date, entity: str, lines, event_id: str, memo: str
     )
 
 
+def _settle_driver(st: State, key, when, entity, lines, event_id, memo, **extra):
+    """Settle zero-lag flows at this close; leave later authored dates scheduled."""
+    if L.month_key(when) == key:
+        post(
+            st,
+            entity,
+            key,
+            when,
+            event_id,
+            lines,
+            memo,
+            recorded=close_date(st, key),
+            **extra,
+        )
+    else:
+        schedule(st, when, entity, lines, event_id, memo, **extra)
+
+
+def event_dispatch_date(event: Event) -> date:
+    """Release supported late-known shocks at discovery without editing history.
+
+    A delayed penalty can be appended to its original ledger period. Revisions
+    of already-authored driver flows require separate correction journals; the
+    kernel does not silently replace the original as-reported flows.
+    """
+    if (
+        event.kind
+        in {"SHOCK_REGULATORY_ACTION", "SHOCK_OPERATIONAL_DISRUPTION", "SHOCK_PRICE_PATH"}
+        and event.recorded_at
+        and event.recorded_at > event.effective_at
+    ):
+        if D(event.payload["revenue_factor"]) != 1 or D(
+            event.payload.get("extra_monthly_cost", "0")
+        ):
+            raise ScenarioError(
+                "DELAYED_DRIVER_REVISION: late-recorded revenue/cost changes require "
+                "authored correction journals; only neutral-driver delayed penalties are supported"
+            )
+        return event.recorded_at
+    return event.effective_at
+
+
 # --- plan drivers ------------------------------------------------------------
 
 
@@ -452,12 +494,13 @@ def tick(
     closing = close_date(st, key)
     s = st.scenario
 
-    # 1–2: canon events, then actions and shocks (effective order, then id)
+    # 1–2: canon events, then actions and shocks, released when knowable.
+    dated = [(event_dispatch_date(e), e) for e in events]
     todays = sorted(
-        (e for e in events if start <= e.effective_at <= end),
-        key=lambda e: (e.effective_at, 0 if e.kind == "CANON" else 1, e.event_id),
+        ((on, e) for on, e in dated if start <= on <= end),
+        key=lambda item: (item[0], 0 if item[1].kind == "CANON" else 1, item[1].event_id),
     )
-    for e in todays:
+    for _, e in todays:
         apply_event(st, e, snapshots)
 
     # scheduled postings with dates in this month (opening settlements, payables, accruals)
@@ -487,8 +530,9 @@ def tick(
                 "Billings at plan driver",
                 recorded=closing,
             )
-            schedule(
+            _settle_driver(
                 st,
+                key,
                 L.month_end(L.next_month(key, ln["lag"])),
                 ent,
                 [dr("CASH", r), cr("AR", r)],
@@ -547,8 +591,9 @@ def tick(
             counterparty_entity=ic["provider"],
         )
         settle = L.month_end(L.next_month(key, ic["settle_lag_months"]))
-        schedule(
+        _settle_driver(
             st,
+            key,
             settle,
             ic["recipient"],
             [dr("IC_PAYABLE", amt), cr("CASH", amt)],
@@ -556,8 +601,9 @@ def tick(
             "Intercompany settlement",
             counterparty_entity=ic["provider"],
         )
-        schedule(
+        _settle_driver(
             st,
+            key,
             settle,
             ic["provider"],
             [dr("CASH", amt), cr("IC_RECEIVABLE", amt)],
@@ -956,12 +1002,54 @@ def project_headroom(st: State, months: int, apply=None) -> dict:
     }
 
 
+def _known_penalty_projection(st: State, base: State, known: date) -> State:
+    """Overlay newly known penalty entries on a copy of the last closed state.
+
+    Historical snapshots remain unchanged. Already recorded payments enter
+    once; payments not yet recorded retain their exact authored future date.
+    """
+    prior = {e["event_id"] for e in base.events}
+    released = {
+        e["event_id"]
+        for e in st.events
+        if e["event_id"] not in prior
+        and e["kind"]
+        in {"SHOCK_REGULATORY_ACTION", "SHOCK_OPERATIONAL_DISRUPTION", "SHOCK_PRICE_PATH"}
+        and e["date"] < e["recorded_at"] <= known
+    }
+    if not released:
+        return base
+    projected = copy.deepcopy(base)
+    for j in st.ledger.journals:
+        if j.event_id not in released:
+            continue
+        if j.recorded_at <= known:
+            projected.ledger.post(j)
+        else:
+            schedule(
+                projected,
+                j.date,
+                j.entity_id,
+                list(j.lines),
+                j.event_id,
+                j.memo,
+                recorded=j.recorded_at,
+                original_period=j.original_period,
+            )
+    projected.scheduled.extend(
+        copy.deepcopy([x for x in st.scheduled if x["event_id"] in released])
+    )
+    projected.seq = max(projected.seq, st.seq)
+    return projected
+
+
 def info_set(st: State, when: date, snapshots: dict | None, apply=None) -> dict:
     s = st.scenario
     closed = latest_closed(st, when)
     base_state = snapshots.get(closed) if snapshots else None
     if base_state is None:
         base_state = st
+    base_state = _known_penalty_projection(st, base_state, when)
     horizon = s.policy.projection_months
     before = project_headroom(base_state, horizon)
     after = project_headroom(base_state, horizon, apply) if apply else before
@@ -1212,6 +1300,7 @@ def decide(st: State, e: Event, matter: dict, ctx: dict) -> dict:
 
 def apply_event(st: State, e: Event, snapshots) -> None:
     check_payload_namespaces(e.payload)
+    dispatched = event_dispatch_date(e)
     if st.scenario.mode == "SEEDED" and e.probability is not None:
         rng = random.Random(f"{st.scenario.seed}:{e.event_id}")
         draw = Decimal(str(rng.random()))
@@ -1223,13 +1312,22 @@ def apply_event(st: State, e: Event, snapshots) -> None:
                 "SHOCK_NOT_REALIZED",
                 f"{e.kind} not realized (draw {draw:.6f} ≥ p {e.probability})",
                 "SEEDED draw",
+                recorded=max(dispatched, e.recorded_at or e.effective_at),
             )
             return
     handler = HANDLERS[e.kind]
     try:
         handler(st, e, snapshots)
     except Blocked as b:
-        log(st, e.event_id, e.effective_at, "BLOCKED", f"{e.kind} blocked: {b}", "Control action")
+        log(
+            st,
+            e.event_id,
+            e.effective_at,
+            "BLOCKED",
+            f"{e.kind} blocked: {b}",
+            "Control action",
+            recorded=max(dispatched, e.recorded_at or e.effective_at),
+        )
 
 
 def _canon(st: State, e: Event, snapshots) -> None:
@@ -2350,12 +2448,19 @@ def _litigation_filed(st: State, e: Event, snapshots) -> None:
 
 def _multiplier_shock(st: State, e: Event, snapshots) -> None:
     p = e.payload
+    when = event_dispatch_date(e)
     lid = p["line_id"]
     if lid not in st.lines:
         raise Blocked(f"unknown line {lid}")
-    st.lines[lid]["multipliers"].append(
-        {"from": p["from"], "to": p["to"], "factor": p["revenue_factor"], "event_id": e.event_id}
-    )
+    if when == e.effective_at:
+        st.lines[lid]["multipliers"].append(
+            {
+                "from": p["from"],
+                "to": p["to"],
+                "factor": p["revenue_factor"],
+                "event_id": e.event_id,
+            }
+        )
     if D(p.get("extra_monthly_cost", "0")):
         st.lines[lid]["extra_cost"].append(
             {"from": p["from"], "to": p["to"], "amount": p["extra_monthly_cost"]}
@@ -2368,19 +2473,32 @@ def _multiplier_shock(st: State, e: Event, snapshots) -> None:
             st,
             ent,
             k,
-            e.effective_at,
+            when,
             e.event_id,
             [dr("REGULATORY_PENALTY", amt), cr("ACCRUED_LIABILITIES", amt)],
             "Regulatory penalty assessed",
+            recorded=when,
+            original_period=k if when > close_date(st, k) else None,
         )
-        schedule(
-            st,
-            e.effective_at + timedelta(days=int(p.get("penalty_days", 30))),
-            ent,
-            [dr("ACCRUED_LIABILITIES", amt), cr("CASH", amt)],
-            e.event_id,
-            "Regulatory penalty paid",
-        )
+        due = e.effective_at + timedelta(days=int(p.get("penalty_days", 30)))
+        payment = [dr("ACCRUED_LIABILITIES", amt), cr("CASH", amt)]
+        if due < when:
+            # An already-due payment is a new journal in its original period,
+            # not a scheduled item in a month the tick will never visit again.
+            payment_period = L.month_key(due)
+            post(
+                st,
+                ent,
+                payment_period,
+                when,
+                e.event_id,
+                payment,
+                "Regulatory penalty paid",
+                recorded=when,
+                original_period=payment_period if when > close_date(st, payment_period) else None,
+            )
+        else:
+            schedule(st, due, ent, payment, e.event_id, "Regulatory penalty paid")
     log(
         st,
         e.event_id,
@@ -2388,6 +2506,7 @@ def _multiplier_shock(st: State, e: Event, snapshots) -> None:
         e.kind,
         f"{lid} revenue ×{p['revenue_factor']} {p['from']}–{p['to']}",
         "Injected shock",
+        recorded=e.recorded_at,
     )
 
 

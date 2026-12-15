@@ -82,6 +82,13 @@ horizon and evaluator. Resuming preserves the training seed and completed episod
 Replay executes every action again and compares the complete export. A checkpoint from a
 different scenario or modified engine is rejected.
 
+Late-recorded neutral-driver regulatory penalties enter the episode when discovered.
+Their correction journals retain the original accounting periods and the new recording
+date, so earlier observations and historical snapshots stay unchanged. A delayed revision
+to revenue multipliers or recurring costs requires authored correction journals and is
+explicitly rejected by the current kernel. Same-month collections and intercompany
+settlements execute at that month's close; they are not left in an expired schedule.
+
 The learner is tabular Q-learning with reference-guided exploration during training. Learned
 evaluation uses the Q table and released state; it does not invoke the reference policy.
 Operating seeds vary new synthetic evidence and amounts. Strategic split names do not
@@ -91,6 +98,9 @@ completion. A high completion rate alone does not establish that learning improv
 
 The liquidity component is an explicit evaluation objective. Avoiding investment can score
 well under it; this is not investment advice, profit optimality or general managerial skill.
+It counts each actual strategic cash movement once, including immediate decision payments
+and cash already posted before an episode fails. Those changes sum to the monthly cash
+change; moving a payment into the decision phase does not remove its reward consequence.
 The environment does not train a language model or demonstrate transfer to a real company.
 
 ## Sources and product boundaries
@@ -98,7 +108,7 @@ The environment does not train a language model or demonstrate transfer to a rea
 - [Operating source audit](WHOLE_COMPANY_SOURCE_AUDIT.json): existing operational mechanisms
   and governing records, pinned by path and hash.
 - [Strategic lineage](src/sable_harbor_env/strategic/SOURCE_LINEAGE.json): the original engine
-  extraction, private/public boundary and default-behavior preservation.
+  extraction, private/public boundary and explicit post-extraction corrections.
 - [Operating guide](WHOLE_COMPANY.md): the businesses, evidence, actions and accounting.
 - [Architecture](ARCHITECTURE.md): independent public software and private commercial Control.
 

@@ -31,6 +31,6 @@
   "reader_change_note": "Reader hashes, sizes and text/search bodies reflect exactly these added or changed public software guides. DELIVERY.md also changes its reader title. The new unified and whole-company format-review rows are READER_OR_MAINTENANCE_PAGE; the release guide receives the existing generator's COUNTERPART_REVIEW_REQUIRED classification, which records an unverified publication pair, not new company authority. All existing format-review rows are unchanged. No company publication pair, institutional record, evidence or counterpart-audit entry is added, changed or removed.",
   "sqlite_integrity": "ok",
   "foreign_key_errors": [],
-  "catalog_sha256": "2edd2f72f861f153aed26d892f1450e2113d809ae19580f6f003cac72e05bf1b",
+  "catalog_sha256": "7a1c622b24585fca07a96f4024b522432c8fb7cc6f0f0de47226fb508564e413",
   "catalog_bytes": 16689152
 }

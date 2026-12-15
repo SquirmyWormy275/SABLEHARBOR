@@ -6,7 +6,7 @@
     {
       "seed": 0,
       "episodes": 40,
-      "checkpoint_sha256": "d9e5e64ef824025a04629da08b37df9630eea982794a3fd06c032a53d88fcec4",
+      "checkpoint_sha256": "3e60596b1917ad68869f0a86c634b822ba43aa757d6f84e3812f8fa74d671f3a",
       "learned_states": 1911,
       "test": {
         "environment": "unified_company",
@@ -17,8 +17,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -29,7 +29,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "qlearning",
@@ -43,7 +43,7 @@
             "mean_cash": 6052.946,
             "invalid_actions": 0,
             "failures": [],
-            "trace_set_sha256": "8d72ae940b04ccafee808fc5a8b648174a4e3ef2103d2b0d969dd3b975f9c754",
+            "trace_set_sha256": "66ea65d9dddf8aa7e85fbf7be49379b3e378bbde60db097b63a45630441707ed",
             "success_interval_95": [
               0.7224672001371107,
               0.9999999999999999
@@ -68,8 +68,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -80,7 +80,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "qlearning",
@@ -94,7 +94,7 @@
             "mean_cash": 6033.148,
             "invalid_actions": 0,
             "failures": [],
-            "trace_set_sha256": "fbd739e2a39cc72b3ce2953c97b34ca5f8d0772cc8efcbf54cb7eb1165b7c30c",
+            "trace_set_sha256": "176aafc8a39544db1aea497b3db06c07a71e1cac9c29bd69673d5e6a3fefa743",
             "success_interval_95": [
               0.7224672001371107,
               0.9999999999999999
@@ -114,7 +114,7 @@
     {
       "seed": 17,
       "episodes": 40,
-      "checkpoint_sha256": "1e8a890a623abdd18bd751f9e5c181548c934811831dc3a6955d6baaffe4bfbe",
+      "checkpoint_sha256": "c3490bcc87ba14ce635abcd99235dfeaad4b8abf65ffddf4d125dc2e01299055",
       "learned_states": 2054,
       "test": {
         "environment": "unified_company",
@@ -125,8 +125,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -137,7 +137,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "qlearning",
@@ -151,7 +151,7 @@
             "mean_cash": 6052.906,
             "invalid_actions": 0,
             "failures": [],
-            "trace_set_sha256": "10bb8b59f37dec6b5b20a974b32475d18a89bba2fb3501c606bd356e477a979c",
+            "trace_set_sha256": "60a96940b378aed7f96cd955ff830266ccfdaddc8be9dca7b5aebc0cbd937379",
             "success_interval_95": [
               0.7224672001371107,
               0.9999999999999999
@@ -176,8 +176,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -188,7 +188,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "qlearning",
@@ -198,11 +198,11 @@
           "shared_company": {
             "episodes": 10,
             "success_rate": 1,
-            "mean_return": 3.665606166666667,
+            "mean_return": 3.6656061666666666,
             "mean_cash": 6037.6810000000005,
             "invalid_actions": 0,
             "failures": [],
-            "trace_set_sha256": "811ccde355b8a0cf4c46a52b617c60519ed2258afe151d9785b92adb3904cd42",
+            "trace_set_sha256": "810102360c5b0ffdcc5bef02e0fa948a77333a268a4c83a7ecc1a2a2c9b0d190",
             "success_interval_95": [
               0.7224672001371107,
               0.9999999999999999
@@ -222,7 +222,7 @@
     {
       "seed": 42,
       "episodes": 40,
-      "checkpoint_sha256": "19343b868a1d7e3eedf8b45b67bb507301bbae868ede46058f157a799a925dd0",
+      "checkpoint_sha256": "afc396eee708057267ba48c4bd365909135bef59188e569fb3354eebd23a69ac",
       "learned_states": 2009,
       "test": {
         "environment": "unified_company",
@@ -233,8 +233,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -245,7 +245,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "qlearning",
@@ -255,11 +255,11 @@
           "shared_company": {
             "episodes": 10,
             "success_rate": 1,
-            "mean_return": 4.52049400000001,
+            "mean_return": 4.520494000000009,
             "mean_cash": 6045.66,
             "invalid_actions": 0,
             "failures": [],
-            "trace_set_sha256": "fc63f56b18ccc5970e8bbe8ace190f4cf58670cedad650b63cd03bff31f937e2",
+            "trace_set_sha256": "7161e1095dda9c2c254a90e1dfa2ca863db1eabc44c3070d3ae3e8ee69f0766c",
             "success_interval_95": [
               0.7224672001371107,
               0.9999999999999999
@@ -284,8 +284,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -296,7 +296,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "qlearning",
@@ -312,7 +312,7 @@
             "failures": [
               "Operating month exhausted its action budget"
             ],
-            "trace_set_sha256": "021098ad45dc99a3a28dd61ae395e5dd8ef5dd8a2f2172112f8bc7bf2b238578",
+            "trace_set_sha256": "7b65ba3636d7a211f6116f6d9e9fdf6e1e382984e98c32e98f6375db77e0f1ff",
             "success_interval_95": [
               0.5958499732047615,
               0.9821237869049271
@@ -341,8 +341,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -353,7 +353,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "reference",
@@ -367,7 +367,7 @@
             "mean_cash": 6085.035,
             "invalid_actions": 0,
             "failures": [],
-            "trace_set_sha256": "681d345712475f8ad3371e34e70fe202e6e841a90d55091c33e9abf7d82f9efc",
+            "trace_set_sha256": "2584ebe8e2469f5185fcca9f566c112645ee3d9870929aaeb42eb98aff51f696",
             "success_interval_95": [
               0.7224672001371107,
               0.9999999999999999
@@ -392,8 +392,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -404,7 +404,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "random",
@@ -418,7 +418,7 @@
             "mean_cash": 6049.995,
             "invalid_actions": 0,
             "failures": [],
-            "trace_set_sha256": "37eaba9297c7a6bd3bb35067a7cee14960d5e7a6af2e481135d01b8668dc1d3c",
+            "trace_set_sha256": "e11352312e6b60b9daf90733f5d3dbe7ff76294edddf6f40119d624b70e0a483",
             "success_interval_95": [
               0.7224672001371107,
               0.9999999999999999
@@ -443,8 +443,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -455,7 +455,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "wait",
@@ -480,7 +480,7 @@
               "Operating month exhausted its action budget",
               "Operating month exhausted its action budget"
             ],
-            "trace_set_sha256": "e33caff4780841b070c5ab50855aed7a530e78d8c6b2d1754f6e0348a9a1294f",
+            "trace_set_sha256": "2dc479fa9d394f15e269307f141e6c1fd93439b1b1e7f45734d2c67912c805b7",
             "success_interval_95": [
               0,
               0.2775327998628892
@@ -507,8 +507,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -519,7 +519,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "reference",
@@ -529,11 +529,11 @@
           "shared_company": {
             "episodes": 10,
             "success_rate": 1,
-            "mean_return": 5.511737000000005,
+            "mean_return": 5.511737000000006,
             "mean_cash": 6055.878,
             "invalid_actions": 0,
             "failures": [],
-            "trace_set_sha256": "e0924f7d688fb62a579c2040546e4eddac327903112c76f7d1e0e001afbabbcc",
+            "trace_set_sha256": "7dc2b499b1ab27b14d0ebe2f301327e41546d3597f3c56e6397fa8874666ccfc",
             "success_interval_95": [
               0.7224672001371107,
               0.9999999999999999
@@ -558,8 +558,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -570,7 +570,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "random",
@@ -584,7 +584,7 @@
             "mean_cash": 6032.801,
             "invalid_actions": 0,
             "failures": [],
-            "trace_set_sha256": "51631d91e787718da76796e888c981feb84e3b3921f58344425ff520e5d9f725",
+            "trace_set_sha256": "a749db221c0c6793a3d5a9a7d3c8ad5a744f82e774da6268c91798d1b8a98edf",
             "success_interval_95": [
               0.7224672001371107,
               0.9999999999999999
@@ -609,8 +609,8 @@
           "scenario_id": "PUBLIC-UNIFIED",
           "scenario_version": "1.0.0",
           "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
-          "engine_version": "alexandria-company-paths/1",
-          "engine_sha256": "a778e29206e3d0272d62b1fb38f8e9e99c49ed49209db38e7ab938ae1d9d1f71",
+          "engine_version": "alexandria-company-paths/2",
+          "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
           "periods": 3,
           "reward": {
             "operating": "whole-company-world-2 action reward",
@@ -621,7 +621,7 @@
           "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
           "operating_version": "whole-company-world-2",
           "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
-          "adapter_sha256": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+          "adapter_sha256": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
           "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
         },
         "policy": "wait",
@@ -646,7 +646,7 @@
               "Operating month exhausted its action budget",
               "Operating month exhausted its action budget"
             ],
-            "trace_set_sha256": "53282712a1ee546234598b864d0eb74b2d91bd772e5e8bf9e5b58c1e1684b6bb",
+            "trace_set_sha256": "34d093730f16b94ecab91529708be991e5ad53797574f9dda85475c728248668",
             "success_interval_95": [
               0,
               0.2775327998628892
@@ -664,18 +664,18 @@
       }
     }
   },
-  "duration_seconds": 28.411,
+  "duration_seconds": 28.296,
   "source_sha256": {
     "engine": "a3ed792a3e30f3411d02344bc83dfd014de403b1e0a832cf85402cab0c2f4a80",
     "learning": "5a6e390f7d2017de2cc1661ae9d2edbfd93e2986c1f39a8ee984ee0002b2d3da",
     "whole_company": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc",
     "whole_company_learning": "355fb1b831754c5455a3b306c2891e948ac4a386a8386fb2466306a64673885e",
-    "strategic.engine": "ff8d503a1b71058e4b03dd8a655bd218037023b94892b3a9ade2b41c176325ef",
+    "strategic.engine": "bed82d7be60503f738d0c61d15b4808b9dc75fbc46150e8255dd0784b4a63132",
     "strategic.ledger": "3a6924702a8bb9bfc912f0da111dcb85a87eb65d437174004500af7b91d01eae",
     "strategic.schema": "f20d006223bb7089f06b955a6232ba80074900fd835f0c442f9155b6c93dc867",
     "strategic.rl": "ea052d51248c0ea1f8bfae892eb40e4e1f1959592bcee95ab62b9ba37e370048",
     "strategic.example": "be47c45b460d4e7218872ea100654c84a38adadea8ea893c92a4afcda73a1e16",
-    "strategic.unified": "8267042a2f59708c0dc17fa24dfea1afdd437e00c8188fe34392ca7b13f9d8f7",
+    "strategic.unified": "5dcb3d4ac362699387f6f0f20e5240402dda05f89bbb2387cdefa95f367a09cf",
     "strategic.integration_transitions": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0"
   },
   "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",

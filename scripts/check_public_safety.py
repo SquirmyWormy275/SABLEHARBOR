@@ -133,7 +133,7 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # environments/enterprise/results/catalog-review-v0.3.json; exact bytes only.
     Path("docs/internal/institutional_catalog.sqlite3"): (
         16689152,
-        "2edd2f72f861f153aed26d892f1450e2113d809ae19580f6f003cac72e05bf1b",
+        "7a1c622b24585fca07a96f4024b522432c8fb7cc6f0f0de47226fb508564e413",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery
