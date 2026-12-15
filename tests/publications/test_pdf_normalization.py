@@ -10,7 +10,7 @@ from tools.company_closeout.publications import normalize_with_pypdf
 
 try:
     from pypdf import PdfReader, PdfWriter
-    from pypdf.generic import DecodedStreamObject, NameObject
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 except ImportError:
     PdfReader = None
 
@@ -49,6 +49,8 @@ class PdfNormalizationTests(unittest.TestCase):
                 self.assertEqual(tuple(reader.pages[0].mediabox), (0, 0, 612, 792))
                 self.assertEqual(tuple(reader.pages[1].mediabox), (0, 0, 400, 600))
                 self.assertEqual(reader.pages[1].rotation, 90)
+                self.assertEqual(len(reader.trailer["/ID"]), 2)
+                self.assertEqual(len(reader.trailer["/ID"][0].original_bytes), 16)
                 self.assertEqual(reader.trailer["/ID"][0], reader.trailer["/ID"][1])
             self.assertEqual(outputs[0], outputs[1])
 
@@ -74,3 +76,39 @@ class PdfNormalizationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 normalize_with_pypdf(tmp / "encrypted.pdf", tmp / "output.pdf")
             self.assertFalse((tmp / "output.pdf").exists())
+
+    def test_changed_text_is_preserved_and_changes_identifier(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            identifiers = []
+            for text in ("first publication", "revised publication"):
+                writer = PdfWriter()
+                writer.pdf_header = "%PDF-1.7"
+                page = writer.add_blank_page(width=612, height=792)
+                page[NameObject("/Resources")] = DictionaryObject(
+                    {
+                        NameObject("/Font"): DictionaryObject(
+                            {
+                                NameObject("/F1"): DictionaryObject(
+                                    {
+                                        NameObject("/Type"): NameObject("/Font"),
+                                        NameObject("/Subtype"): NameObject("/Type1"),
+                                        NameObject("/BaseFont"): NameObject("/Helvetica"),
+                                    }
+                                ),
+                            }
+                        ),
+                    }
+                )
+                content = DecodedStreamObject()
+                content.set_data(f"BT /F1 12 Tf 40 700 Td ({text}) Tj ET".encode())
+                page.replace_contents(content)
+                writer.write(tmp / "source.pdf")
+                normalize_with_pypdf(tmp / "source.pdf", tmp / "output.pdf")
+                reader = PdfReader(tmp / "output.pdf")
+                self.assertEqual(reader.pdf_header, "%PDF-1.7")
+                self.assertEqual(reader.pages[0].extract_text(), text)
+                self.assertEqual(tuple(reader.pages[0].mediabox), (0, 0, 612, 792))
+                self.assertEqual(reader.trailer["/ID"][0], reader.trailer["/ID"][1])
+                identifiers.append(reader.trailer["/ID"][0])
+            self.assertNotEqual(identifiers[0], identifiers[1])

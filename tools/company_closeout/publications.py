@@ -35,7 +35,7 @@ COMPANY_DOCS = [
 def normalize_with_pypdf(source: Path, destination: Path) -> None:
     """Retain the pages of a generated publication and derive its ID from their bytes."""
     from pypdf import PdfReader, PdfWriter
-    from pypdf.generic import ArrayObject, ByteStringObject
+    from pypdf.generic import ArrayObject, ByteStringObject, NameObject
 
     reader = PdfReader(source, strict=True)
     if reader.is_encrypted or reader.get_fields():
@@ -51,8 +51,15 @@ def normalize_with_pypdf(source: Path, destination: Path) -> None:
         writer.write(content)
         content.seek(0)
         identifier = ByteStringObject(hashlib.file_digest(content, "sha256").digest()[:16])
-    writer._ID = ArrayObject((identifier, identifier))
-    writer.write(destination)
+        content.seek(0)
+        normalized = PdfReader(content, strict=True)
+        normalized.trailer[NameObject("/ID")] = ArrayObject((identifier, identifier))
+        # This public cloning API copies /ID in both pypdf 7.0 and 7.3; the
+        # writer's private identifier attribute changed between those versions.
+        final_writer = PdfWriter()
+        final_writer.clone_document_from_reader(normalized)
+        final_writer.pdf_header = normalized.pdf_header
+        final_writer.write(destination)
 
 
 def main():
