@@ -1,19 +1,88 @@
 # SABLE HARBOR agent environments
 
-Train an agent to operate a small company: receive inventory, resolve invoices,
-dispatch freight, collect cash, recognize earned service revenue, reconcile the
-bank and close the period. Actions change one shared balance sheet. Evidence
-arrives over time; unsupported actions fail; every decision can be replayed.
+**Start here if you want to train or evaluate an agent.** Sable Harbor is a
+source-grounded synthetic enterprise simulator with defended operating mechanisms,
+exact replay, and published results where learned policies still fail specific
+constraint cases: evidence timing, delayed cash obligations, and business output
+versus mere period close.
 
-**Release 0.3.1 connects seven-business operations and authored strategic decisions**
-through shared company books. It includes independent accounting checks, Gymnasium
-and HTTP interfaces, resumable tabular learning and reproducible standard/stress benchmarks.
-The five-workflow and InvoiceReview environments remain available. The public
-package works without Alexandria, a model provider or a GPU.
+**Release 0.3.1** provides source-linked operating controls, independently checked
+journals, Gymnasium and HTTP interfaces, resumable learning, and retained baseline
+results. The public package works without Alexandria, a model provider or a GPU.
 
-Alexandria is the separate commercial control panel. It adds team workspaces,
-durable experiment jobs, policy versions, private evaluation editions and reporting
-through the same runtime API. See [the product boundary](ARCHITECTURE.md).
+## Three benchmark questions
+
+| What can your agent handle? | Fixed public benchmark |
+|---|---|
+| Delayed evidence, supported commands and a valid close | [Transactional integrity and evidence timing](benchmarks/transactional-integrity.md) |
+| A cash obligation that arrives after the decision | [Liquidity and delayed obligation survival](benchmarks/liquidity-delayed-obligation.md) |
+| Useful output across seven businesses, beyond finishing periods | [Multi-business operating output](benchmarks/multi-business-operating-output.md) |
+
+The [capability matrix](benchmarks/capability-matrix.md) shows uneven performance
+without a composite score. The [evaluation note](EVALUATION.md) explains the retained
+results, including the earlier cash learner's failure and the current learner's
+improvement. Batch evidence-completeness and replay-match rates are not reported
+where the retained JSON does not measure them.
+
+## Start with a workflow episode
+
+From the repository root in an active Python 3.11+ virtual environment, run these
+three commands. They install the package, execute the
+[minimal Gymnasium example](examples/graded_gym_episode.py) with the existing
+reference scheduler, and replay the saved episode:
+
+```bash
+python -m pip install './environments/enterprise[gym]'
+python environments/enterprise/examples/graded_gym_episode.py --seed 42 --output var/environment/company.json
+sable-company replay var/environment/company.json
+```
+
+Actual `company_close` / `test` / seed-42 grade excerpt: `success: true`,
+`elapsed_steps: 18`, `invalid_actions: 0`; all nine goals and fourteen invariants
+pass. Replay returns `"matches": true`. First journal posting (integer cents):
+
+```json
+{"amount_minor": 4731, "credit": "goods_received", "debit": "inventory", "effective_at": 5, "id": "J-1", "recorded_at": 5, "source": "receipt"}
+```
+
+The export retains observations, actions, supporting-evidence hashes, journals,
+balances, rewards and the independent grade. The example's scheduler reads the
+released actor observation while stepping through Gymnasium. It is a reference
+policy demonstration, not a trained agent or a new benchmark measurement.
+For a smaller native-CLI exercise, use `sable-company run --task procure_to_pay`.
+[Clone and environment setup](../../README.md#train-an-agent-in-the-public-environment)
+is available from the repository home.
+
+This is not a live ERP, a coding/terminal/browser benchmark, evidence of real-company
+transfer, or an overall score. Private evaluation editions and the commercial
+Alexandria control panel remain separate; see [the product boundary](ARCHITECTURE.md).
+
+## Observation, action and replay contracts
+
+Instantiate the documented classes directly; these examples do not use registered
+`gym.make` IDs. Package version **0.3.1** and each environment's semantic version
+are separate identities.
+
+| Interface and semantic version | Observation and actions | What the mask guarantees |
+|---|---|---|
+| `CompanyWorkflowEnv`, `company-world-1` | 25 bounded integer `MultiDiscrete` features; 13 discrete actions. Exact order, roles and amounts: [CompanyWorkflow-v1 contract](CONTRACT.md#observations-and-knowledge). | Role and termination only; prerequisites can still fail. Mask is in `info['action_mask']`. |
+| `WholeCompanyEnv`, `whole-company-world-2` | `int64` Box of released operating features; 37 discrete actions. [Transactional card](benchmarks/transactional-integrity.md#observation-action-and-replay-contract) describes the groups and links the exact feature/action ordering. | Released precondition feasibility; neither completion nor optimality. Mask is in `info['action_mask']`. |
+| `UnifiedCompanyEnv`, `unified-company-world-1` | Dict of operating features, phase, month, strategic balances, cash by legal book and mask; 102 discrete slots, including 64 fixed proposal slots. [Liquidity card](benchmarks/liquidity-delayed-obligation.md#observation-action-and-replay-contract) and [encoder](src/sable_harbor_env/strategic/unified_gym.py) define order and units. | Released actions in the current phase; neither future affordability nor good investment choices. |
+
+Native observations retain richer dated records and exact amounts. The company
+and operating Gym adapters compress them into feature vectors; unified Gym uses
+floating numeric views while native exports retain exact amounts. No interface
+exposes future evidence as an actor observation.
+
+Replay re-executes actions and compares the complete export. Changing action IDs,
+feature meaning/order, evidence timing, role rules, seed generation, accounting,
+reward or grading can invalidate replay and checkpoint compatibility. Unified
+checkpoints also bind exact engine and input hashes. Preserve the original runtime
+and artifacts; changed benchmark semantics require a new versioned card and result,
+not replacement of retained results. The older whole-company v1 replay dispatcher
+remains supported. [Compatibility details](WHOLE_COMPANY.md#verification-and-compatibility)
+and [unified source bindings](UNIFIED_COMPANY.md#information-learning-and-evidence)
+explain the existing boundaries.
 
 ## Operate all seven businesses across months
 
@@ -40,25 +109,6 @@ reports 93.3–100% standard and 96.7–100% stress completion across three trai
 seeds, with all failures retained. The reference policy still earns higher returns.
 The new checkpoint format records its learning method; older policies keep their
 original release binding.
-
-## Start with a workflow episode
-
-Python 3.11 or later; commands run from the repository root:
-
-```bash
-python -m venv .venv-env
-source .venv-env/bin/activate
-python -m pip install './environments/enterprise[gym,server,test]'
-mkdir -p var/environment
-sable-company catalog
-sable-company run --task company_close --seed 42 --output var/environment/company.json
-sable-company replay var/environment/company.json
-```
-
-The export contains scenario identity, observations, actions, supporting-evidence
-hashes, journals, final balances, rewards and an independent grade. Replay
-reconstructs all of it. For a smaller exercise, use `--task procure_to_pay`.
-The reference policy reads only actor observations.
 
 ## Learn the system in order
 
