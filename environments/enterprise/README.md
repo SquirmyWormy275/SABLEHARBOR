@@ -1,35 +1,35 @@
 # SABLE HARBOR agent environments
 
-**Start here if you want to train or evaluate an agent.** Sable Harbor is a
-source-grounded synthetic enterprise simulator with defended operating mechanisms,
-exact replay, and published results where learned policies still fail specific
-constraint cases: evidence timing, delayed cash obligations, and business output
-versus mere period close.
+Train and evaluate agents in a source-grounded synthetic enterprise simulator.
+Agents work with dated evidence, role limits and shared books. **Release 0.3.1**
+includes source-linked operating controls, independent journal checks, exact
+replay, Gymnasium and HTTP interfaces, resumable training and public baselines.
+You can run it locally without a model provider or GPU.
 
-**Release 0.3.1** provides source-linked operating controls, independently checked
-journals, Gymnasium and HTTP interfaces, resumable learning, and retained baseline
-results. The public package works without Alexandria, a model provider or a GPU.
+Looking for the company records instead? [Explore the archive](../../docs/wiki/Home.md).
 
 ## Three benchmark questions
 
 | What can your agent handle? | Fixed public benchmark |
 |---|---|
-| Delayed evidence, supported commands and a valid close | [Transactional integrity and evidence timing](benchmarks/transactional-integrity.md) |
-| A cash obligation that arrives after the decision | [Liquidity and delayed obligation survival](benchmarks/liquidity-delayed-obligation.md) |
-| Useful output across seven businesses, beyond finishing periods | [Multi-business operating output](benchmarks/multi-business-operating-output.md) |
+| Can it close the books using only the evidence available at the time? | [Transactional integrity and evidence timing](benchmarks/transactional-integrity.md) |
+| Can the entity that owes a payment still afford it a month later? | [Liquidity and delayed obligation survival](benchmarks/liquidity-delayed-obligation.md) |
+| How much do the seven businesses produce by the time the books close? | [Multi-business operating output](benchmarks/multi-business-operating-output.md) |
 
-The [capability matrix](benchmarks/capability-matrix.md) shows uneven performance
-without a composite score. The [evaluation note](EVALUATION.md) explains the retained
-results, including the earlier cash learner's failure and the current learner's
-improvement. Batch evidence-completeness and replay-match rates are not reported
-where the retained JSON does not measure them.
+**[Citable note](benchmarks/CITABLE_NOTE.md)** · [Results table](benchmarks/RESULTS_TABLE.md) ·
+[Capability matrix](benchmarks/capability-matrix.md) · [Evaluation and earlier results](EVALUATION.md)
+
+Learned policies close every evaluated operating period but trail the reference
+on output. On Project Cradle, all three checkpoints lose to masked random.
+On the cash task, first-visit Monte Carlo beats masked random on completion
+but trails the reference on return. Earlier online Q-learning lost to masked random.
+The retained JSON reports no batch rates for evidence completeness or replay matches.
 
 ## Start with a workflow episode
 
-From the repository root in an active Python 3.11+ virtual environment, run these
-three commands. They install the package, execute the
-[minimal Gymnasium example](examples/graded_gym_episode.py) with the existing
-reference scheduler, and replay the saved episode:
+From the repository root in an active Python 3.11+ virtual environment, install
+the package, run the [Gymnasium example](examples/graded_gym_episode.py) and
+replay the saved episode.
 
 ```bash
 python -m pip install './environments/enterprise[gym]'
@@ -37,25 +37,27 @@ python environments/enterprise/examples/graded_gym_episode.py --seed 42 --output
 sable-company replay var/environment/company.json
 ```
 
-Actual `company_close` / `test` / seed-42 grade excerpt: `success: true`,
-`elapsed_steps: 18`, `invalid_actions: 0`; all nine goals and fourteen invariants
-pass. Replay returns `"matches": true`. First journal posting (integer cents):
+For `company_close` on the `test` split, seed 42 returns `success: true`,
+`elapsed_steps: 18` and `invalid_actions: 0`. All nine goals and fourteen
+invariants pass. Replay returns `"matches": true`. The first journal entry
+records the amount in integer cents.
 
 ```json
 {"amount_minor": 4731, "credit": "goods_received", "debit": "inventory", "effective_at": 5, "id": "J-1", "recorded_at": 5, "source": "receipt"}
 ```
 
-The export retains observations, actions, supporting-evidence hashes, journals,
-balances, rewards and the independent grade. The example's scheduler reads the
-released actor observation while stepping through Gymnasium. It is a reference
-policy demonstration, not a trained agent or a new benchmark measurement.
-For a smaller native-CLI exercise, use `sable-company run --task procure_to_pay`.
-[Clone and environment setup](../../README.md#train-an-agent-in-the-public-environment)
-is available from the repository home.
+The reference scheduler reads only the evidence available to the actor at each
+Gymnasium step. This demonstration uses no trained agent and contributes no
+benchmark measurements. The export includes observations, actions, supporting
+evidence hashes, journals, balances, rewards and the independent grade.
 
-This is not a live ERP, a coding/terminal/browser benchmark, evidence of real-company
-transfer, or an overall score. Private evaluation editions and the commercial
-Alexandria control panel remain separate; see [the product boundary](ARCHITECTURE.md).
+For a shorter CLI exercise, run `sable-company run --task procure_to_pay`.
+[Clone and environment setup](../../README.md#train-an-agent-in-the-public-environment)
+covers Python and activation.
+
+These benchmarks give no composite score or evidence of transfer to real companies.
+The simulator is neither a live ERP nor a coding, terminal or browser benchmark.
+[Private evaluations and the Alexandria control panel are separate](ARCHITECTURE.md).
 
 ## Observation, action and replay contracts
 

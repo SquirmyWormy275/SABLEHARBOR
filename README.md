@@ -2,31 +2,32 @@
 
 <img src="assets/brand/logos/sable-harbor__reverse-horizontal.png" alt="Sable Harbor" width="360">
 
-Source-grounded synthetic enterprise simulator with defended operating mechanisms,
-exact replay, and published results where learned policies still fail specific
-constraint cases: evidence timing, delayed cash obligations, and business output
-versus mere period close.
+Sable Harbor is a source-grounded synthetic enterprise simulator with exact replay.
+Agents act within assigned roles, work from dated evidence and post to shared
+books. An independent grader checks the journals.
 
-The contribution is an executable company with dated evidence, role constraints,
-shared books and independently checked journals, plus reproducible agent baselines.
-In the published seven-business task, learned policies finish every evaluated period
-but trail the reference scheduler on output; all three learned checkpoints also
-trail masked random on Cradle. In the separate cash-constrained task, the current
-learner beats masked random but still trails the reference on return and retains
-three failures. The cards distinguish measured outcomes from unmeasured rates.
+In the seven-business benchmark, learned policies close every evaluated period
+but trail the reference scheduler on output. On Project Cradle, all three learned
+checkpoints lose to masked random. In the delayed-cash benchmark, the
+Monte Carlo learner beats masked random on completion but trails the reference
+on return. The policy trained with seed 42 exhausted its action budget in
+all three failures.
 
-**Cite or reproduce:** [Transactional integrity and evidence timing](environments/enterprise/benchmarks/transactional-integrity.md) ·
+**[Citable note](environments/enterprise/benchmarks/CITABLE_NOTE.md)** ·
+[Results table](environments/enterprise/benchmarks/RESULTS_TABLE.md) ·
+[Capability matrix](environments/enterprise/benchmarks/capability-matrix.md)
+
+**Benchmark cards** · [Transactional integrity and evidence timing](environments/enterprise/benchmarks/transactional-integrity.md) ·
 [Liquidity and delayed obligations](environments/enterprise/benchmarks/liquidity-delayed-obligation.md) ·
 [Multi-business operating output](environments/enterprise/benchmarks/multi-business-operating-output.md)
 
-[Capability matrix](environments/enterprise/benchmarks/capability-matrix.md) ·
 [Minimal Gymnasium example](environments/enterprise/examples/graded_gym_episode.py) ·
 [Why the numbers look like this](environments/enterprise/EVALUATION.md)
 
 ## Train an agent in the public environment
 
-From the cloned repository root, in an active Python 3.11+ virtual environment,
-install, run a short graded company-close episode, then replay its full journal:
+From the repository root in an active Python 3.11+ virtual environment, run a
+graded company close with the reference scheduler and replay its full journal.
 
 ```bash
 python -m pip install './environments/enterprise[gym]'
@@ -34,23 +35,23 @@ python environments/enterprise/examples/graded_gym_episode.py --seed 42 --output
 sable-company replay var/environment/company.json
 ```
 
-Actual seed-42 output (grade excerpt): `success: true`, `elapsed_steps: 18`,
-`invalid_actions: 0`; all nine goals and fourteen invariants pass. Replay returns
-`"matches": true`. One journal posting, with the amount in integer cents:
+Seed 42 returns `success: true`, `elapsed_steps: 18` and `invalid_actions: 0`.
+All nine goals and fourteen invariants pass. Replay returns `"matches": true`.
+The first journal entry records the amount in integer cents.
 
 ```json
 {"amount_minor": 4731, "credit": "goods_received", "debit": "inventory", "effective_at": 5, "id": "J-1", "recorded_at": 5, "source": "receipt"}
 ```
 
-The [environment guide](environments/enterprise/README.md) explains the contracts,
-training and seven-business episodes. Everything above runs locally from public
-files, without a model provider, GPU or Alexandria account. Alexandria is the
-separate commercial control panel; [delivery and boundaries](environments/enterprise/DELIVERY.md)
-distinguishes the released capabilities from remaining product work.
+The [environment guide](environments/enterprise/README.md) covers contracts,
+training and seven-business episodes. The public package runs locally without
+a model provider or GPU. [Alexandria is separate](environments/enterprise/DELIVERY.md).
 
-This is not a live ERP, a coding/terminal/browser benchmark, evidence of real-company
-transfer, or an overall composite score. A successful tutorial is not a benchmark
-result. The retained populations are small, synthetic and public.
+The tutorial grade is separate from the benchmark results. The benchmarks use
+small, public, synthetic populations. They give no overall score or evidence
+of transfer to real companies. The retained JSON does not measure batch rates for
+evidence completeness or exact replay. This is neither a live ERP nor a coding,
+terminal or browser benchmark.
 
 <details>
 <summary>Clone and prepare a Python environment</summary>
@@ -62,85 +63,92 @@ python -m venv .venv-env
 source .venv-env/bin/activate
 ```
 
-On Windows, activate with `.venv-env\Scripts\activate` instead. Then run the three
-commands above. The example uses the existing reference scheduler through Gymnasium;
-replace its action selection to try your own policy.
+On Windows, activate with `.venv-env\Scripts\activate`. Run the three commands
+above, then replace the scheduler’s action selection to try your own policy.
 
 </details>
 
-## Explore the synthetic company
+<a id="explore-the-synthetic-company"></a>
 
-Sable Harbor is a synthetic enterprise and business-world sandbox with source-linked institutional records, models, and publications. It is a fully documented fictional company (industrial software, resource businesses, and professional services) whose contracts, accounts, organization charts, operating records, controls, and facility plans can be read, traced, and used without installing anything.
+## Explore the company archive
 
-The company is fictional. The questions are practical: follow an invoice from contract to journal entry, investigate an acquisition, explore a mine or supply chain, or determine who makes a decision and who checks the work. The archive is designed so you can test audit, compliance, institutional-memory, or decision-support tooling against realistic source-linked records (including separate CLEAN and MESSY company histories) rather than synthetic tables that lack provenance.
+This repository also holds the full, source-linked archive of the fictional
+company. You can read the records in your browser without installing anything.
 
-**[Meet the company](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki)** · **[Start here](docs/wiki/Start-Here.md)** · **[Try an audit exercise](docs/wiki/Audit.md)** · **[All files](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Files)**
+**[Archive home](docs/wiki/Home.md)** · **[Audit exercises](docs/wiki/Audit.md)** · **[All files](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Files)**
 
-## Find what interests you
+<a id="find-what-interests-you"></a>
 
-There is no need to read the archive from beginning to end. Pick a question, meet the people involved, and follow the records as far as you need.
+### Rooms of the archive
 
-| Your starting point | A route through the company |
+| Room | Where to start |
 |---|---|
-| The businesses and their people | Visit the [company index](docs/wiki/Home.md), then explore the [organization charts](docs/organization/README.md) and [departments](docs/wiki/Home.md#departments-and-institutions). |
-| Accounting or audit study | Begin with [audit practice](docs/wiki/Audit.md) or the [finance exercises](docs/finance/READER_EXERCISES.md). The [interactive workspace](docs/audit-suite/LOCAL_WORKSPACE.md) lets you work through an engagement. |
-| An acquisition or investment | Follow the [industrial case guide](industrial/CASE_GUIDE.md) into the [planning models](docs/releases/INDUSTRIAL_CASE_RELEASES.md) and [legal records](docs/reader/transactions/README.md). |
-| Operations and supply chains | Explore [industrial operations](industrial/operations/README.md), [ARU's transport business](docs/wiki/businesses/American-Resource-Utility.md), [Red Wash](docs/wiki/businesses/Pale-Sun-Red-Wash.md) or [Cradle](docs/wiki/businesses/Cradle.md). |
-| Controls, security or recovery | Use the [control procedures](enterprise/ccf/PROCEDURES.md), [assessment workbench](enterprise/ccf/assurance/README.md) and [technology estate](enterprise/runtime/README.md). |
-| Workplaces and facilities | Start with [locations](docs/wiki/Locations.md), then open the [maps and floor plans](geospatial/maps/facilities/ARTIFACT_INDEX.md) or [facility atlas](geospatial/facilities/README.md). |
-| Data and reproducible models | Follow the [database guide](db/README.md) and the build instructions for the model you are using. |
-| Testing tools against company histories | Use the [CLEAN / MESSY scenario intake guide](docs/audit-suite/CLEAN_MESSY_INTAKE.md). |
+| [Businesses & people](docs/wiki/businesses/README.md) | Meet the teams behind the seven businesses and see what each produces. |
+| [Audit & accounting](docs/wiki/Audit.md) | Trace an invoice to the ledger, reconcile an acquisition or test a control. |
+| [Maps & facilities](docs/wiki/Locations.md) | Find offices and floor plans. Check which sites are operating and which are proposed. |
+| [Source decisions](docs/wiki/Records-and-Decisions.md) | Trace a company fact to the decision behind it and see what changed. |
+| [Legal & transactions](docs/reader/transactions/README.md) | Read agreements, check approvals and identify missing records. |
+| [CLEAN/MESSY](docs/audit-suite/CLEAN_MESSY_INTAKE.md) | Choose one of two alternative company histories for each audit test run. |
 
-## Open an exercise
+### Open an exercise
 
-In five minutes, [follow a rail shipment into the ledger](docs/audit-suite/company-records/README.md#follow-a-rail-shipment-into-the-ledger). Match a waybill to a $210 switching charge, compare the two versions of the carrier’s invoice, and decide what evidence would establish payment. All four records open in your browser.
+**Was the carrier paid?** In five minutes, [follow a rail shipment into the ledger](docs/audit-suite/company-records/README.md#follow-a-rail-shipment-into-the-ledger).
+Match a waybill to a $210 switching charge, compare two versions of the invoice
+and decide what would prove payment. All four records open in your browser.
 
-For a customer billing case, try [tracing an invoice](docs/reader/exercises/INVOICE.md). It connects a contract, dated movements, and journal entries. The [exercise index](docs/reader/exercises/README.md) also offers an [acquisition review](docs/reader/exercises/ACQUISITION.md) and a [contract review](docs/reader/exercises/CONTRACTS.md).
+The [exercise index](docs/reader/exercises/README.md) covers [customer billing](docs/reader/exercises/INVOICE.md),
+[acquisitions](docs/reader/exercises/ACQUISITION.md) and [contracts](docs/reader/exercises/CONTRACTS.md).
+For the [operating review workbook](enterprise/operations/publications/operating-review-v1.0.0.xlsx),
+start with **Results** or **Cash obligations** and follow the
+[finance guide](docs/finance/READER_EXERCISES.md) to the [supporting records and reconciliations](docs/finance/evidence/coverage/README.md).
 
-For a broader view, download the [operating review workbook](enterprise/operations/publications/operating-review-v1.0.0.xlsx). Start with **Results** or **Cash obligations**, then use the [finance guide](docs/finance/READER_EXERCISES.md) to follow the supporting transactions. The [accounting evidence packages](docs/finance/evidence/coverage/README.md) provide source records, reconciliations, and CSV/SQLite extracts.
+The [company source library](docs/audit-suite/company-records/README.md) includes
+both histories in Git, including the recovered 5,714-version snapshot and later
+authored additions. Check [which files are records and which are backups](docs/audit-suite/DATA_AVAILABILITY.md).
+The optional [audit workspace](docs/audit-suite/LOCAL_WORKSPACE.md) lets you request evidence,
+select samples and prepare workpapers in separate CLEAN and MESSY cases.
 
-The [company source library](docs/audit-suite/company-records/README.md) contains every retained record version of both company histories (the recovered 5,714-version snapshot plus declared authored additions). The records live in Git and can be read by cloud tools without a local workspace. See the [data availability guide](docs/audit-suite/DATA_AVAILABILITY.md) for what is company record versus recovery backup.
+The [November demonstration](docs/audit-suite/demo-2026-11/client-records/README.md)
+has 70 artifacts in three submissions covering access reviews, configuration,
+restoration and narrated walkthroughs. Check the [scope](docs/audit-suite/demo-2026-11/SCOPE.md)
+and [delivery guide](docs/audit-suite/demo-2026-11/SOURCE_DELIVERY.md).
 
-The [audit workspace](docs/audit-suite/LOCAL_WORKSPACE.md) supports requesting evidence, collecting originals, selecting samples, and preparing workpapers in separate CLEAN and MESSY cases. It is not required to read the published records.
-
-For the November demonstration, open the [client records](docs/audit-suite/demo-2026-11/client-records/README.md): 70 artifacts in three preserved submissions (access-review exports, configuration and restoration records, narrated walkthroughs). See the [scope](docs/audit-suite/demo-2026-11/SCOPE.md) and [file delivery guide](docs/audit-suite/demo-2026-11/SOURCE_DELIVERY.md).
-
-Each [exercise guide](docs/reader/USE_CASES.md) tells you what to open, what to do, and what to produce. Keep the release, scenario, and period together. A missing record is something to investigate, not something to fill in by guesswork.
-
-## Take a look around
+### Take a look around
 
 [<img src="geospatial/facilities/visitor/v08/artifacts/visitor-map-v08.png" alt="Sacramento campus visitor map" width="760">](geospatial/facilities/visitor/v08/artifacts/visitor-map-v08.png)
 
-Explore the Sacramento campus plan in the [visitor PDF](geospatial/facilities/visitor/v08/artifacts/visitor-map-v08.pdf), or browse the [facility atlas PDF](geospatial/maps/SABLE_HARBOR_Facility_Atlas_v0.2.0.pdf). Plans include proposed work; the [location guide](docs/wiki/Locations.md) explains the difference between an operating site and a planned facility.
+[Visitor PDF](geospatial/facilities/visitor/v08/artifacts/visitor-map-v08.pdf) ·
+[Maps and floor plans](geospatial/maps/facilities/ARTIFACT_INDEX.md) ·
+[Facility atlas PDF](geospatial/maps/SABLE_HARBOR_Facility_Atlas_v0.2.0.pdf)
 
-## Read and download
+### Read and download
 
-Read Markdown on GitHub, open PDFs for formatted documents, and download Excel workbooks for calculations. The [document library](docs/wiki/Library.md) groups publications by subject; the [full-text reading room](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Reading) brings longer company records into the Wiki.
+Browse the [document library](docs/wiki/Library.md) by subject or open the
+[full-text reading room](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Reading).
+[Download workbooks, interactive maps and offline browsers](docs/reader/USE_CASES.md#downloads-and-tools)
+to use them locally. The [offline review edition](docs/releases/CLOSEOUT_EVIDENCE_RELEASES.md)
+also keeps your notes on your machine.
 
-Looking for a particular file? Open **[All files](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Files)**, choose a collection, and select the original. Documents, data, maps, artwork, code, and configuration are all included.
+### Dates and status
 
-The [download guide](docs/reader/USE_CASES.md#downloads-and-tools) lists complete packages. Interactive maps and offline browsers run from a downloaded package or checkout, not inside GitHub. The [offline technical and site review edition](docs/releases/CLOSEOUT_EVIDENCE_RELEASES.md) also lets you keep review notes locally.
+Keep the release, scenario and period together. A plan alone cannot establish
+that a facility opened or a test took place. Check dates and status to distinguish
+history from forecasts, proposals and earlier editions. Released exercises keep
+their original assumptions. If records conflict or evidence is missing, consult
+the [source and format guide](docs/reader/SOURCES_AND_FORMATS.md) and
+[open questions](docs/wiki/Open-Questions.md).
 
-## Dates and status
+### Work with the archive
 
-Some records describe company history; others are forecasts, proposals, or earlier editions. Check the date and status when comparing them. A construction plan does not mean the facility has been built, and a test plan does not mean the test was performed.
+[Business dossiers](docs/business-lines/README.md) · [Organization charts](docs/organization/README.md) ·
+[Departments](docs/wiki/Home.md#departments-and-institutions) · [Controlled documents](docs/CONTROLLED_DOCUMENT_INDEX.md) ·
+[Brand assets](assets/brand/README.md)
 
-You do not need to learn the archive's decision codes to explore the company. When you need the history behind a fact, [Records and decisions](docs/wiki/Records-and-Decisions.md) brings it together. The [source and format guide](docs/reader/SOURCES_AND_FORMATS.md) explains what to do when records disagree, and [decisions and remaining work](docs/wiki/Open-Questions.md) distinguishes completed work from what comes next. Released exercises keep their original sources and assumptions.
+[Company models](enterprise/README.md) · [Industrial cases](industrial/README.md) ·
+[Geospatial records](geospatial/README.md) · [Blackridge](blackridge/README.md) ·
+[Database guide](db/README.md) · [Tools](tools/)
 
-## Work with the archive
+[Contributing](CONTRIBUTING.md) · [Maintainer rules](MAINTAINERS.md) · [Wiki publication](docs/wiki/README.md)
 
-| Folder | What is inside |
-|---|---|
-| [docs/wiki](docs/wiki/README.md) | Company articles and reading guides. |
-| [docs](docs/) | Governance, organization, legal and financial records. |
-| [enterprise](enterprise/README.md) | Operating and financial models, controls, technology records and the audit service. |
-| [industrial](industrial/README.md) | Industrial operating and investment cases. |
-| [geospatial](geospatial/README.md) | Maps, facilities and geographic records. |
-| [blackridge](blackridge/README.md) | The separate Blackridge case. |
-| [tools](tools/) | Build, publication and review utilities. |
-
-[Contributing](CONTRIBUTING.md) explains how to make changes and check them. [Maintainer rules](MAINTAINERS.md) cover source records and publication. The repository keeps the originals; the Wiki makes them easier to explore.
-
-[Business dossiers](docs/business-lines/README.md) · [Controlled documents](docs/CONTROLLED_DOCUMENT_INDEX.md) · [Brand assets](assets/brand/README.md) · [Wiki publication](docs/wiki/README.md)
-
-Original software and the public environment training fixtures are available under Apache-2.0. Company records, artwork, and third-party materials have separate terms. See [software and content licensing](LICENSE.md).
+Original software and public environment training fixtures use Apache-2.0.
+Company records, artwork and third-party materials have [separate terms](LICENSE.md).

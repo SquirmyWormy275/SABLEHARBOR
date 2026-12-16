@@ -1,6 +1,6 @@
 # Locations and facilities
 
-[Wiki home](Home.md) · [Businesses](businesses/README.md) · [Maps and floor plans](../../geospatial/maps/facilities/ARTIFACT_INDEX.md)
+[Wiki home](Home.md) · [Businesses](businesses/README.md) · [Maps and floor plans](../../geospatial/maps/facilities/ARTIFACT_INDEX.md) · [Agent environment](../../environments/enterprise/README.md)
 
 Sable Harbor's main operating base is Sacramento. Its businesses also use regional offices, industrial facilities, customer sites and external hosting providers. This directory describes the current setting; individual drawings show their own edition and whether they are studies, proposals or occupied accommodation.
 

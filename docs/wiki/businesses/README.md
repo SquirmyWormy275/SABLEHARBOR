@@ -1,6 +1,6 @@
 # Current businesses
 
-[Wiki home](../Home.md) · [All files](../Files.md) · [Departments](../departments/README.md)
+[Wiki home](../Home.md) · [All files](../Files.md) · [Departments](../departments/README.md) · [Agent environment](../../../environments/enterprise/README.md)
 
 Sable Harbor's businesses connect software, field work, industrial operations and professional services. Choose one to meet its people and see how its work becomes a product, a customer engagement or an operating record.
 

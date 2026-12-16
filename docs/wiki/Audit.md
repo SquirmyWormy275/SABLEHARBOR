@@ -1,6 +1,6 @@
 # Audit practice
 
-[Wiki home](Home.md) · [All files](Files.md) · [Internal Audit](departments/internal-audit.md) · [Risk & Compliance](departments/risk-compliance.md)
+[Wiki home](Home.md) · [All files](Files.md) · [Internal Audit](departments/internal-audit.md) · [Risk & Compliance](departments/risk-compliance.md) · [Agent environment](../../environments/enterprise/README.md)
 
 The archive offers accounting cases, control-testing examples and an interactive audit workspace. Choose a document exercise to work through the records at your own pace, or use the workspace to practice requesting evidence, interviewing company contacts, selecting samples and preparing workpapers.
 
