@@ -1,12 +1,29 @@
 # Explore Sable Harbor
 
+**[Agent environment](../../environments/enterprise/README.md)** ·
+[Transactional integrity and evidence timing](../../environments/enterprise/benchmarks/transactional-integrity.md) ·
+[Liquidity and delayed obligations](../../environments/enterprise/benchmarks/liquidity-delayed-obligation.md) ·
+[Multi-business operating output](../../environments/enterprise/benchmarks/multi-business-operating-output.md)
+
 <img src="../../assets/brand/logos/sable-harbor__reverse-horizontal.png" alt="Sable Harbor" width="360">
 
-Welcome to Sable Harbor. This fictional company develops industrial software, operates resource businesses and provides professional services. Meet its people, explore their workplaces and follow the records behind their work—from a customer invoice to an acquisition or a mine's operating plan.
-
-You can browse the company out of curiosity or use its records for accounting, audit and business exercises. Start with whatever interests you; you do not need to read the archive in order.
+Welcome to Sable Harbor. This fictional company develops industrial software,
+operates resource businesses and provides professional services. Follow a
+customer invoice into the ledger, explore a mine’s operating plan or meet the
+people who make those decisions.
 
 [Start here](Start-Here.md) · [All files](Files.md) · [Audit practice](Audit.md) · [Document library](Library.md) · [Full-text reading room](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Reading)
+
+## Rooms of the archive
+
+| Room | Where to start |
+|---|---|
+| [Businesses & people](businesses/README.md) | Meet the teams behind the seven businesses and see what each produces. |
+| [Audit & accounting](Audit.md) | Trace an invoice to the ledger, reconcile an acquisition or test a control. |
+| [Maps & facilities](Locations.md) | Find offices and floor plans. Check which sites are operating and which are proposed. |
+| [Source decisions](Records-and-Decisions.md) | Trace a company fact to the decision behind it and see what changed. |
+| [Legal & transactions](../reader/transactions/README.md) | Read agreements, check approvals and identify missing records. |
+| [CLEAN/MESSY](../audit-suite/CLEAN_MESSY_INTAKE.md) | Choose one of two alternative company histories for each audit test run. |
 
 <a id="read-the-wiki"></a>
 
