@@ -1,0 +1,46 @@
+{
+  "id": "SH-PYPDF-TOOLCHAIN-SUCCESSOR-2026-12-15",
+  "limitations": [
+    "Historical publication and release bytes, their manifests and source pins remain unchanged. pypdf 7.3.0 is not attributed to previously released publications.",
+    "The before snapshots preserve exact requirement bytes from source_commit_before; the after hashes identify the current requirements reviewed for PR284.",
+    "The pyproject.toml after hash also includes the coordinated markdown-it-py 4.2.0 to 4.3.0 update."
+  ],
+  "package": {
+    "after": "7.3.0",
+    "before": "7.0.0",
+    "name": "pypdf"
+  },
+  "paths": [
+    {
+      "after_sha256": "8ac0f99477a8fd6bf93a3335370bdb1c1e81561915f536d9f75152466a5ebfac",
+      "before_sha256": "0911ea82dbabda5309330193b64de0dddeaf9d1d3d33d8623e78fe61fcdf6af9",
+      "before_snapshot": "tools/documents/dependency-successors/pypdf-2026-12-15/pyproject.toml.before.txt",
+      "path": "pyproject.toml"
+    },
+    {
+      "after_sha256": "9c03a8669514c6845c877ee69a6f05a59920acf91cf8588ea8f3dd8d1c8a8685",
+      "before_sha256": "bb33365f5fb889e26165ce25c18e88c3b3c6e18282030f4f5f8fa8056696a66e",
+      "before_snapshot": "tools/documents/dependency-successors/pypdf-2026-12-15/tools_documents_requirements.txt.before.txt",
+      "path": "tools/documents/requirements.txt"
+    },
+    {
+      "after_sha256": "490123fd296fbcf2cb81ff08741b0c87e57527f04b7b2dec08513d592a6365dc",
+      "before_sha256": "40b8039a6b9d46340a5ec1cffca64f7b9f5a81f57aacf87dae2fc2874ecff695",
+      "before_snapshot": "tools/documents/dependency-successors/pypdf-2026-12-15/geospatial_requirements.txt.before.txt",
+      "path": "geospatial/requirements.txt"
+    }
+  ],
+  "predecessor": "tools/documents/dependency-successors/pypdf-2026-11-30/SUCCESSOR.json",
+  "reason": "PR284 updates pypdf from 7.0.0 to 7.3.0. PdfWriter._ID no longer writes /ID in 7.3.0. The current publication normalizer now copies the content-derived identifiers through the documented clone_document_from_reader API and preserves the PDF header through its public setter.",
+  "schema": "SH_CURRENT_TOOLCHAIN_SUCCESSOR_V1",
+  "scope": "Current developer, publication-normalizer and geospatial toolchains for PR284. uv.lock records the current pyproject dependencies; historical toolchains remain preserved.",
+  "source_commit_before": "954a33e8443f73f82c50e905485ef4f8e3ee62d7",
+  "state": "PROPOSED_PENDING_ACCEPTANCE",
+  "upstream_release": "https://github.com/py-pdf/pypdf/releases/tag/7.3.0",
+  "verification": [
+    "Four normalization tests pass without skips on each SHA-256-verified pypdf 7.0.0 and 7.3.0 wheel. They check metadata-invariant PDF bytes, matching 16-byte trailer identifiers, changed geometry and text producing different identifiers, text and PDF-version preservation, and encrypted-input rejection.",
+    "The locked pypdf 7.3.0 environment passes all eight normalization and publication-population tests. The ordinary publication command retains all 148 source/publication pairs by their existing hashes; the publication manifest and regenerated institutional JSON/SQLite catalogs have no diff.",
+    "Two separate pypdf 7.3.0 builds of BOARD_AND_CAPITAL_GOVERNANCE_v1.0.1.md produce identical three-page PDF bytes (SHA-256 bc2a135bcf294659c08edfe08c951f9484dbfa25b77e8ba1d6a530cedfd67899). This establishes repeatability in this workstation toolchain, not byte identity across pypdf versions.",
+    "make check-fast and the governance/J2, institutional catalog, organization-map and repository-hygiene validators pass. The preserved publication renderer and all earlier dependency-successor records remain byte-for-byte unchanged."
+  ]
+}
