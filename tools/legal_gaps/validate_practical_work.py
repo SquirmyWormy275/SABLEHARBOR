@@ -227,6 +227,22 @@ def validate():
         assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
     updates.update(benchmark_records)
+    # The archive map changes README and Wiki Home hashes on the same six routes.
+    archive_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-16.json"
+    archive = json.loads(archive_path.read_text())
+    assert archive["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert archive["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert archive["previous_successor_sha256"] == sha(benchmark_path)
+    archive_records = {record["path"]: record for record in archive["records"]}
+    assert len(archive["records"]) == len(archive_records) == 2
+    assert set(archive_records) == {
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in archive_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(archive_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():
