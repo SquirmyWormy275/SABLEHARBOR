@@ -135,9 +135,12 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # six documentation hash/text refreshes; all institutional, relationship,
     # publication and evidence rows remain unchanged. Reader regeneration and
     # independent logical comparison passed. Preserve this exact-byte pin.
+    # December 16: two benchmark summaries added and six navigation pages
+    # refreshed. All 1,757 reader files verified. Institutional objects,
+    # relationships, publication pairs and evidence rows remain unchanged.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16764928,
-        "c1ea7cc40e939654aceb0a6535f1aaec14f4abb1ead767cc6e4f90882e1170ed",
+        16771072,
+        "cbb54a2506ab82e1379dc21724ded4104653574f26c05d8c23e86d8d1dd62974",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery
