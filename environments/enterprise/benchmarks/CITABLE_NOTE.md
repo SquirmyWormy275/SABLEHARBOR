@@ -1,6 +1,7 @@
 # Learned policies close the period and still lose on output and delayed cash
 
-**Sable Harbor public benchmarks, environment v0.3.1**  
+**Sable Harbor public benchmarks, environment v0.3.1**
+
 Source-grounded synthetic enterprise simulator. Exact replay. Published results where completion is free and the interesting metrics are not.
 
 This note is the citable summary. Full cards, reproduction commands, and retained JSON live in the repository.
@@ -58,6 +59,7 @@ python environments/enterprise/examples/unified_policy_benchmark.py \
   --freeze-from environments/enterprise/results/unified-policy-v2-freeze.json \
   --methods online_q first_visit_mc --baseline-method online_q \
   --episodes 200 \
+  --checkpoint-dir /tmp/liquidity-checkpoints \
   --output /tmp/liquidity.json
 ```
 
@@ -69,8 +71,9 @@ Not a live ERP. Not a coding, terminal, or browser benchmark. Not evidence of re
 
 The contribution is a source-defended simulator in which these specific constraint failures are cheap to reproduce and the books can be replayed.
 
-Full cards:  
-- Transactional integrity: `environments/enterprise/benchmarks/transactional-integrity.md`  
-- Liquidity: `environments/enterprise/benchmarks/liquidity-delayed-obligation.md`  
-- Operating output: `environments/enterprise/benchmarks/multi-business-operating-output.md`  
+Full cards:
+
+- Transactional integrity: `environments/enterprise/benchmarks/transactional-integrity.md`
+- Liquidity: `environments/enterprise/benchmarks/liquidity-delayed-obligation.md`
+- Operating output: `environments/enterprise/benchmarks/multi-business-operating-output.md`
 - Capability matrix: `environments/enterprise/benchmarks/capability-matrix.md`

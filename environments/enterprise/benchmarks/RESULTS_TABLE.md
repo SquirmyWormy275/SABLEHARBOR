@@ -2,7 +2,8 @@
 
 Standalone table. No composite score. All numbers from retained public JSON.
 
-**Repository:** https://github.com/SquirmyWormy275/SABLEHARBOR  
+**Repository:** https://github.com/SquirmyWormy275/SABLEHARBOR
+
 **Cards:** `environments/enterprise/benchmarks/`
 
 ## Operating output (`whole-company-world-2`, 3 months, seeds 5000–5029, 400-episode Q)
@@ -27,11 +28,16 @@ MC beats masked random and still trails reference on return. Seed 42 retains thr
 
 ## Integrity (same operating population)
 
-Reference, masked random, and learned: 30/30 completion, 0 invalid commands, 0 invariant failures.  
-Always-wait: 0 invalid commands, 0/30 completion.  
+Reference, masked random, and learned: 30/30 completion, 0 invalid commands, 0 invariant failures.
+
+Always-wait: 0 invalid commands, 0/30 completion.
+
 Evidence-completeness and batch replay-match rates: not reported in retained JSON.
 
 ## Reproduce (one command each)
+
+From the repository root in a Python 3.11+ virtual environment, run
+`python -m pip install './environments/enterprise[strategic]'` once for both benchmarks.
 
 ```bash
 # Operating + integrity
@@ -41,9 +47,10 @@ python environments/enterprise/examples/whole_company_benchmark.py \
 # Liquidity
 python environments/enterprise/examples/unified_policy_benchmark.py \
   --mode final --freeze-from environments/enterprise/results/unified-policy-v2-freeze.json \
-  --methods online_q first_visit_mc --episodes 200 --output /tmp/liq.json
+  --methods online_q first_visit_mc --baseline-method online_q \
+  --episodes 200 --checkpoint-dir /tmp/liq-checkpoints --output /tmp/liq.json
 ```
 
-Retained files: `results/whole-company-v2.json`, `results/unified-policy-v2.json`.
+Retained files: [whole-company-v2.json](../results/whole-company-v2.json), [unified-policy-v2.json](../results/unified-policy-v2.json).
 
 Small public synthetic populations. Not a live ERP. Not real-company transfer. Not an overall score.
