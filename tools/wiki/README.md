@@ -30,16 +30,14 @@ new publication run.
 1. Initialize the Wiki by creating its first page on GitHub if the `.wiki.git` endpoint
    does not exist. GitHub documents this prerequisite in
    [Adding or editing wiki pages](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages).
-2. Configure the Actions secret `WIKI_TOKEN` with a credential that can write to this
-   repository's Wiki. Credentials are supplied through the environment and GitHub CLI's
-   credential helper, never embedded in a Git remote or publication manifest. See
-   [GitHub authentication](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github).
-3. Run **Wiki publication** using `workflow_dispatch` on `main`. Publication is manual
-   so simultaneous source/publication sessions can finish before the Wiki is updated.
-   A PR only tests and uploads an export; dispatch on another branch cannot publish.
+2. After the source PR merges, open **Actions → Wiki publication → Run workflow**.
+   Select `main` and start the run. Pull requests only validate and upload the export.
+3. Only the publishing job on `main` gets `contents: write`. It authenticates with
+   GitHub’s temporary repository token. No personal token or extra secret is required.
+   The publisher rejects a checkout that differs from current `main`.
 4. The workflow builds the accepted snapshot, updates the cloned Wiki, commits and pushes
    without force, clones it again, and verifies every published page hash and manifest.
-   An unavailable Wiki, missing credential, failed push or mismatched bytes fails the job.
+   The job fails if the Wiki is unavailable, the push fails or the remote bytes differ.
 5. Review live Home, sidebar, all seven business pages, logo/chart rendering and links.
    Record the run and published revision in #11 before marking its Wiki requirement done.
 
@@ -51,8 +49,8 @@ Wiki Git history is retained. Independent edits belong in the source PR workflow
 The Wiki is initialized and has been published using existing local Git authentication.
 `make wiki-publish` fetches accepted main, rejects a dirty or unaccepted checkout,
 publishes without force, and verifies every page in a fresh remote clone. Its receipt
-is written to `var/wiki-publication.json`. The optional Actions credential is separate;
-local publication does not require adding a personal token to repository secrets.
+is written to `var/wiki-publication.json`. After either publication method, run
+`make wiki-freshness` to verify the live edition against the current sources.
 
 ## Complete reading edition
 

@@ -74,5 +74,5 @@ The live Wiki is initialized. From a clean checkout of current accepted main, ru
 main reference, refuses dirty or unaccepted source, exports into temporary directories,
 preserves unmanaged Wiki pages/history, pushes without force and verifies a fresh remote
 clone against every exported page hash. `var/wiki-publication.json` records the result.
-No credential is copied into repository secrets. The manual Actions workflow remains an
-alternative when its `WIKI_TOKEN` is configured. See [publication status](../../docs/wiki/README.md).
+You can also run **Wiki publication** manually on `main`. The publishing job uses
+GitHub’s temporary repository token. See [publication status](../../docs/wiki/README.md).
