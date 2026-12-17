@@ -14,6 +14,15 @@ version: 2
 # .github/workflows/dependency-audit.yml (pip-audit) rather than opened as
 # version-update PRs.
 
+# Review Python and frontend updates together once a week. Major versions
+# still need compatibility review. Keep workflow edits in their own PR.
+multi-ecosystem-groups:
+  weekly-dependencies:
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "deps"
+
 updates:
   # Workflow actions are pinned to full commit SHAs with # vX.Y.Z comments;
   # Dependabot updates both the SHA and the comment. All action updates are
@@ -30,21 +39,14 @@ updates:
       github-actions:
         patterns: ["*"]
 
-  # Root project: pyproject.toml + uv.lock. Minor and patch updates are grouped;
-  # major updates arrive as individual PRs.
+  # Root project and its lockfile.
   - package-ecosystem: "uv"
     directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "deps"
+    patterns: ["*"]
+    multi-ecosystem-group: "weekly-dependencies"
     exclude-paths:
       - "docs/legal/gap-instruments/dependency-successors/**"
       - "tools/documents/dependency-successors/**"
-    groups:
-      python-minor-and-patch:
-        update-types: ["minor", "patch"]
     # Held: these versions change committed generated outputs, so taking them
     # is a deliberate regeneration (with a successor record), not a routine bump.
     # - scipy 1.17.1 changes the geospatial engineering-review derivatives
@@ -63,11 +65,5 @@ updates:
   # Audit workspace frontend (React/Vite), checked by audit-workspace-web.yml.
   - package-ecosystem: "npm"
     directory: "/audit_suite_web"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "deps(web)"
-    groups:
-      web-minor-and-patch:
-        update-types: ["minor", "patch"]
+    patterns: ["*"]
+    multi-ecosystem-group: "weekly-dependencies"
