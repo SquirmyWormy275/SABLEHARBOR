@@ -50,8 +50,11 @@ proposal's investment value or guarantee a solvent close.
 - [Final comparison](final.json): reproduces the same checkpoints and all episode
   traces after preflight. The policy, training, source freeze and populations were
   unchanged. The repeated run is verification, not additional independent data.
-- [Checkpoint and journal archive](artifacts.tar.gz): three compressed checkpoints
-  and all 360 unique final journals, with hashes in the report.
+- Checkpoint and journal archive, [part 1](artifacts.tar.gz.part01) and
+  [part 2](artifacts.tar.gz.part02): three compressed checkpoints and all 360
+  unique final journals, with hashes in the report. Concatenation restores the
+  exact original archive; [part hashes and original identity](archive-parts.json)
+  preserve custody while each download fits the repository's 10 MiB limit.
 - [Development archive](development-artifacts.tar.gz): the development checkpoint
   and forty complete development journals.
 
@@ -78,7 +81,10 @@ From the repository root, in a Python 3.11+ environment:
 ```bash
 python -m pip install './environments/enterprise[strategic,test]'
 progress_run_dir="$(mktemp -d /tmp/unified-progress-reproduction.XXXXXX)"
-tar -xzf environments/enterprise/results/unified-progress-v1/artifacts.tar.gz \
+cat environments/enterprise/results/unified-progress-v1/artifacts.tar.gz.part01 \
+  environments/enterprise/results/unified-progress-v1/artifacts.tar.gz.part02 \
+  > "$progress_run_dir/artifacts.tar.gz"
+tar -xzf "$progress_run_dir/artifacts.tar.gz" \
   -C "$progress_run_dir"
 python environments/enterprise/examples/unified_progress_verified.py \
   --freeze-from environments/enterprise/results/unified-progress-v1/freeze.json \

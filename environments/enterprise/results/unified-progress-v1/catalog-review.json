@@ -1,0 +1,28 @@
+{
+  "baseline_commit": "14c110398f7780235b16d7b2b1581fc5a2836693",
+  "unchanged_tables": {
+    "institutional_object": 148,
+    "relationship": 294,
+    "institutional_search": 148,
+    "reader_publication_pair": 148,
+    "reader_evidence_link": 1,
+    "reader_evidence_package": 12,
+    "reader_evidence_artifact": 237,
+    "reader_counterpart_audit": 382
+  },
+  "reader_files_before": 1757,
+  "reader_files_after": 1758,
+  "added_reader_paths": [
+    "environments/enterprise/results/unified-progress-v1/README.md"
+  ],
+  "removed_reader_paths": [],
+  "changed_reader_paths": [
+    "README.md",
+    "environments/enterprise/EVALUATION.md"
+  ],
+  "sqlite_integrity": "ok",
+  "foreign_key_errors": [],
+  "catalog_bytes": 16781312,
+  "catalog_sha256": "79fa6097b738dfe5060c19a8e79ff4891cc9a1314a25c994eda01bc552bafdcb",
+  "scope": "Reader-derived hashes, text and search only. Controlled company objects, publication pairs and evidence stay exact-equal."
+}

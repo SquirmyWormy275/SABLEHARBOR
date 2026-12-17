@@ -139,9 +139,12 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # refreshed. All 1,757 reader files verified. Institutional objects,
     # relationships, publication pairs and evidence rows remain unchanged.
     # December 16: refreshed only the three Wiki publication guides.
+    # December 17: progress-policy documentation refresh. All institutional,
+    # publication and evidence tables remain exact-equal; reader-only changes
+    # are recorded in environments/enterprise/results/unified-progress-v1/catalog-review.json.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16771072,
-        "4b8108de4cd58ef07b55e89f5ea917d8a661c6afd0124a64ab76ded6a1812372",
+        16781312,
+        "79fa6097b738dfe5060c19a8e79ff4891cc9a1314a25c994eda01bc552bafdcb",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery

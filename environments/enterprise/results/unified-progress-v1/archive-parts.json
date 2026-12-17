@@ -1,0 +1,18 @@
+{
+  "original_archive": "artifacts.tar.gz",
+  "original_bytes": 12911939,
+  "original_sha256": "31e4b6d4ae80d588532922fec54ff4f3bfeb8f8358a218dfc32882762d53a8df",
+  "parts_in_order": [
+    {
+      "path": "artifacts.tar.gz.part01",
+      "bytes": 7340032,
+      "sha256": "42de65348d62858ed47001cc5a15d0ca6c216efecc90b266056c512a2939f421"
+    },
+    {
+      "path": "artifacts.tar.gz.part02",
+      "bytes": 5571907,
+      "sha256": "d925fb4e690fa388678a3c7139cbdc6c5920306e5442603684a399613ac4c6fe"
+    }
+  ],
+  "scope": "Byte-for-byte packaging change only; existing frozen results, individual checkpoints and journals are unchanged."
+}
