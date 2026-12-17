@@ -1,5 +1,21 @@
 # Evaluation and release evidence
 
+## Opt-in progress-tie policy (December 17, 2026)
+
+The [frozen matched comparison](results/unified-progress-v1/README.md) adds an
+observation-only tie rule over unchanged first-visit MC checkpoints. Return
+improves in four of six batches, including training-seed 0 stress from **6.903058
+to 7.007503 (+1.51%)**. Two batches regress, and completion is unchanged: seed 42
+still fails two standard and one stress close. All policies remain below reference
+return. The default selector and original benchmark below remain unchanged.
+
+All 360 unique comparison journals replay; both selectors have zero invalid
+actions and zero strategic/operating-invariant failures, while each retains three
+unreconciled failed closes. The linked report preserves every paired delta,
+checkpoint, source freeze, protocol-ordering repair and exact reproduction command.
+Published operating seeds are reused regression cases, not a new independent
+holdout. No enterprise-transfer claim is made.
+
 ## Shared-company delayed-credit benchmark (v2)
 
 The [frozen final comparison](results/unified-policy-v2.json) evaluates two learners

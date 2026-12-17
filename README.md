@@ -13,6 +13,11 @@ Monte Carlo learner beats masked random on completion but trails the reference
 on return. The policy trained with seed 42 exhausted its action budget in
 all three failures.
 
+An [opt-in progress-tie policy](environments/enterprise/results/unified-progress-v1/README.md)
+now improves delayed-cash return in four of six matched batches (+1.51% for
+training-seed 0 under stress), with two return regressions and unchanged completion.
+The three seed-42 failures remain open; the default policy is unchanged.
+
 **[Citable note](environments/enterprise/benchmarks/CITABLE_NOTE.md)** ·
 [Results table](environments/enterprise/benchmarks/RESULTS_TABLE.md) ·
 [Capability matrix](environments/enterprise/benchmarks/capability-matrix.md)
