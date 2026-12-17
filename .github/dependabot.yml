@@ -61,6 +61,14 @@ updates:
         versions: [">=1.17.1"]
       - dependency-name: "xlsxwriter"
         versions: [">=3.3.0"]
+      # Dependabot changed only one of two exact PyMuPDF pins in pyproject.toml
+      # (job 1797348473). Update both extras and the three standalone pins
+      # together. Limit this exception to routine version updates.
+      - dependency-name: "pymupdf"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
 
   # Audit workspace frontend (React/Vite), checked by audit-workspace-web.yml.
   - package-ecosystem: "npm"
