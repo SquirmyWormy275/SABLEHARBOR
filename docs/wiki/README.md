@@ -12,7 +12,7 @@ Read the [live GitHub Wiki](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki)
 
 The live Wiki's `sable-harbor-wiki-manifest.json` records what was published: the source revision, page hashes, and input files. The [publication freshness workflow](../../.github/workflows/wiki-freshness.yml) checks those inputs and the remote pages after changes to main and once a day. It flags stale pages, edits made directly to the Wiki, and failures to inspect the publication. It does not publish changes.
 
-To publish an update, use `make wiki-publish` from a clean, refreshed checkout of accepted main, with existing local Git authentication. The optional [manual Actions workflow](../../.github/workflows/publish-wiki.yml) needs its own configured `WIKI_TOKEN`. Local publication does not require copying a personal token into repository secrets.
+To publish, run the [Wiki publication workflow](../../.github/workflows/publish-wiki.yml) manually on `main`. GitHub supplies a temporary token for the publishing job. You can also run `make wiki-publish` from a clean checkout of current `main` using your local Git credentials. After either method, run `make wiki-freshness` to compare the live pages with the sources.
 
 Edit the repository sources, not the live Wiki. The [Wiki policy](../governance/PUBLIC_REPOSITORY_AND_WIKI_POLICY.md) explains which records are authoritative. Older page addresses still lead to the renamed pages, including their original section links.
 

@@ -138,9 +138,10 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # December 16: two benchmark summaries added and six navigation pages
     # refreshed. All 1,757 reader files verified. Institutional objects,
     # relationships, publication pairs and evidence rows remain unchanged.
+    # December 16: refreshed only the three Wiki publication guides.
     Path("docs/internal/institutional_catalog.sqlite3"): (
         16771072,
-        "cbb54a2506ab82e1379dc21724ded4104653574f26c05d8c23e86d8d1dd62974",
+        "4b8108de4cd58ef07b55e89f5ea917d8a661c6afd0124a64ab76ded6a1812372",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery
