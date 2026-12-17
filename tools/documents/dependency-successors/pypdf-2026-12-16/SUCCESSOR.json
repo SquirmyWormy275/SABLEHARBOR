@@ -1,0 +1,46 @@
+{
+  "id": "SH-PYPDF-TOOLCHAIN-SUCCESSOR-2026-12-16",
+  "limitations": [
+    "All previously released PDFs, manifests and historical toolchain records retain their original bytes and attribution.",
+    "The pyproject.toml after hash includes the Gunicorn and cryptography upper bound changes from PRs #296 and #297.",
+    "The fresh sample builds agree across the two wheels on this workstation. Neither version reproduced the archived PDF bytes with this local renderer."
+  ],
+  "package": {
+    "after": "7.3.1",
+    "before": "7.3.0",
+    "name": "pypdf"
+  },
+  "paths": [
+    {
+      "after_sha256": "cc337cdb7ca1812fbf1405fccd5bc36fe68047efb279de8d95be7ba8c767b839",
+      "before_sha256": "8ac0f99477a8fd6bf93a3335370bdb1c1e81561915f536d9f75152466a5ebfac",
+      "before_snapshot": "tools/documents/dependency-successors/pypdf-2026-12-16/pyproject.toml.before.txt",
+      "path": "pyproject.toml"
+    },
+    {
+      "after_sha256": "71dea85965dc733ec50a024d509b20335006f74f32a6c28b0d6369758b270ecf",
+      "before_sha256": "9c03a8669514c6845c877ee69a6f05a59920acf91cf8588ea8f3dd8d1c8a8685",
+      "before_snapshot": "tools/documents/dependency-successors/pypdf-2026-12-16/tools_documents_requirements.txt.before.txt",
+      "path": "tools/documents/requirements.txt"
+    },
+    {
+      "after_sha256": "f3be3fe30e282a169fb3026e195188ee5092b132664f7f9afb9dae5fc6eef30c",
+      "before_sha256": "490123fd296fbcf2cb81ff08741b0c87e57527f04b7b2dec08513d592a6365dc",
+      "before_snapshot": "tools/documents/dependency-successors/pypdf-2026-12-16/geospatial_requirements.txt.before.txt",
+      "path": "geospatial/requirements.txt"
+    }
+  ],
+  "predecessor": "tools/documents/dependency-successors/pypdf-2026-12-15/SUCCESSOR.json",
+  "reason": "PR #294 updates the root and geospatial pypdf pins. The publication normalizer uses a separate requirements file and needs the same 7.3.1 pin.",
+  "schema": "SH_CURRENT_TOOLCHAIN_SUCCESSOR_V1",
+  "scope": "Active developer, geospatial and publication toolchains. The three before snapshots preserve the requirements at source_commit_before.",
+  "source_commit_before": "3b7e264ccb08e005822600653d793e86d38de533",
+  "state": "PROPOSED_PENDING_ACCEPTANCE",
+  "upstream_release": "https://github.com/py-pdf/pypdf/releases/tag/7.3.1",
+  "verification": [
+    "The 7.3.0 and 7.3.1 wheels matched their uv.lock SHA-256 hashes. All eight normalization and publication population tests passed separately on each wheel under Python 3.12.16.",
+    "Two isolated builds per wheel with LibreOfficeDev 26.8.0.0.alpha0 and Ghostscript 10.05.1 produced identical results across all four builds for each sample. Both PDFs passed strict reads with matching 16-byte trailer identifiers and no metadata.",
+    "SH-GOV-BOARD-001_v1.0.1.pdf (3 pages) SHA-256 faed393f8032e4f84baff5998af7f2df3f30e8b4819d96b8d53af99d36e5017e. SH-BIZ-PROJECT-CRADLE-001_v1.1.0.pdf (2 pages) SHA-256 9b3da0fbe42acf8e468897b4682908394ed5e86e350f2a5d46c1ed6accccf894.",
+    "The locked environment passed all 35 publication tests. The ordinary publication command verified and retained all 148 pairs. The manifest and regenerated institutional catalogs have no changes."
+  ]
+}
