@@ -260,6 +260,23 @@ def validate():
         assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
     updates.update(policy_records)
+    # The fresh operating holdout adds a README learning route only; preserve
+    # every prior navigation pin and the pending legal owner acceptance.
+    pooling_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-17-02.json"
+    pooling = json.loads(pooling_path.read_text())
+    assert pooling["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert pooling["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert pooling["previous_successor_sha256"] == sha(policy_path)
+    pooling_records = {record["path"]: record for record in pooling["records"]}
+    assert len(pooling["records"]) == len(pooling_records) == 2
+    assert set(pooling_records) == {
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in pooling_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(pooling_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():

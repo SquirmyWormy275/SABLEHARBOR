@@ -143,8 +143,8 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # publication and evidence tables remain exact-equal; reader-only changes
     # are recorded in environments/enterprise/results/unified-progress-v1/catalog-review.json.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16781312,
-        "79fa6097b738dfe5060c19a8e79ff4891cc9a1314a25c994eda01bc552bafdcb",
+        16799744,
+        "6790551e7e0a016fddb2b681cf5c93695dd07c74fb056e3d0d204204f38b24b6",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery
