@@ -277,6 +277,23 @@ def validate():
         assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
     updates.update(pooling_records)
+    # The opt-in Cradle study refreshes navigation only. Historical legal
+    # review and pending human owner acceptance remain unchanged.
+    capture_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-17-03.json"
+    capture = json.loads(capture_path.read_text())
+    assert capture["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert capture["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert capture["previous_successor_sha256"] == sha(pooling_path)
+    capture_records = {record["path"]: record for record in capture["records"]}
+    assert len(capture["records"]) == len(capture_records) == 2
+    assert set(capture_records) == {
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in capture_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(capture_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():

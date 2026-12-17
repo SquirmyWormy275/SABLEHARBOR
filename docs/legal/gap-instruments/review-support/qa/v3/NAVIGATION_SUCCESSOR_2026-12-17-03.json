@@ -1,0 +1,32 @@
+{
+  "record_id": "SH-LEGAL-V3-NAVIGATION-SUCCESSOR-2026-12-17-03",
+  "state": "AUTOMATED_NAVIGATION_REVIEW",
+  "historical_receipt_sha256": "177c3e64fa7dc00df005a42c29d1e1d9192cd31cb2db711dc3e6bbf8be7321e1",
+  "previous_successor_sha256": "85b14901eea77901bac1e61f5c45ed138aab5739060e93c175eb532f7fdca6fc",
+  "reviewed_reader_revision": "4a1eca3cfccb370b8fade8ef27aae381482a0306",
+  "records": [
+    {
+      "path": "docs/reader/usability/RESULTS.json",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "db7f50a06446ebcef37c850092a4055bd699e9c969a367df9c0ba58d70116932",
+      "previous_current_sha256": "ef8ee155ee2d75c379a93609c9c2d767c95d7e44bfbc20009de30078bf9e8f32",
+      "current_sha256": "5e7ceda3b800347a4a3dc45c9edf3e65ef0b0a7c374652b77eba70beda09eb02",
+      "scope": "Navigation-only successor for the frozen Cradle result guide. No historical legal review, authority or pending human acceptance is replaced."
+    },
+    {
+      "path": "tools/legal_gaps/validate_practical_work.py",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "9d8682a15cc655ae7ed124ff459d769a0547270f17d1316eb886e40fbb363861",
+      "previous_current_sha256": "45527340798c091a4a1d0586c54499e767ef5d7854e59fd6782be5c977fc9727",
+      "current_sha256": "dae8728da09dbebadd8f747bb0abc594a0d291129d120f89382f359ea563b511",
+      "scope": "Navigation-only successor for the frozen Cradle result guide. No historical legal review, authority or pending human acceptance is replaced."
+    }
+  ],
+  "verification": {
+    "complete_document_routes": 6,
+    "method": "Replayed all six routes and verified promised PDF text and workbook sheets. README input hashes reflect the opt-in Cradle result link.",
+    "limits": "Automated navigation only; original legal design review and pending owner acceptance remain unchanged."
+  },
+  "reviewed_on": "2026-12-17",
+  "scope": "Navigation-only successor for the frozen Cradle result guide. No historical legal review, authority or pending human acceptance is replaced."
+}
