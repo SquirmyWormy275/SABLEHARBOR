@@ -1,0 +1,14 @@
+{
+  "same_training_and_all_episodes_as_first_run": true,
+  "same_paired_comparisons": true,
+  "unique_final_journals_replayed": 360,
+  "environment_tests_passed": 142,
+  "additional_freeze_tests_passed": 6,
+  "source_audits_verified": 24,
+  "preflight_file_sha256": "a4048fe915de3af5702bf79d33056d5680944c7b956d026eef9bc421d5cf19e2",
+  "artifacts": {
+    "artifacts.tar.gz": "31e4b6d4ae80d588532922fec54ff4f3bfeb8f8358a218dfc32882762d53a8df",
+    "development-artifacts.tar.gz": "b8a202678fb266fa82231bb96548f6f02a0a045de68996166c4c4196a018ee69"
+  },
+  "scope": "Repeated evaluation verifies identical frozen results; it is not additional independent data."
+}

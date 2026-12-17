@@ -1,0 +1,28 @@
+{
+  "baseline_commit": "0c8bd0c245e5aa9ec2b133f85a2e1178ebb8f9ec",
+  "unchanged_tables": {
+    "institutional_object": 148,
+    "relationship": 294,
+    "institutional_search": 148,
+    "reader_publication_pair": 148,
+    "reader_evidence_link": 1,
+    "reader_evidence_package": 12,
+    "reader_evidence_artifact": 237,
+    "reader_counterpart_audit": 382
+  },
+  "reader_files_before": 1758,
+  "reader_files_after": 1759,
+  "added_reader_paths": [
+    "environments/enterprise/results/unified-state-pool-v1/README.md"
+  ],
+  "removed_reader_paths": [],
+  "changed_reader_paths": [
+    "README.md",
+    "environments/enterprise/EVALUATION.md"
+  ],
+  "sqlite_integrity": "ok",
+  "foreign_key_errors": [],
+  "catalog_bytes": 16799744,
+  "catalog_sha256": "6790551e7e0a016fddb2b681cf5c93695dd07c74fb056e3d0d204204f38b24b6",
+  "scope": "Only reader-derived documents/text/search change. All controlled institutional objects, publication pairs and evidence remain exact-equal."
+}

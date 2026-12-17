@@ -519,6 +519,14 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 - [Multi-business operating output under constraints](../../../environments/enterprise/benchmarks/multi-business-operating-output.md) — MD
 - [Transactional integrity and evidence timing](../../../environments/enterprise/benchmarks/transactional-integrity.md) — MD
 
+## `environments/enterprise/results/unified-progress-v1`
+
+- [Opt-in progress ties: modest return gains, unchanged completion](../../../environments/enterprise/results/unified-progress-v1/README.md) — MD
+
+## `environments/enterprise/results/unified-state-pool-v1`
+
+- [Pooled proposal decisions: one fresh-case completion gain, mixed returns](../../../environments/enterprise/results/unified-state-pool-v1/README.md) — MD
+
 ## `evidence/closeout`
 
 - [Closeout evidence](../../../evidence/closeout/README.md) — MD

@@ -1,0 +1,70 @@
+{
+  "format": "unified-progress-freeze-1",
+  "created_utc": "2026-12-17T15:55:19.639444+00:00",
+  "configuration": {
+    "method": "first_visit_mc",
+    "episodes": 200,
+    "periods": 4,
+    "training_seeds": [
+      0,
+      17,
+      42
+    ],
+    "policies": [
+      "qlearning",
+      "unified-progress-ties-1"
+    ]
+  },
+  "identity": {
+    "source_sha256": {
+      "engine": "a3ed792a3e30f3411d02344bc83dfd014de403b1e0a832cf85402cab0c2f4a80",
+      "learning": "5a6e390f7d2017de2cc1661ae9d2edbfd93e2986c1f39a8ee984ee0002b2d3da",
+      "whole_company": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc",
+      "whole_company_learning": "355fb1b831754c5455a3b306c2891e948ac4a386a8386fb2466306a64673885e",
+      "strategic.engine": "bed82d7be60503f738d0c61d15b4808b9dc75fbc46150e8255dd0784b4a63132",
+      "strategic.ledger": "3a6924702a8bb9bfc912f0da111dcb85a87eb65d437174004500af7b91d01eae",
+      "strategic.schema": "f20d006223bb7089f06b955a6232ba80074900fd835f0c442f9155b6c93dc867",
+      "strategic.rl": "ea052d51248c0ea1f8bfae892eb40e4e1f1959592bcee95ab62b9ba37e370048",
+      "strategic.example": "be47c45b460d4e7218872ea100654c84a38adadea8ea893c92a4afcda73a1e16",
+      "strategic.unified": "94880374552170e00ce4dcff4df18f56c0e7f8771193da4e9994ca0590685e93",
+      "strategic.integration_transitions": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0"
+    },
+    "benchmark_sha256": "e1404b00ecab06868be9773bd3e55608ba123ce85fb1cdc75a72dfbb95741d47",
+    "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+    "binding": {
+      "scenario_key": "PUBLIC-UNIFIED",
+      "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+      "scenario_id": "PUBLIC-UNIFIED",
+      "scenario_version": "1.0.0",
+      "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+      "engine_version": "alexandria-company-paths/2",
+      "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
+      "periods": 4,
+      "reward": {
+        "operating": "whole-company-world-2 action reward",
+        "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+        "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+        "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+      },
+      "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+      "operating_version": "whole-company-world-2",
+      "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+      "adapter_sha256": "94880374552170e00ce4dcff4df18f56c0e7f8771193da4e9994ca0590685e93",
+      "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+    },
+    "progress_policy_sha256": "aaca961f69128d634f0dd420e162f262b74801f95381f4db16aa770e46582f40",
+    "runner_sha256": "db9d073039cde9270085bc9ab42a0c886b46b808bdab107710409c83d2708bd5"
+  },
+  "population": {
+    "start_seed": 9000,
+    "episodes": 30,
+    "splits": [
+      "test",
+      "stress"
+    ]
+  },
+  "selection_note": "One opt-in tie policy selected on unchanged seed-17 MC training and operating development seeds 7000-7009 only. A preliminary development run exposed unique-choice RNG consumption; corrected before this retained development/freeze. Candidate now changes tied best actions only. Published operating seeds 9000-9029 have not been run during this change and are a regression population, not an independent new holdout.",
+  "development_report_sha256": "f8a42c6d7d246109194f2a3e2c7f3dfd081584020b2af94441f78293093507bf",
+  "development_q_sha256": "466b3272946cdae67d977a347b33cee432786993408a255a4ccc818f9a3667a4",
+  "sha256": "34c92c939365ea397701a9cf7b45bd5f5aa8dd4dfa392afe568e8d59d5c08fd5"
+}
