@@ -1,0 +1,89 @@
+{
+  "completed_utc": "2026-12-17T18:45:24.159923+00:00",
+  "freeze_sha256": "4a06c752874524b85685bfe3781dbba9bc32930f68fdf5d969f381db545adb8b",
+  "checkpoints": {
+    "0": {
+      "archive_member": "artifacts/first_visit_mc-seed0-episodes200.json.gz",
+      "file_sha256": "7c1fd8a30ad33262b86fd6e4efb09af20497a5e69dcb1ee4252c68fe0d610e66",
+      "checkpoint_sha256": "8b79d1d01e78ae369be4bea9cbf600312f1baf70baf64cc2abbe66a08e46d323",
+      "q_sha256": "daa27b9bb7c89dbcbe55d1cc0d709a95aa7035f7b11f838bc49bdfec5f1ad9e2",
+      "binding": {
+        "scenario_key": "PUBLIC-UNIFIED",
+        "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+        "scenario_id": "PUBLIC-UNIFIED",
+        "scenario_version": "1.0.0",
+        "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+        "engine_version": "alexandria-company-paths/2",
+        "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
+        "periods": 4,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+        "operating_version": "whole-company-world-2",
+        "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+        "adapter_sha256": "94880374552170e00ce4dcff4df18f56c0e7f8771193da4e9994ca0590685e93",
+        "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+      }
+    },
+    "17": {
+      "archive_member": "artifacts/first_visit_mc-seed17-episodes200.json.gz",
+      "file_sha256": "1f535b29539cb19dc5d75bfbc5160eef5cd64f0b0d6e24a8645bbda6f89034a1",
+      "checkpoint_sha256": "821f3b0701354d66d67297b1598335973ae13b630cd9b8ecfb02ce89621b57fe",
+      "q_sha256": "466b3272946cdae67d977a347b33cee432786993408a255a4ccc818f9a3667a4",
+      "binding": {
+        "scenario_key": "PUBLIC-UNIFIED",
+        "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+        "scenario_id": "PUBLIC-UNIFIED",
+        "scenario_version": "1.0.0",
+        "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+        "engine_version": "alexandria-company-paths/2",
+        "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
+        "periods": 4,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+        "operating_version": "whole-company-world-2",
+        "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+        "adapter_sha256": "94880374552170e00ce4dcff4df18f56c0e7f8771193da4e9994ca0590685e93",
+        "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+      }
+    },
+    "42": {
+      "archive_member": "artifacts/first_visit_mc-seed42-episodes200.json.gz",
+      "file_sha256": "4ce997f9b85c0dc2658bd5d76477f2f28f233d26d5756decdb2a5b4a9a906a6a",
+      "checkpoint_sha256": "9e1417c31c2ab30ffa4b6fd00aac088a2227c68650e8955f57a72e1528ea0810",
+      "q_sha256": "138a8b362eb88a7c47237874a9c3ba03f22a9f64880161daf9a01e117f2cce29",
+      "binding": {
+        "scenario_key": "PUBLIC-UNIFIED",
+        "input_sha256": "9cbf1edfe7e1b5c73741cf98b3ab7e22ac93cd56166a23116ac8bb998ec85205",
+        "scenario_id": "PUBLIC-UNIFIED",
+        "scenario_version": "1.0.0",
+        "source_commit": "6dc163b85b6ee9ed6c3617996ea400e3a75c53e9",
+        "engine_version": "alexandria-company-paths/2",
+        "engine_sha256": "ca48a6b901579473d6726d9658aae6897431442f0932e7547bbc9a975fd35f8a",
+        "periods": 4,
+        "reward": {
+          "operating": "whole-company-world-2 action reward",
+          "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
+          "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+          "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY"
+        },
+        "integration_sha256": "844fec9cd14111f1825ed879f4ef4a8235257889d283043bc183500a246f9e09",
+        "operating_version": "whole-company-world-2",
+        "transitions_sha256": "97c7d865348812ec1437bd315de917582db324fea7e3aa8ea791fb92750a47c0",
+        "adapter_sha256": "94880374552170e00ce4dcff4df18f56c0e7f8771193da4e9994ca0590685e93",
+        "operating_sha256": "62ad174ac7a0b25f4e84795a64f27d51780183e0c6f65ceff99b7a5a070f60bc"
+      }
+    }
+  },
+  "all_checkpoints_validated_before_final": true,
+  "population_overlap": []
+}
