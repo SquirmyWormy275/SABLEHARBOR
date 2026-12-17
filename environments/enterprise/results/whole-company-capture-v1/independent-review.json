@@ -1,0 +1,176 @@
+{
+  "review_kind": "Concurrent independent automated code and retained-evidence review; not human approval or enterprise acceptance",
+  "report_file_sha256": "d68039f39c03004698d24edf3c58873b82d08f17dfe4a7ac8012ae9ae5ac60d9",
+  "findings": {
+    "journals_replayed": 1200,
+    "event_decisions_independently_checked": 117293,
+    "allowed_capture_overrides": 485,
+    "checkpoints_verified": 3,
+    "original_published_metrics_and_trace_sets_identical": true,
+    "candidate_success": {
+      "published": 180,
+      "fresh_holdout": 180
+    },
+    "all12cells_improve_cradle_seven_line_return": true,
+    "candidate_invalid_actions": 0,
+    "all1200journal_invariant_failures": 0,
+    "paired_success_losses": 0,
+    "comparisons": [
+      {
+        "population": "published",
+        "training_seed": 0,
+        "split": "test",
+        "return_delta": 0.25525133333333283,
+        "cradle_output_delta": 0.5555555555555556,
+        "seven_line_output_delta": 0.08571428571428572,
+        "steps_delta": 4.63333333333334,
+        "unseen_delta": 207
+      },
+      {
+        "population": "published",
+        "training_seed": 0,
+        "split": "stress",
+        "return_delta": 0.12190766666666653,
+        "cradle_output_delta": 0.3222222222222222,
+        "seven_line_output_delta": 0.05079365079365079,
+        "steps_delta": 5.63333333333334,
+        "unseen_delta": 217
+      },
+      {
+        "population": "published",
+        "training_seed": 17,
+        "split": "test",
+        "return_delta": 0.30549433333333287,
+        "cradle_output_delta": 0.4,
+        "seven_line_output_delta": 0.10476190476190475,
+        "steps_delta": 6.466666666666669,
+        "unseen_delta": 123
+      },
+      {
+        "population": "published",
+        "training_seed": 17,
+        "split": "stress",
+        "return_delta": 0.06569766666666688,
+        "cradle_output_delta": 0.23333333333333334,
+        "seven_line_output_delta": 0.03174603174603175,
+        "steps_delta": 4.533333333333331,
+        "unseen_delta": 159
+      },
+      {
+        "population": "published",
+        "training_seed": 42,
+        "split": "test",
+        "return_delta": 0.31135966666666626,
+        "cradle_output_delta": 0.5555555555555556,
+        "seven_line_output_delta": 0.10952380952380952,
+        "steps_delta": 7.5,
+        "unseen_delta": 342
+      },
+      {
+        "population": "published",
+        "training_seed": 42,
+        "split": "stress",
+        "return_delta": 0.10099466666666634,
+        "cradle_output_delta": 0.3222222222222222,
+        "seven_line_output_delta": 0.04603174603174603,
+        "steps_delta": 6.033333333333331,
+        "unseen_delta": 247
+      },
+      {
+        "population": "fresh_holdout",
+        "training_seed": 0,
+        "split": "test",
+        "return_delta": 0.18404966666666667,
+        "cradle_output_delta": 0.4111111111111111,
+        "seven_line_output_delta": 0.06349206349206349,
+        "steps_delta": 3.933333333333337,
+        "unseen_delta": 193
+      },
+      {
+        "population": "fresh_holdout",
+        "training_seed": 0,
+        "split": "stress",
+        "return_delta": 0.1047229999999999,
+        "cradle_output_delta": 0.25555555555555554,
+        "seven_line_output_delta": 0.03968253968253968,
+        "steps_delta": 3.433333333333337,
+        "unseen_delta": 140
+      },
+      {
+        "population": "fresh_holdout",
+        "training_seed": 17,
+        "split": "test",
+        "return_delta": 0.11650300000000069,
+        "cradle_output_delta": 0.2222222222222222,
+        "seven_line_output_delta": 0.044444444444444446,
+        "steps_delta": 4.0,
+        "unseen_delta": 125
+      },
+      {
+        "population": "fresh_holdout",
+        "training_seed": 17,
+        "split": "stress",
+        "return_delta": 0.09858166666666612,
+        "cradle_output_delta": 0.23333333333333334,
+        "seven_line_output_delta": 0.04126984126984127,
+        "steps_delta": 4.633333333333326,
+        "unseen_delta": 120
+      },
+      {
+        "population": "fresh_holdout",
+        "training_seed": 42,
+        "split": "test",
+        "return_delta": 0.16434833333333376,
+        "cradle_output_delta": 0.3111111111111111,
+        "seven_line_output_delta": 0.05714285714285715,
+        "steps_delta": 3.6999999999999886,
+        "unseen_delta": 230
+      },
+      {
+        "population": "fresh_holdout",
+        "training_seed": 42,
+        "split": "stress",
+        "return_delta": 0.06930433333333363,
+        "cradle_output_delta": 0.25555555555555554,
+        "seven_line_output_delta": 0.03650793650793651,
+        "steps_delta": 5.833333333333329,
+        "unseen_delta": 288
+      }
+    ],
+    "business_output_regressions": [
+      {
+        "population": "published",
+        "training_seed": 17,
+        "split": "stress",
+        "business": "willow",
+        "before": 41,
+        "after": 39
+      },
+      {
+        "population": "published",
+        "training_seed": 42,
+        "split": "stress",
+        "business": "willow",
+        "before": 30,
+        "after": 29
+      },
+      {
+        "population": "fresh_holdout",
+        "training_seed": 0,
+        "split": "test",
+        "business": "advisory",
+        "before": 15,
+        "after": 14
+      },
+      {
+        "population": "fresh_holdout",
+        "training_seed": 42,
+        "split": "stress",
+        "business": "advisory",
+        "before": 15,
+        "after": 14
+      }
+    ],
+    "source_freeze_commit": "efd641a08c3f78cb430c1eae545a0ad45e635815"
+  }
+}

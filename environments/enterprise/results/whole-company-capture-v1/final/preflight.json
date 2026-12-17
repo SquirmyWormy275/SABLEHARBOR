@@ -1,0 +1,26 @@
+{
+  "completed_utc": "2026-12-17T18:10:09.866479+00:00",
+  "freeze_sha256": "3f6a06d59dd5e476427d22abea0f0ef638890101e4ba5e477e3d9db782e64744",
+  "checkpoints": {
+    "0": {
+      "file_sha256": "ac79ec86561e43f6da51d6c78a629dbe09a92acdac3b0a3c48676df318e6a8d5",
+      "checkpoint_sha256": "2d95658c7ede33cf2642762585ff76b2a27fceb29cb13f7813891c583c79e386",
+      "q_sha256": "2488fd5991221eeb70bc027d2d50277c2b96ffa6c9dc17c9092436064373f59f",
+      "learned_states": 5566
+    },
+    "17": {
+      "file_sha256": "cfc6ca0b2c2ae23f26c3578dcb39c976dffe5dd5f14029b6805a8fefe8903481",
+      "checkpoint_sha256": "e18025a58d07d6221f7bbec0811ee65136f42fad8d2b22702cbfac1e954638bb",
+      "q_sha256": "00d77cededf9968a8117f9746b3e3e79b4328bf05af41211c95b954c05237cac",
+      "learned_states": 5886
+    },
+    "42": {
+      "file_sha256": "44887e4b447212d5d2548f418b4f21c6c7f23ac0c9cbfaee10f24bd48118a491",
+      "checkpoint_sha256": "ab23d58076146c9cc87d570a79b9dbec41d4c5e85be4d00ace92c7759999fc46",
+      "q_sha256": "62064b8f91175f20c71a2fd373b16eee46e4babbb29ef29732d8e5c18dc27586",
+      "learned_states": 5708
+    }
+  },
+  "all_checkpoints_validated_before_final": true,
+  "population_overlap": []
+}
