@@ -294,6 +294,23 @@ def validate():
         assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
     updates.update(capture_records)
+    # The explicit abstention guide refreshes navigation only; historical legal
+    # review and pending human owner acceptance remain unchanged.
+    abstention_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-17-04.json"
+    abstention = json.loads(abstention_path.read_text())
+    assert abstention["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert abstention["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert abstention["previous_successor_sha256"] == sha(capture_path)
+    abstention_records = {record["path"]: record for record in abstention["records"]}
+    assert len(abstention["records"]) == len(abstention_records) == 2
+    assert set(abstention_records) == {
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in abstention_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(abstention_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():

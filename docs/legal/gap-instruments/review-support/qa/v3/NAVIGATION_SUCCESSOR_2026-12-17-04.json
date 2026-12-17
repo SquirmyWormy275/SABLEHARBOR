@@ -1,0 +1,32 @@
+{
+  "record_id": "SH-LEGAL-V3-NAVIGATION-SUCCESSOR-2026-12-17-04",
+  "state": "AUTOMATED_NAVIGATION_REVIEW",
+  "historical_receipt_sha256": "177c3e64fa7dc00df005a42c29d1e1d9192cd31cb2db711dc3e6bbf8be7321e1",
+  "previous_successor_sha256": "13bd07a657c73c69b9772b4863274d53c63ce1965777cc4f3d63bcada7c56e12",
+  "reviewed_reader_revision": "15c299ed27ec37c32494d0f5013f2368008caacf",
+  "records": [
+    {
+      "path": "docs/reader/usability/RESULTS.json",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "db7f50a06446ebcef37c850092a4055bd699e9c969a367df9c0ba58d70116932",
+      "previous_current_sha256": "5e7ceda3b800347a4a3dc45c9edf3e65ef0b0a7c374652b77eba70beda09eb02",
+      "current_sha256": "26468ccdfcad9318f2f72cfc4335f846a71a63eb4ffc9788f891b9c65b48a308",
+      "scope": "Navigation-only successor for the explicit optional-capital abstention result guide. Historical legal review, authority and pending human owner acceptance remain unchanged."
+    },
+    {
+      "path": "tools/legal_gaps/validate_practical_work.py",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "9d8682a15cc655ae7ed124ff459d769a0547270f17d1316eb886e40fbb363861",
+      "previous_current_sha256": "dae8728da09dbebadd8f747bb0abc594a0d291129d120f89382f359ea563b511",
+      "current_sha256": "c4e0f050fad258834ce4d7a1a78f0cfaa675cbaa894a21fffeeedac3fcc071d2",
+      "scope": "Navigation-only successor for the explicit optional-capital abstention result guide. Historical legal review, authority and pending human owner acceptance remain unchanged."
+    }
+  ],
+  "verification": {
+    "complete_document_routes": 6,
+    "method": "Replayed all six routes and verified promised PDF text and workbook sheets. README input hashes reflect the optional-capital abstention result link.",
+    "limits": "Automated navigation only; historical legal design review and pending owner acceptance remain unchanged."
+  },
+  "reviewed_on": "2026-12-17",
+  "scope": "Navigation-only successor for the explicit optional-capital abstention result guide. Historical legal review, authority and pending human owner acceptance remain unchanged."
+}

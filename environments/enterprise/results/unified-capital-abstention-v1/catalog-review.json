@@ -1,0 +1,28 @@
+{
+  "baseline_commit": "9b1bd66bff2497c484d83bce184d98c2cb42f705",
+  "unchanged_tables": {
+    "institutional_object": 148,
+    "relationship": 294,
+    "institutional_search": 148,
+    "reader_publication_pair": 148,
+    "reader_evidence_link": 1,
+    "reader_evidence_package": 12,
+    "reader_evidence_artifact": 237,
+    "reader_counterpart_audit": 382
+  },
+  "reader_files_before": 1760,
+  "reader_files_after": 1761,
+  "added_reader_paths": [
+    "environments/enterprise/results/unified-capital-abstention-v1/README.md"
+  ],
+  "removed_reader_paths": [],
+  "changed_reader_paths": [
+    "README.md",
+    "environments/enterprise/EVALUATION.md"
+  ],
+  "sqlite_integrity": "ok",
+  "foreign_key_errors": [],
+  "catalog_bytes": 16838656,
+  "catalog_sha256": "0dc8ff0d919959fc24ba70db2309cd6c9378f5137efad34a1222095f55ccce9c",
+  "scope": "Reader-derived documentation/text/search refresh for the explicit optional-capital abstention result. Controlled institutional objects, publication pairs and evidence remain exact-equal; all frozen studies and runtime source files remain unchanged."
+}
