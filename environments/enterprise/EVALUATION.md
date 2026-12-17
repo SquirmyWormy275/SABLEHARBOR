@@ -1,5 +1,11 @@
 # Evaluation and release evidence
 
+The [frozen opt-in Cradle capture comparison](results/whole-company-capture-v1/README.md)
+improves Cradle output, seven-line output and return in all 12 matched cells on
+the original published population and a fresh holdout, with unchanged original
+Q tables and 360/360 completion. All business regressions, additional steps and
+unseen-state increases are retained; this is an explicit scheduling rule.
+
 ## Pooled proposal decisions on a fresh operating holdout (December 17, 2026)
 
 The [frozen pooled-MC study](results/unified-state-pool-v1/README.md) completes

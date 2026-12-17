@@ -24,6 +24,12 @@ It closes one new seed-42 budget failure; two stress-return batches regress and
 Cradle remains inconsistent. The original published failures are not reevaluated
 or relabeled as fixed, and both candidates remain opt-in research.
 
+An [opt-in Cradle capture rule](environments/enterprise/results/whole-company-capture-v1/README.md)
+now improves Cradle output, total seven-business output and return in all 12
+matched published/fresh-holdout cells. It keeps the original Q tables, matches
+reference Cradle output and preserves 360/360 completion. Longer episodes, more
+unseen states and four business-output regressions remain disclosed.
+
 **[Citable note](environments/enterprise/benchmarks/CITABLE_NOTE.md)** ·
 [Results table](environments/enterprise/benchmarks/RESULTS_TABLE.md) ·
 [Capability matrix](environments/enterprise/benchmarks/capability-matrix.md)

@@ -527,6 +527,10 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 
 - [Pooled proposal decisions: one fresh-case completion gain, mixed returns](../../../environments/enterprise/results/unified-state-pool-v1/README.md) — MD
 
+## `environments/enterprise/results/whole-company-capture-v1`
+
+- [Opt-in Cradle capture on frozen operating checkpoints](../../../environments/enterprise/results/whole-company-capture-v1/README.md) — MD
+
 ## `evidence/closeout`
 
 - [Closeout evidence](../../../evidence/closeout/README.md) — MD
