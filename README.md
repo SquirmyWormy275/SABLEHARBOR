@@ -18,6 +18,12 @@ now improves delayed-cash return in four of six matched batches (+1.51% for
 training-seed 0 under stress), with two return regressions and unchanged completion.
 The three seed-42 failures remain open; the default policy is unchanged.
 
+A separate [pooled decision-state learner](environments/enterprise/results/unified-state-pool-v1/README.md)
+completes 180/180 evaluations versus 179/180 on a frozen fresh operating holdout.
+It closes one new seed-42 budget failure; two stress-return batches regress and
+Cradle remains inconsistent. The original published failures are not reevaluated
+or relabeled as fixed, and both candidates remain opt-in research.
+
 **[Citable note](environments/enterprise/benchmarks/CITABLE_NOTE.md)** ·
 [Results table](environments/enterprise/benchmarks/RESULTS_TABLE.md) ·
 [Capability matrix](environments/enterprise/benchmarks/capability-matrix.md)

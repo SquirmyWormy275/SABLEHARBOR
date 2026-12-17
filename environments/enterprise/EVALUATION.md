@@ -1,5 +1,23 @@
 # Evaluation and release evidence
 
+## Pooled proposal decisions on a fresh operating holdout (December 17, 2026)
+
+The [frozen pooled-MC study](results/unified-state-pool-v1/README.md) completes
+**180/180 policy evaluations versus 179/180** for original MC on untouched
+operating seeds 1800000000–1800000029. Seed 42 standard completion improves from
+29/30 to 30/30. Return improves in two batches, is unchanged in two and falls in
+two stress batches (seed 17: 6.969068→6.962257; seed 42: 6.930916→6.855478).
+All learned batches still trail reference return; Cradle remains inconsistent.
+
+This opt-in learner pools released strategic proposal context across cash
+fluctuations while keeping original operating keys and training populations.
+All six checkpoints and both development Q hashes are verified before final
+evaluation. The guide retains the prefreeze, actual operating training seeds,
+all checkpoints, 480 final journal replays and exact verification/reproduction
+commands. Each training seed reuses the same cases; no statistical superiority,
+old published-case repair or enterprise transfer is claimed. The default runtime
+and every earlier frozen benchmark remain unchanged.
+
 ## Opt-in progress-tie policy (December 17, 2026)
 
 The [frozen matched comparison](results/unified-progress-v1/README.md) adds an

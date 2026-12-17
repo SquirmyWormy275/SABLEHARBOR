@@ -26,6 +26,8 @@ jobs:
       - run: python -m pytest environments/enterprise/tests -q
       - run: python environments/enterprise/examples/verify_source_audit.py
       - run: python environments/enterprise/examples/verify_whole_company_source_audit.py
+      - name: Verify frozen pooled-policy checkpoints and replay every retained journal
+        run: python environments/enterprise/examples/verify_state_pool_artifacts.py --directory environments/enterprise/results/unified-state-pool-v1
       - run: python -m build environments/enterprise --outdir '${{ runner.temp }}/dist'
       - name: Install and run wheel outside the repository
         shell: bash
