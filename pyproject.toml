@@ -30,7 +30,7 @@ dev = [
 ]
 postgres = ["psycopg[binary]>=3.2,<4"]
 ccf-service = [
-    "gunicorn>=26.2,<27 ; python_full_version >= '3.12'",
+    "gunicorn>=26.2,<28 ; python_full_version >= '3.12'",
     "pyjwt[crypto]>=2.15.0,<3",
 ]
 audit-suite = [
