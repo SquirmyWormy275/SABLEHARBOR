@@ -76,10 +76,11 @@ parameters or results are used to alter this public policy or population.
 
 ## Reproduce the verified comparison
 
-From the repository root, in a Python 3.11+ environment:
+Use a complete repository checkout and run from its root in a Python 3.11+
+environment. The full test suite also validates repository governance inputs:
 
 ```bash
-python -m pip install './environments/enterprise[strategic,test]'
+python -m pip install './environments/enterprise[strategic,gym,server,test]'
 progress_run_dir="$(mktemp -d /tmp/unified-progress-reproduction.XXXXXX)"
 cat environments/enterprise/results/unified-progress-v1/artifacts.tar.gz.part01 \
   environments/enterprise/results/unified-progress-v1/artifacts.tar.gz.part02 \

@@ -94,10 +94,11 @@ each), and [reference/random](final-baselines-artifacts.tar.gz) (120 journals).
 
 ## Verify or reproduce
 
-From the repository root, Python 3.11+:
+Use a complete repository checkout and run from its root with Python 3.11+.
+The full test suite also validates repository governance inputs:
 
 ```bash
-python -m pip install './environments/enterprise[strategic,test]'
+python -m pip install './environments/enterprise[strategic,gym,server,test]'
 python environments/enterprise/examples/verify_state_pool_artifacts.py \
   --directory environments/enterprise/results/unified-state-pool-v1
 pool_run_dir="$(mktemp -d /tmp/unified-state-pool-reproduction.XXXXXX)"

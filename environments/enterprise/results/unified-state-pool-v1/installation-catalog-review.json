@@ -1,0 +1,26 @@
+{
+  "baseline_commit": "9aa55e2fa2f4c054e2826df9e9acc24182a7582d",
+  "unchanged_tables": {
+    "institutional_object": 148,
+    "relationship": 294,
+    "institutional_search": 148,
+    "reader_publication_pair": 148,
+    "reader_evidence_link": 1,
+    "reader_evidence_package": 12,
+    "reader_evidence_artifact": 237,
+    "reader_counterpart_audit": 382
+  },
+  "reader_files_before": 1759,
+  "reader_files_after": 1759,
+  "added_reader_paths": [],
+  "removed_reader_paths": [],
+  "changed_reader_paths": [
+    "environments/enterprise/results/unified-progress-v1/README.md",
+    "environments/enterprise/results/unified-state-pool-v1/README.md"
+  ],
+  "sqlite_integrity": "ok",
+  "foreign_key_errors": [],
+  "catalog_bytes": 16801792,
+  "catalog_sha256": "b769f3a6631dce7690969e1adc94622e55272371831cc1490f661ce99a42cd03",
+  "scope": "Only the two result guides add complete installation extras and full-checkout instructions. All runtime, checkpoint, freeze, result and historical review artifacts are unchanged."
+}
