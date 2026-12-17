@@ -1,0 +1,32 @@
+{
+  "record_id": "SH-LEGAL-V3-NAVIGATION-SUCCESSOR-2026-12-16",
+  "state": "AUTOMATED_NAVIGATION_REVIEW",
+  "historical_receipt_sha256": "177c3e64fa7dc00df005a42c29d1e1d9192cd31cb2db711dc3e6bbf8be7321e1",
+  "previous_successor_sha256": "83d35202b70ff2631520905c03a0f11fdeeb4767947a6f8129fce04d093418f9",
+  "reviewed_reader_revision": "8ad9dc7170751c6663a672a29d46e2deb325ec12",
+  "records": [
+    {
+      "path": "docs/reader/usability/RESULTS.json",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "db7f50a06446ebcef37c850092a4055bd699e9c969a367df9c0ba58d70116932",
+      "previous_current_sha256": "0743a38f729f98b7ff40898fd29fbb59fb3972e2c3605768ae3e64b19076e571",
+      "current_sha256": "6c5913b7b9237cf74ec1ae7a096d47600d5cbaf0e3af7c12c7e059ae7c77bfe5",
+      "scope": "Refresh the reader routes after linking the benchmarks and the company archive from the README and Wiki Home. The historical legal review and workbooks are unchanged."
+    },
+    {
+      "path": "tools/legal_gaps/validate_practical_work.py",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "9d8682a15cc655ae7ed124ff459d769a0547270f17d1316eb886e40fbb363861",
+      "previous_current_sha256": "9a459776df85ab6f67f4de9ce3ec2dccfbbb2ca20e9c9d047d57168ae3704c8b",
+      "current_sha256": "c97c8b1cd0c136fec230b68da20c532165ac938813ffa89391bc9e18c87da9ee",
+      "scope": "Refresh the reader routes after linking the benchmarks and the company archive from the README and Wiki Home. The historical legal review and workbooks are unchanged."
+    }
+  ],
+  "verification": {
+    "complete_document_routes": 6,
+    "method": "Replayed all six routes and verified the promised PDF text and workbook sheets. Four README hashes and one Wiki Home hash changed in the route results.",
+    "limits": "This automated check covers navigation only. The original legal design review and pending owner acceptance remain unchanged."
+  },
+  "reviewed_on": "2026-12-17",
+  "scope": "Automated navigation receipt only: opt-in policy documentation changes README-derived route hashes. Earlier manual legal design review and pending owner acceptance remain unchanged."
+}

@@ -243,6 +243,23 @@ def validate():
         assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
     updates.update(archive_records)
+    # The opt-in policy guide updates README-derived route hashes, without a
+    # new legal-design review or owner acceptance. Preserve the earlier chain.
+    policy_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-17.json"
+    policy = json.loads(policy_path.read_text())
+    assert policy["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert policy["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert policy["previous_successor_sha256"] == sha(archive_path)
+    policy_records = {record["path"]: record for record in policy["records"]}
+    assert len(policy["records"]) == len(policy_records) == 2
+    assert set(policy_records) == {
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in policy_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(policy_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():
