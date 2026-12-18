@@ -1,13 +1,13 @@
 # Complete retained company records
 
-These are the actual retained synthetic company records, included directly in Git. An ordinary clone contains **all 16,455 source versions across 1,784 source systems**: the 5,714 versions and 922 systems of the recovered source-only company snapshot, plus 10,741 later authored versions in 862 systems, declared as twenty-three authored extensions. Open the JSON, text and binary files directly; no local launcher, external drive, credentials or generator is needed.
+These are the actual retained synthetic company records, included directly in Git. An ordinary clone contains **all 16,689 source versions across 1,800 source systems**: the 5,714 versions and 922 systems of the recovered source-only company snapshot, plus 10,975 later authored versions in 878 systems, declared as twenty-four authored extensions. Open the JSON, text and binary files directly; no local launcher, external drive, credentials or generator is needed.
 
 The [data availability record](../DATA_AVAILABILITY.md) explains publication and recovery. The narrower [November client submissions](../demo-2026-11/client-records/README.md) provide a ready-to-use exercise with correspondence and walkthroughs. This directory supplies the broader company source history behind that kind of work.
 
 | History | Native source branch | Source versions | Systems | Complete source provenance |
 | --- | --- | ---: | ---: | --- |
-| [History 01](history-01/) | HARBOR-OPERATIONS-A | 8,174 | 875 | [provenance.jsonl](history-01/provenance.jsonl) |
-| [History 02](history-02/) | HARBOR-OPERATIONS-B | 8,281 | 909 | [provenance.jsonl](history-02/provenance.jsonl) |
+| [History 01](history-01/) | HARBOR-OPERATIONS-A | 8,294 | 883 | [provenance.jsonl](history-01/provenance.jsonl) |
+| [History 02](history-02/) | HARBOR-OPERATIONS-B | 8,395 | 917 | [provenance.jsonl](history-02/provenance.jsonl) |
 
 The histories are separate alternatives. Preserve the branch, system, record and version when joining records; do not add the two histories together as one company population. The [manifest](manifest.json) lists every file and preserves each original identity, source version, business-event time, availability time, import time, origin, source hash and delivery hash. Its systems register also retains every source owner. Each provenance line joins on the same five identity fields and retains the complete source provenance, ingestion command identifier and input digest. In particular, qualification, completeness, authority, control mappings and source relationships remain available.
 
@@ -15,7 +15,7 @@ For audit-software testing, [the CLEAN/MESSY intake guide](../CLEAN_MESSY_INTAKE
 maps History 01 to CLEAN and History 02 to MESSY and explains how to import one
 verified history at a time while retaining native identities and dates.
 
-Of the 16,455 files, **16,450 retain their exact original bytes**. Five are explicitly marked derivatives: only absolute workstation `source_root` or `runtime_root` values were replaced with consistent `local-source:` locators. Their original hashes and changed JSON field paths remain in the manifest. No source facts, record versions or historical errors were removed. The file extensions reflect the retained source media types: 16,437 JSON files, 12 small binary source objects and six text files.
+Of the 16,689 files, **16,684 retain their exact original bytes**. Five are explicitly marked derivatives: only absolute workstation `source_root` or `runtime_root` values were replaced with consistent `local-source:` locators. Their original hashes and changed JSON field paths remain in the manifest. No source facts, record versions or historical errors were removed. The file extensions reflect the retained source media types: 16,671 JSON files, 12 small binary source objects and six text files.
 
 ## Follow a rail shipment into the ledger
 
@@ -71,6 +71,14 @@ Seven further extensions, imported together on 6 November 2026, add company corr
 | `FY2027-COMPLIANCE-V1` | Second-half trade, anti-corruption, insurance renewals, vendor risk, tax, ethics, legal hold, continuity, permitting, annual certifications and the fourth-quarter compliance report | 219 | 209 |
 | `FY2027-TREASURY-CLOSE-V1` | July–December bank and intercompany reconciliations, funding, cut-off, allowance revisions, subsequent events, year-end close tasks, trial balances and the annual request list | 343 | 347 |
 
+One further extension, imported on 18 December 2026, adds the company's mail and calendar platform and staff cover:
+
+| Extension | What it adds | History 01 | History 02 |
+| --- | --- | ---: | ---: |
+| `CORRESPONDENCE-2027-V1` | Workspace tenant, admin-role and mail-retention configuration, the mailbox register, recurring calendar series, recorded absences and delegations, the platform audit log (holds, retention runs, permission changes, searches and exports), and Internal Audit's December evidence requests with their productions and produced messages in RFC 5322 form | 120 | 114 |
+
+Produced messages carry the exact message bytes in `detail.rfc5322` and a SHA-256 that matches the production manifest. Mail dated before 2027 appears in productions only as counted items without content, because company records do not establish who wrote it. A calendar invitation never shows that a meeting took place.
+
 The two histories share natural keys such as person, vendor, account and site identifiers, but each records its own completeness, timing and exceptions. Open, conflicting, provisional and not-evaluated items stay explicit in the records.
 
 These are fictional company records and local reference exercises. Their own provenance and scope limitations remain authoritative; possession of a record does not establish real employment, deployment, compliance, or audit sufficiency. Source chronology is retained, including records with future fictional dates. This snapshot is complete for the two populated source tables (`systems` and `versions`), not a claim that every possible company fact was ever authored. Evaluator packages and live workspace authentication are separate from company evidence.
@@ -81,4 +89,4 @@ From the repository root, verify the complete delivered population with standard
 python3 -m tools.audit_suite.company_record_delivery verify --root docs/audit-suite/company-records
 ```
 
-Verification checks every member, source/delivery relationship, provenance digest, system membership and count. It reports 16,455 versions, 1,784 systems, 16,450 originals and five derivatives. It does not need the original private database. The manifest is a checksum inventory, not an independent signature; retain the Git commit when citing this edition.
+Verification checks every member, source/delivery relationship, provenance digest, system membership and count. It reports 16,689 versions, 1,800 systems, 16,684 originals and five derivatives. It does not need the original private database. The manifest is a checksum inventory, not an independent signature; retain the Git commit when citing this edition.
