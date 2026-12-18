@@ -147,8 +147,8 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # with declared authored extensions (16,455 versions across twenty-three). The delivery
     # verifier checks every member against it. Exact bytes only.
     Path("docs/audit-suite/company-records/manifest.json"): (
-        16384081,
-        "e747cb80e4ee8306ed4e65e43b4d692bde98ce116c2ad699fdffaf904ec385b0",
+        16611819,
+        "64a9d4dbd50a1f449d8967646a191ec618d40473774304c25df5e70384770152",
     ),
     # September 13 locally reviewed organization-chart successor; owner visual
     # acceptance remains separate. Preserve the previous version in history.
