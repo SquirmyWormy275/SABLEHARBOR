@@ -4,6 +4,12 @@ The first runner checked the diagnostic Q table after seed-0 evaluation. This
 wrapper repairs verification ordering without editing the frozen policy, training,
 runner or populations. The prior run remains disclosed; this is a repeated
 regression comparison, not a new holdout or post-evaluation candidate selection.
+
+``--rerun-artifacts`` writes the regenerated checkpoints and journals to a
+separate directory so the retained archive is never compared byte-for-byte with
+locally recompressed gzip output (gzip headers differ across Python versions).
+Regenerated checkpoints are matched by payload and Q identity instead. When it is
+omitted, the original single-directory behaviour is kept.
 """
 
 import argparse
@@ -74,6 +80,11 @@ def main():
     parser.add_argument("--freeze-from", type=Path, required=True)
     parser.add_argument("--previous-report", type=Path, required=True)
     parser.add_argument("--artifacts", type=Path, required=True)
+    parser.add_argument(
+        "--rerun-artifacts",
+        type=Path,
+        help="fresh directory for regenerated checkpoints and journals (recommended)",
+    )
     parser.add_argument("--preflight-output", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -91,12 +102,18 @@ def main():
         ),
         flush=True,
     )
-    result = R.run("final", args.artifacts, frozen)
-    if any(
-        new["q_sha256"] != old["q_sha256"]
-        for new, old in zip(result["training"], receipt["checkpoints"], strict=True)
-    ):
-        raise ValueError("repeated training differs from verified checkpoints")
+    rerun = args.rerun_artifacts or args.artifacts
+    if args.rerun_artifacts and args.rerun_artifacts.resolve() == args.artifacts.resolve():
+        raise ValueError("--rerun-artifacts must differ from the retained --artifacts directory")
+    result = R.run("final", rerun, frozen)
+    for new, old in zip(result["training"], receipt["checkpoints"], strict=True):
+        regenerated = json.loads(gzip.decompress((rerun / new["checkpoint_file"]).read_bytes()))
+        if (
+            new["seed"] != old["seed"]
+            or new["q_sha256"] != old["q_sha256"]
+            or regenerated["sha256"] != old["checkpoint_payload_sha256"]
+        ):
+            raise ValueError("repeated training differs from verified checkpoints")
     result["preflight_file_sha256"] = receipt_sha256
     result["verification_order_repair"] = (
         "Prior report retained; policy and frozen source unchanged."

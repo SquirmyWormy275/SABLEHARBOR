@@ -91,12 +91,19 @@ python environments/enterprise/examples/unified_progress_verified.py \
   --freeze-from environments/enterprise/results/unified-progress-v1/freeze.json \
   --previous-report environments/enterprise/results/unified-progress-v1/observed-before-preflight.json \
   --artifacts "$progress_run_dir/artifacts" \
+  --rerun-artifacts "$progress_run_dir/rerun" \
   --preflight-output "$progress_run_dir/preflight.json" \
   --output "$progress_run_dir/final.json"
 python -m pytest environments/enterprise/tests -q
 ```
 
 Use a fresh output directory: evidence writers refuse to replace different bytes.
+Regenerated checkpoints and journals go to `rerun`, separate from the retained
+archive, and are matched to the verified checkpoints by payload and Q hash. Gzip
+headers differ between Python versions, so the files are never compared byte for
+byte. `--rerun-artifacts` was added on 2026-12-19 after review. The preflight
+logic is unchanged, and the retained `preflight.json` records the verifier hash
+of the wrapper as it ran.
 The command verifies source/configuration identities before evaluation, retrains
 the unchanged MC learner, saves every journal and replays every episode. Absolute
 timestamps/runtime may differ; checkpoint values and episode traces must match.
