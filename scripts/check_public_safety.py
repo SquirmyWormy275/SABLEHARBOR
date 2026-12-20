@@ -139,9 +139,17 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # refreshed. All 1,757 reader files verified. Institutional objects,
     # relationships, publication pairs and evidence rows remain unchanged.
     # December 16: refreshed only the three Wiki publication guides.
+    # December 17: progress-policy documentation refresh. All institutional,
+    # publication and evidence tables remain exact-equal; reader-only changes
+    # are recorded in environments/enterprise/results/unified-progress-v1/catalog-review.json.
+    # Optional-capital abstention guide: reader-only changes verified against
+    # the prior exact catalog; see unified-capital-abstention-v1/catalog-review.json.
+    # December 19 rebuild after merging main: picks up the CORRESPONDENCE-2027-V1
+    # reader edits (company-records README, CLEAN_MESSY_INTAKE, DATA_AVAILABILITY),
+    # and the unified-progress-v1 guide's separate rerun directory.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16771072,
-        "4b8108de4cd58ef07b55e89f5ea917d8a661c6afd0124a64ab76ded6a1812372",
+        16842752,
+        "d3d59547b6f73694496032ed3032e55d60dee9f9a675ddf4a16fbd2f6ed7b1d2",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery
