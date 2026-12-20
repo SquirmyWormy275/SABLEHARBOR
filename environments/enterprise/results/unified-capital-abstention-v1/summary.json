@@ -1,0 +1,1156 @@
+{
+  "populations": {
+    "published": {
+      "qlearning": {
+        "cases": 180,
+        "successes": 177,
+        "mean_return": 7.4027100833333455,
+        "mean_steps": 144.45555555555555,
+        "mean_cash": 6066.1731666666665,
+        "invalid": 0,
+        "unseen": 1615,
+        "cash_failures": 3,
+        "invariant_failures": 0,
+        "capital": 3,
+        "overrides": 0
+      },
+      "capital_abstention": {
+        "cases": 180,
+        "successes": 180,
+        "mean_return": 7.5024117222222335,
+        "mean_steps": 143.5611111111111,
+        "mean_cash": 6066.768666666667,
+        "invalid": 0,
+        "unseen": 1530,
+        "cash_failures": 0,
+        "invariant_failures": 0,
+        "capital": 0,
+        "overrides": 3
+      }
+    },
+    "fresh_holdout": {
+      "qlearning": {
+        "cases": 360,
+        "successes": 352,
+        "mean_return": 7.352875819444456,
+        "mean_steps": 143.8,
+        "mean_cash": 6063.453916666666,
+        "invalid": 0,
+        "unseen": 2761,
+        "cash_failures": 8,
+        "invariant_failures": 0,
+        "capital": 8,
+        "overrides": 0
+      },
+      "capital_abstention": {
+        "cases": 360,
+        "successes": 360,
+        "mean_return": 7.486354787037049,
+        "mean_steps": 142.76944444444445,
+        "mean_cash": 6063.920722222222,
+        "invalid": 0,
+        "unseen": 2542,
+        "cash_failures": 0,
+        "invariant_failures": 0,
+        "capital": 0,
+        "overrides": 8
+      }
+    }
+  },
+  "changed_pairs": [
+    {
+      "population": "published",
+      "training_seed": 42,
+      "split": "test",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 9008,
+      "success_delta": 1,
+      "return_delta": 5.927256666666654,
+      "closing_cash_usd_delta": 115.11999999999989,
+      "steps_delta": -75,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": 118.99999999999989,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": -3.939999999999941,
+        "ARU": 0.06000000000005912,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 1,
+        "atlas-meridian": 1,
+        "willow": 1,
+        "project-cradle": 0,
+        "pale-sun": 1,
+        "american-resource-utility": 1,
+        "advisory": 1
+      },
+      "same_trace": false
+    },
+    {
+      "population": "published",
+      "training_seed": 42,
+      "split": "test",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 9014,
+      "success_delta": 1,
+      "return_delta": 6.120968333333325,
+      "closing_cash_usd_delta": 16.19000000000051,
+      "steps_delta": -45,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": 22.62999999999988,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": 1.4800000000000182,
+        "ARU": -7.919999999999959,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 1,
+        "atlas-meridian": 0,
+        "willow": 2,
+        "project-cradle": 1,
+        "pale-sun": 1,
+        "american-resource-utility": 0,
+        "advisory": 2
+      },
+      "same_trace": false
+    },
+    {
+      "population": "published",
+      "training_seed": 42,
+      "split": "stress",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 9018,
+      "success_delta": 1,
+      "return_delta": 5.898069999999992,
+      "closing_cash_usd_delta": -24.11999999999989,
+      "steps_delta": -41,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": -8.439999999999827,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": -7.839999999999918,
+        "ARU": -7.840000000000032,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 0,
+        "atlas-meridian": 1,
+        "willow": 2,
+        "project-cradle": 1,
+        "pale-sun": 0,
+        "american-resource-utility": 0,
+        "advisory": 0
+      },
+      "same_trace": false
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 42,
+      "split": "test",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 2130000008,
+      "success_delta": 1,
+      "return_delta": 6.143673333333327,
+      "closing_cash_usd_delta": -5.5,
+      "steps_delta": -31,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": 1.0799999999999272,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": -2.8700000000000045,
+        "ARU": -3.7100000000000364,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 1,
+        "atlas-meridian": 1,
+        "willow": 1,
+        "project-cradle": 1,
+        "pale-sun": 1,
+        "american-resource-utility": 1,
+        "advisory": 2
+      },
+      "same_trace": false
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 42,
+      "split": "test",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 2130000038,
+      "success_delta": 1,
+      "return_delta": 5.990396666666657,
+      "closing_cash_usd_delta": 14.020000000000437,
+      "steps_delta": -49,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": 15.289999999999964,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": -1.0699999999999363,
+        "ARU": -0.20000000000004547,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 2,
+        "atlas-meridian": 1,
+        "willow": 3,
+        "project-cradle": 0,
+        "pale-sun": 1,
+        "american-resource-utility": 1,
+        "advisory": 0
+      },
+      "same_trace": false
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 42,
+      "split": "test",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 2130000055,
+      "success_delta": 1,
+      "return_delta": 5.842246666666657,
+      "closing_cash_usd_delta": 13.479999999999563,
+      "steps_delta": -51,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": 10.929999999999836,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": 6.6299999999999955,
+        "ARU": -4.079999999999927,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 1,
+        "atlas-meridian": 1,
+        "willow": 1,
+        "project-cradle": 1,
+        "pale-sun": 1,
+        "american-resource-utility": 0,
+        "advisory": 1
+      },
+      "same_trace": false
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 42,
+      "split": "stress",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 2130000003,
+      "success_delta": 1,
+      "return_delta": 5.901796666666657,
+      "closing_cash_usd_delta": 72.03999999999996,
+      "steps_delta": -56,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": 85.67999999999984,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": -8.149999999999977,
+        "ARU": -5.490000000000009,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 1,
+        "atlas-meridian": 1,
+        "willow": 1,
+        "project-cradle": 0,
+        "pale-sun": 1,
+        "american-resource-utility": 1,
+        "advisory": 0
+      },
+      "same_trace": false
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 42,
+      "split": "stress",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 2130000011,
+      "success_delta": 1,
+      "return_delta": 6.468183333333326,
+      "closing_cash_usd_delta": 30.31999999999971,
+      "steps_delta": -46,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": 33.319999999999936,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": -5.759999999999991,
+        "ARU": 2.759999999999991,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 3,
+        "atlas-meridian": 1,
+        "willow": 2,
+        "project-cradle": 2,
+        "pale-sun": 0,
+        "american-resource-utility": 0,
+        "advisory": 1
+      },
+      "same_trace": false
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 42,
+      "split": "stress",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 2130000020,
+      "success_delta": 1,
+      "return_delta": 6.1718699999999895,
+      "closing_cash_usd_delta": 82.26000000000022,
+      "steps_delta": -49,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": 115.09000000000003,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": -23.16999999999996,
+        "ARU": -9.659999999999968,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 2,
+        "atlas-meridian": 1,
+        "willow": 1,
+        "project-cradle": 1,
+        "pale-sun": 1,
+        "american-resource-utility": 1,
+        "advisory": 1
+      },
+      "same_trace": false
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 42,
+      "split": "stress",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 2130000037,
+      "success_delta": 1,
+      "return_delta": 5.913401666666657,
+      "closing_cash_usd_delta": -2.9299999999993815,
+      "steps_delta": -42,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": 2.1800000000000637,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": 1.8099999999999454,
+        "ARU": -6.919999999999959,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 1,
+        "atlas-meridian": 1,
+        "willow": 2,
+        "project-cradle": 2,
+        "pale-sun": 1,
+        "american-resource-utility": 0,
+        "advisory": 1
+      },
+      "same_trace": false
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 42,
+      "split": "stress",
+      "success": [
+        false,
+        true
+      ],
+      "failure_before": "Operating month exhausted its action budget",
+      "seed": 2130000043,
+      "success_delta": 1,
+      "return_delta": 5.62085999999999,
+      "closing_cash_usd_delta": -35.64000000000033,
+      "steps_delta": -47,
+      "invalid_actions_delta": 0,
+      "cash_by_book_usd_deltas": {
+        "SHI": -14.939999999999827,
+        "SHIH": 0.0,
+        "PS": 0.0,
+        "RWH": -10.350000000000023,
+        "ARU": -10.350000000000023,
+        "BST": 0.0
+      },
+      "business_output_deltas": {
+        "foundry-field": 0,
+        "atlas-meridian": 0,
+        "willow": 1,
+        "project-cradle": 0,
+        "pale-sun": 0,
+        "american-resource-utility": 0,
+        "advisory": 0
+      },
+      "same_trace": false
+    }
+  ],
+  "regression_counts": {
+    "success": 0,
+    "return": 0,
+    "steps": 0,
+    "total_cash": 4,
+    "any_book_cash": 11,
+    "business_output": 0
+  },
+  "cell_metrics": [
+    {
+      "population": "published",
+      "training_seed": 0,
+      "split": "test",
+      "original_success": 30,
+      "candidate_success": 30,
+      "cases": 30,
+      "return_before": 7.942990333333345,
+      "return_after": 7.942990333333345,
+      "cash_before": 6076.642,
+      "cash_after": 6076.642
+    },
+    {
+      "population": "published",
+      "training_seed": 0,
+      "split": "stress",
+      "original_success": 30,
+      "candidate_success": 30,
+      "cases": 30,
+      "return_before": 6.903057555555566,
+      "return_after": 6.903057555555566,
+      "cash_before": 6050.913333333333,
+      "cash_after": 6050.913333333333
+    },
+    {
+      "population": "published",
+      "training_seed": 17,
+      "split": "test",
+      "original_success": 30,
+      "candidate_success": 30,
+      "cases": 30,
+      "return_before": 7.945833833333346,
+      "return_after": 7.945833833333346,
+      "cash_before": 6076.105,
+      "cash_after": 6076.105
+    },
+    {
+      "population": "published",
+      "training_seed": 17,
+      "split": "stress",
+      "original_success": 30,
+      "candidate_success": 30,
+      "cases": 30,
+      "return_before": 7.181554944444456,
+      "return_after": 7.181554944444456,
+      "cash_before": 6062.193666666667,
+      "cash_after": 6062.193666666667
+    },
+    {
+      "population": "published",
+      "training_seed": 42,
+      "split": "test",
+      "original_success": 28,
+      "candidate_success": 30,
+      "cases": 30,
+      "return_before": 7.468227000000012,
+      "return_after": 7.869834500000012,
+      "cash_before": 6068.122,
+      "cash_after": 6072.499
+    },
+    {
+      "population": "published",
+      "training_seed": 42,
+      "split": "stress",
+      "original_success": 29,
+      "candidate_success": 30,
+      "cases": 30,
+      "return_before": 6.9745968333333455,
+      "return_after": 7.171199166666678,
+      "cash_before": 6063.063,
+      "cash_after": 6062.259
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 0,
+      "split": "test",
+      "original_success": 60,
+      "candidate_success": 60,
+      "cases": 60,
+      "return_before": 8.040748416666679,
+      "return_after": 8.040748416666679,
+      "cash_before": 6081.8435,
+      "cash_after": 6081.8435
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 0,
+      "split": "stress",
+      "original_success": 60,
+      "candidate_success": 60,
+      "cases": 60,
+      "return_before": 6.836061333333344,
+      "return_after": 6.836061333333344,
+      "cash_before": 6043.311,
+      "cash_after": 6043.311
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 17,
+      "split": "test",
+      "original_success": 60,
+      "candidate_success": 60,
+      "cases": 60,
+      "return_before": 8.011631500000012,
+      "return_after": 8.011631500000012,
+      "cash_before": 6080.593,
+      "cash_after": 6080.593
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 17,
+      "split": "stress",
+      "original_success": 60,
+      "candidate_success": 60,
+      "cases": 60,
+      "return_before": 6.986499833333345,
+      "return_after": 6.986499833333345,
+      "cash_before": 6047.624,
+      "cash_after": 6047.624
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 42,
+      "split": "test",
+      "original_success": 57,
+      "candidate_success": 60,
+      "cases": 60,
+      "return_before": 7.721987194444457,
+      "return_after": 8.021592472222235,
+      "cash_before": 6080.480166666666,
+      "cash_after": 6080.846833333333
+    },
+    {
+      "population": "fresh_holdout",
+      "training_seed": 42,
+      "split": "stress",
+      "original_success": 55,
+      "candidate_success": 60,
+      "cases": 60,
+      "return_before": 6.520326638888901,
+      "return_after": 7.021595166666678,
+      "cash_before": 6046.871833333334,
+      "cash_after": 6049.3060000000005
+    }
+  ],
+  "baselines": [
+    {
+      "population": "published",
+      "policy": "reference",
+      "split": "test",
+      "episodes": 30,
+      "successes": 30,
+      "success_rate": 1.0,
+      "success_interval_95": [
+        0.8864866068260312,
+        0.9999999999999999
+      ],
+      "mean_return": 8.11585227777779,
+      "mean_closing_cash_usd": 6079.877666666666,
+      "mean_steps": 135.73333333333332,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {},
+      "proposal_selections": {},
+      "trace_set_sha256": "a281fd0c9962d55c2ebcc6b9cfab15a5fb29e97c87f01ef39c98ae6e527d2008",
+      "cash_or_subledger_failures": 0,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 1121.2156666666667,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 964.7093333333333,
+        "ARU": 993.9526666666667,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 100,
+        "atlas-meridian": 103,
+        "willow": 116,
+        "project-cradle": 81,
+        "pale-sun": 86,
+        "american-resource-utility": 102,
+        "advisory": 68
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "published",
+      "policy": "masked_random",
+      "split": "test",
+      "episodes": 30,
+      "successes": 13,
+      "success_rate": 0.43333333333333335,
+      "success_interval_95": [
+        0.2737748557646652,
+        0.6080269299918639
+      ],
+      "mean_return": 5.010516833333345,
+      "mean_closing_cash_usd": 4911.167,
+      "mean_steps": 165.86666666666667,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {
+        "Strategic obligations exhausted SHI cash": 17
+      },
+      "proposal_selections": {
+        "A5-EXAMPLE-CAPITAL": 17
+      },
+      "trace_set_sha256": "68ff9aa8b373010fcb08e6fa9dc4c3d62ed73e11900e81f536769d31c088d536",
+      "cash_or_subledger_failures": 17,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": -45.899666666666675,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 963.114,
+        "ARU": 993.9526666666667,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 36,
+        "atlas-meridian": 103,
+        "willow": 11,
+        "project-cradle": 40,
+        "pale-sun": 86,
+        "american-resource-utility": 102,
+        "advisory": 15
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "published",
+      "policy": "wait",
+      "split": "test",
+      "episodes": 30,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_interval_95": [
+        0,
+        0.11351339317396876
+      ],
+      "mean_return": -3.8000000000000003,
+      "mean_closing_cash_usd": 6000.0,
+      "mean_steps": 81,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {
+        "Operating month exhausted its action budget": 30
+      },
+      "proposal_selections": {},
+      "trace_set_sha256": "73da810ecbcd6227a2c800f530122f5228780b16a769418b630d1059c4479104",
+      "cash_or_subledger_failures": 0,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 1000.0,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 1000.0,
+        "ARU": 1000.0,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 0,
+        "atlas-meridian": 0,
+        "willow": 0,
+        "project-cradle": 0,
+        "pale-sun": 0,
+        "american-resource-utility": 0,
+        "advisory": 0
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "published",
+      "policy": "reference",
+      "split": "stress",
+      "episodes": 30,
+      "successes": 30,
+      "success_rate": 1.0,
+      "success_interval_95": [
+        0.8864866068260312,
+        0.9999999999999999
+      ],
+      "mean_return": 7.354897444444457,
+      "mean_closing_cash_usd": 6067.056666666666,
+      "mean_steps": 150.5,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {},
+      "proposal_selections": {},
+      "trace_set_sha256": "04df40f8104b8856b4b11390072cf49ff8c01f5ccc4923f8ae086e66bd1cb0c4",
+      "cash_or_subledger_failures": 0,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 1117.4073333333333,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 961.3083333333334,
+        "ARU": 988.341,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 110,
+        "atlas-meridian": 82,
+        "willow": 106,
+        "project-cradle": 53,
+        "pale-sun": 63,
+        "american-resource-utility": 80,
+        "advisory": 53
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "published",
+      "policy": "masked_random",
+      "split": "stress",
+      "episodes": 30,
+      "successes": 14,
+      "success_rate": 0.4666666666666667,
+      "success_interval_95": [
+        0.30232388907699753,
+        0.638577003801267
+      ],
+      "mean_return": 4.328615388888902,
+      "mean_closing_cash_usd": 4959.306333333333,
+      "mean_steps": 181.53333333333333,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {
+        "Strategic obligations exhausted SHI cash": 16
+      },
+      "proposal_selections": {
+        "A5-EXAMPLE-CAPITAL": 16
+      },
+      "trace_set_sha256": "5a6113c91402fd3e777b5b78d2f93c04bcb199e6b986e2703221b9f6322b3764",
+      "cash_or_subledger_failures": 16,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 12.277666666666672,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 959.8843333333333,
+        "ARU": 987.1443333333333,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 23,
+        "atlas-meridian": 82,
+        "willow": 6,
+        "project-cradle": 23,
+        "pale-sun": 63,
+        "american-resource-utility": 80,
+        "advisory": 9
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "published",
+      "policy": "wait",
+      "split": "stress",
+      "episodes": 30,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_interval_95": [
+        0,
+        0.11351339317396876
+      ],
+      "mean_return": -3.8000000000000003,
+      "mean_closing_cash_usd": 6000.0,
+      "mean_steps": 81,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {
+        "Operating month exhausted its action budget": 30
+      },
+      "proposal_selections": {},
+      "trace_set_sha256": "82350628585d9d3b73c8a56715a2569f52a4a69ab5231a93a9678883e742a5d3",
+      "cash_or_subledger_failures": 0,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 1000.0,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 1000.0,
+        "ARU": 1000.0,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 0,
+        "atlas-meridian": 0,
+        "willow": 0,
+        "project-cradle": 0,
+        "pale-sun": 0,
+        "american-resource-utility": 0,
+        "advisory": 0
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "fresh_holdout",
+      "policy": "reference",
+      "split": "test",
+      "episodes": 60,
+      "successes": 60,
+      "success_rate": 1.0,
+      "success_interval_95": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "mean_return": 8.198882750000013,
+      "mean_closing_cash_usd": 6086.2175,
+      "mean_steps": 135.81666666666666,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {},
+      "proposal_selections": {},
+      "trace_set_sha256": "3feee5d0f2e838d4c2c7204e4b949e6dbae7fbb81df45423790e298e04505476",
+      "cash_or_subledger_failures": 0,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 1125.4848333333334,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 967.3243333333334,
+        "ARU": 993.4083333333333,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 209,
+        "atlas-meridian": 191,
+        "willow": 235,
+        "project-cradle": 168,
+        "pale-sun": 200,
+        "american-resource-utility": 206,
+        "advisory": 133
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "fresh_holdout",
+      "policy": "masked_random",
+      "split": "test",
+      "episodes": 60,
+      "successes": 34,
+      "success_rate": 0.5666666666666667,
+      "success_interval_95": [
+        0.44103438776125564,
+        0.6842760319531324
+      ],
+      "mean_return": 5.190818555555569,
+      "mean_closing_cash_usd": 5175.815333333333,
+      "mean_steps": 170.33333333333334,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {
+        "Strategic obligations exhausted SHI cash": 26
+      },
+      "proposal_selections": {
+        "A5-EXAMPLE-CAPITAL": 26
+      },
+      "trace_set_sha256": "19668cf2d582581d5bcc6d715fd94825acd68028ab032b154d03d1a012b93a9e",
+      "cash_or_subledger_failures": 26,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 215.60583333333335,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 966.8011666666666,
+        "ARU": 993.4083333333333,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 46,
+        "atlas-meridian": 191,
+        "willow": 6,
+        "project-cradle": 94,
+        "pale-sun": 200,
+        "american-resource-utility": 206,
+        "advisory": 14
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "fresh_holdout",
+      "policy": "wait",
+      "split": "test",
+      "episodes": 60,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_interval_95": [
+        0,
+        0.06017185214208986
+      ],
+      "mean_return": -3.8000000000000003,
+      "mean_closing_cash_usd": 6000.0,
+      "mean_steps": 81,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {
+        "Operating month exhausted its action budget": 60
+      },
+      "proposal_selections": {},
+      "trace_set_sha256": "3fc4518643f15c3c50b34df832c8396e4e4594f959ce42e875e9acc0e2419c80",
+      "cash_or_subledger_failures": 0,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 1000.0,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 1000.0,
+        "ARU": 1000.0,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 0,
+        "atlas-meridian": 0,
+        "willow": 0,
+        "project-cradle": 0,
+        "pale-sun": 0,
+        "american-resource-utility": 0,
+        "advisory": 0
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "fresh_holdout",
+      "policy": "reference",
+      "split": "stress",
+      "episodes": 60,
+      "successes": 60,
+      "success_rate": 1.0,
+      "success_interval_95": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "mean_return": 7.209636000000011,
+      "mean_closing_cash_usd": 6054.405,
+      "mean_steps": 149.56666666666666,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {},
+      "proposal_selections": {},
+      "trace_set_sha256": "9f8800d621afdbefe9cf28d0f59bc5845dd629606587e8bbb34b6f16c6339c7e",
+      "cash_or_subledger_failures": 0,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 1104.9928333333332,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 962.5403333333334,
+        "ARU": 986.8718333333334,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 208,
+        "atlas-meridian": 178,
+        "willow": 209,
+        "project-cradle": 98,
+        "pale-sun": 130,
+        "american-resource-utility": 148,
+        "advisory": 70
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "fresh_holdout",
+      "policy": "masked_random",
+      "split": "stress",
+      "episodes": 60,
+      "successes": 32,
+      "success_rate": 0.5333333333333333,
+      "success_interval_95": [
+        0.4089342702715789,
+        0.6537209395856151
+      ],
+      "mean_return": 4.50102466666668,
+      "mean_closing_cash_usd": 5088.259,
+      "mean_steps": 182.05,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {
+        "Strategic obligations exhausted SHI cash": 28
+      },
+      "proposal_selections": {
+        "A5-EXAMPLE-CAPITAL": 28
+      },
+      "trace_set_sha256": "33825fe770094ad3617d7c1f7bee74b7d8c3e929d3f9cd96066ad970c681d502",
+      "cash_or_subledger_failures": 28,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 141.307,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 960.6673333333333,
+        "ARU": 986.2846666666667,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 50,
+        "atlas-meridian": 178,
+        "willow": 11,
+        "project-cradle": 54,
+        "pale-sun": 130,
+        "american-resource-utility": 148,
+        "advisory": 10
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    },
+    {
+      "population": "fresh_holdout",
+      "policy": "wait",
+      "split": "stress",
+      "episodes": 60,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_interval_95": [
+        0,
+        0.06017185214208986
+      ],
+      "mean_return": -3.8000000000000003,
+      "mean_closing_cash_usd": 6000.0,
+      "mean_steps": 81,
+      "invalid_actions": 0,
+      "unseen_decision_states": 0,
+      "failures": {
+        "Operating month exhausted its action budget": 60
+      },
+      "proposal_selections": {},
+      "trace_set_sha256": "a6926d1bd8d4636c4e0f3509e6238552a6eea33e512cf5bf8f5b8cff2b63c68c",
+      "cash_or_subledger_failures": 0,
+      "operating_invariant_failures": 0,
+      "strategic_invariant_failures": 0,
+      "overrides": 0,
+      "mean_cash_by_book_usd": {
+        "SHI": 1000.0,
+        "SHIH": 1000.0,
+        "PS": 1000.0,
+        "RWH": 1000.0,
+        "ARU": 1000.0,
+        "BST": 1000.0
+      },
+      "business_outputs": {
+        "foundry-field": 0,
+        "atlas-meridian": 0,
+        "willow": 0,
+        "project-cradle": 0,
+        "pale-sun": 0,
+        "american-resource-utility": 0,
+        "advisory": 0
+      },
+      "unseen_by_phase": {
+        "decisions": 0,
+        "operations": 0
+      }
+    }
+  ]
+}
