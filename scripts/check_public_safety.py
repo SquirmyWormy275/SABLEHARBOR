@@ -144,9 +144,11 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # are recorded in environments/enterprise/results/unified-progress-v1/catalog-review.json.
     # Optional-capital abstention guide: reader-only changes verified against
     # the prior exact catalog; see unified-capital-abstention-v1/catalog-review.json.
+    # December 19 rebuild after merging main: picks up the CORRESPONDENCE-2027-V1
+    # reader edits (company-records README, CLEAN_MESSY_INTAKE, DATA_AVAILABILITY).
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16838656,
-        "0dc8ff0d919959fc24ba70db2309cd6c9378f5137efad34a1222095f55ccce9c",
+        16842752,
+        "fdb9b6de90056f35621e8849cc7336d9d75e8bd25b04ad5da75971aaa9594c73",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery
