@@ -6,7 +6,7 @@ Sable Harbor is a source-grounded synthetic enterprise simulator with exact repl
 Agents act within assigned roles, work from dated evidence and post to shared
 books. An independent grader checks the journals.
 
-In the seven-business benchmark, learned policies close every evaluated period
+In the original seven-business benchmark, learned policies close every evaluated period
 but trail the reference scheduler on output. On Project Cradle, all three learned
 checkpoints lose to masked random. In the delayed-cash benchmark, the
 Monte Carlo learner beats masked random on completion but trails the reference
@@ -16,13 +16,26 @@ all three failures.
 An [opt-in progress-tie policy](environments/enterprise/results/unified-progress-v1/README.md)
 now improves delayed-cash return in four of six matched batches (+1.51% for
 training-seed 0 under stress), with two return regressions and unchanged completion.
-The three seed-42 failures remain open; the default policy is unchanged.
+That candidate leaves the three seed-42 failures open; the default policy is unchanged.
 
 A separate [pooled decision-state learner](environments/enterprise/results/unified-state-pool-v1/README.md)
 completes 180/180 evaluations versus 179/180 on a frozen fresh operating holdout.
 It closes one new seed-42 budget failure; two stress-return batches regress and
-Cradle remains inconsistent. The original published failures are not reevaluated
-or relabeled as fixed, and both candidates remain opt-in research.
+Cradle remains inconsistent. That study does not reevaluate the original published
+failures, and both candidates remain opt-in research.
+
+An [opt-in Cradle capture rule](environments/enterprise/results/whole-company-capture-v1/README.md)
+now improves Cradle output, total seven-business output and return in all 12
+matched published/fresh-holdout cells. It keeps the original Q tables, matches
+reference Cradle output and preserves 360/360 completion. Longer episodes, more
+unseen states and four business-output regressions remain disclosed.
+
+An [explicit optional-capital abstention policy](environments/enterprise/results/unified-capital-abstention-v1/README.md)
+now closes all three original delayed-cash failures: 177/180 → 180/180 completion.
+A separate fresh holdout improves 352/360 → 360/360 using the same original
+MC tables. It declines the sole optional proposal, preserves the focal RNG draw
+and retains all cash/output regressions. This is a bounded abstention prior,
+not a learned investment discriminator; default policies remain unchanged.
 
 **[Citable note](environments/enterprise/benchmarks/CITABLE_NOTE.md)** ·
 [Results table](environments/enterprise/benchmarks/RESULTS_TABLE.md) ·

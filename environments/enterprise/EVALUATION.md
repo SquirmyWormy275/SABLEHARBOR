@@ -1,5 +1,19 @@
 # Evaluation and release evidence
 
+The [frozen optional-capital abstention comparison](results/unified-capital-abstention-v1/README.md)
+improves original published delayed-cash completion **177/180 → 180/180** and
+fresh-holdout completion **352/360 → 360/360** using unchanged original MC tables.
+It consumes the focal draw and only replaces the sole optional capital nomination
+with legal BEGIN. This explicit prior is not learned improvement or investment
+discrimination; all terminal-cash/output regressions and independent replay are
+retained. Original default policies and historical studies remain unchanged.
+
+The [frozen opt-in Cradle capture comparison](results/whole-company-capture-v1/README.md)
+improves Cradle output, seven-line output and return in all 12 matched cells on
+the original published population and a fresh holdout, with unchanged original
+Q tables and 360/360 completion. All business regressions, additional steps and
+unseen-state increases are retained; this is an explicit scheduling rule.
+
 ## Pooled proposal decisions on a fresh operating holdout (December 17, 2026)
 
 The [frozen pooled-MC study](results/unified-state-pool-v1/README.md) completes

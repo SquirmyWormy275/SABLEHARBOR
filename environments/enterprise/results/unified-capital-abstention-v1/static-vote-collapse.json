@@ -1,0 +1,106 @@
+{
+  "decision_key_counts": {
+    "0": 23,
+    "17": 22,
+    "42": 23
+  },
+  "shared_keys": 20,
+  "legal_optional_rows": [
+    {
+      "key": "[1,\"decisions\",\"20000001:3:10,10,10,9,10,10\"]",
+      "action": 38,
+      "event_id": "A5-EXAMPLE-CAPITAL",
+      "values": {
+        "0": {
+          "proposal": 1.2284477344965903,
+          "begin": 2.777031678557704,
+          "strict_positive": false
+        },
+        "17": {
+          "proposal": 0.7218792686136974,
+          "begin": 2.632504281653692,
+          "strict_positive": false
+        },
+        "42": {
+          "proposal": 1.3350203337241844,
+          "begin": 2.8023379827737385,
+          "strict_positive": false
+        }
+      }
+    },
+    {
+      "key": "[1,\"decisions\",\"20000001:3:10,10,10,9,9,10\"]",
+      "action": 38,
+      "event_id": "A5-EXAMPLE-CAPITAL",
+      "values": {
+        "0": {
+          "proposal": 1.3715312894413108,
+          "begin": 2.6000529913572032,
+          "strict_positive": false
+        },
+        "17": {
+          "proposal": 1.5817158410210665,
+          "begin": 2.9833031224100837,
+          "strict_positive": false
+        },
+        "42": {
+          "proposal": 1.456014747684267,
+          "begin": 2.681551217774711,
+          "strict_positive": false
+        }
+      }
+    },
+    {
+      "key": "[1,\"decisions\",\"20000001:3:9,10,10,9,10,10\"]",
+      "action": 38,
+      "event_id": "A5-EXAMPLE-CAPITAL",
+      "values": {
+        "0": {
+          "proposal": 0.21529605588547052,
+          "begin": 1.9414563438749182,
+          "strict_positive": false
+        },
+        "17": {
+          "proposal": 0.28097320717045504,
+          "begin": 2.2193469388934357,
+          "strict_positive": false
+        },
+        "42": {
+          "proposal": 1.290626140704517,
+          "begin": 0.4868555409283348,
+          "strict_positive": true
+        }
+      }
+    },
+    {
+      "key": "[1,\"decisions\",\"20000001:3:9,10,10,9,9,10\"]",
+      "action": 38,
+      "event_id": "A5-EXAMPLE-CAPITAL",
+      "values": {
+        "0": {
+          "proposal": 0.9262123444555111,
+          "begin": 2.312185882725705,
+          "strict_positive": false
+        },
+        "17": {
+          "proposal": 1.0053193184076843,
+          "begin": 2.3322142350135295,
+          "strict_positive": false
+        },
+        "42": {
+          "proposal": 0.7202662849568401,
+          "begin": 2.2907426760998755,
+          "strict_positive": false
+        }
+      }
+    }
+  ],
+  "strict_vote_histogram": {
+    "0": 3,
+    "1": 1,
+    "2": 0,
+    "3": 0
+  },
+  "episodes_stepped": 0,
+  "conclusion": "Unanimity and two-of-three strict voting approve no nomination. With the original focal RNG draw preserved, a unanimous arm is identical to explicit abstention. Only the honestly named abstention arm is evaluated; no investment discrimination or learned improvement is claimed."
+}

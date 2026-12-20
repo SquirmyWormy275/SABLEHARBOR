@@ -142,9 +142,11 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # December 17: progress-policy documentation refresh. All institutional,
     # publication and evidence tables remain exact-equal; reader-only changes
     # are recorded in environments/enterprise/results/unified-progress-v1/catalog-review.json.
+    # Optional-capital abstention guide: reader-only changes verified against
+    # the prior exact catalog; see unified-capital-abstention-v1/catalog-review.json.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16801792,
-        "b769f3a6631dce7690969e1adc94622e55272371831cc1490f661ce99a42cd03",
+        16838656,
+        "0dc8ff0d919959fc24ba70db2309cd6c9378f5137efad34a1222095f55ccce9c",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery

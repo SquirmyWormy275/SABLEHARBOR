@@ -1,0 +1,28 @@
+{
+  "baseline_commit": "0d4c516dd36dc4412b84641d717b1e493773b405",
+  "unchanged_tables": {
+    "institutional_object": 148,
+    "relationship": 294,
+    "institutional_search": 148,
+    "reader_publication_pair": 148,
+    "reader_evidence_link": 1,
+    "reader_evidence_package": 12,
+    "reader_evidence_artifact": 237,
+    "reader_counterpart_audit": 382
+  },
+  "reader_files_before": 1759,
+  "reader_files_after": 1760,
+  "added_reader_paths": [
+    "environments/enterprise/results/whole-company-capture-v1/README.md"
+  ],
+  "removed_reader_paths": [],
+  "changed_reader_paths": [
+    "README.md",
+    "environments/enterprise/EVALUATION.md"
+  ],
+  "sqlite_integrity": "ok",
+  "foreign_key_errors": [],
+  "catalog_bytes": 16820224,
+  "catalog_sha256": "2e929c923fe148d7e76bf0735c3a9001604d349472e6489cb8e7f25bdbf4877c",
+  "scope": "Only reader-derived documentation/text/search changes for the opt-in Cradle result. Controlled institutional objects, publication pairs and evidence remain exact-equal; frozen study and runtime source files are unchanged."
+}
