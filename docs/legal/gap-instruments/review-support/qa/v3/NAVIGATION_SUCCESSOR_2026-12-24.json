@@ -1,0 +1,37 @@
+{
+  "record_id": "SH-LEGAL-V3-NAVIGATION-SUCCESSOR-2026-12-24",
+  "state": "AUTOMATED_NAVIGATION_REVIEW",
+  "historical_receipt_sha256": "177c3e64fa7dc00df005a42c29d1e1d9192cd31cb2db711dc3e6bbf8be7321e1",
+  "previous_successor_sha256": "59dee38b7b37f699fd5f862a1d48bd22c3d50b8b0555d52fe71fe744bf140943",
+  "records": [
+    {
+      "path": "docs/wiki/Start-Here.md",
+      "historical_revision": "75a40fffc130616cea1fc768e978c2d22c65dbf8",
+      "historical_sha256": "e8b184d551f16de39514c4c360fa4cdd24148c57143108004157468ff50ed850",
+      "previous_current_sha256": "f53cd7b623c355eac385ffd33afd156b105dfbf3e5437205e47328d687397590",
+      "current_sha256": "254491acd78a01413a9abca45d92f9d44d4ccd3164a57806819aca6b9efb100e",
+      "scope": "Update GitHub repository owner in wiki links from SquirmyWormy275 to akaper275. All six reader routes, historical legal reviews and workbooks are unchanged."
+    },
+    {
+      "path": "docs/reader/usability/RESULTS.json",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "db7f50a06446ebcef37c850092a4055bd699e9c969a367df9c0ba58d70116932",
+      "previous_current_sha256": "88137904d65aa238e29fa33e52972f1bc6df1af95451e1e2c4a0534236588e76",
+      "current_sha256": "96f7b534d773e27f53c25c33981020bf9c5f89cb421bb7a4d79fc10a1d517a85",
+      "scope": "Refresh README.md, docs/wiki/Home.md, and docs/wiki/Start-Here.md input hashes after updating GitHub repository owner from SquirmyWormy275 to akaper275."
+    },
+    {
+      "path": "tools/legal_gaps/validate_practical_work.py",
+      "historical_revision": "1d86f78944c95d3fdde72c4dcc31cd9b50c2ada9",
+      "historical_sha256": "9d8682a15cc655ae7ed124ff459d769a0547270f17d1316eb886e40fbb363861",
+      "previous_current_sha256": "d6fd24cbde0fd745a7a48cd363882522eb68049e0423af8890e1f99b74dd918c",
+      "current_sha256": "8a3dc30c328160f498cc63252d829f7c4f1372d36d18a28d21ead627e4dfb301",
+      "scope": "Chain NAVIGATION_SUCCESSOR_2026-12-24.json for GitHub repository owner rename from SquirmyWormy275 to akaper275."
+    }
+  ],
+  "verification": {
+    "complete_document_routes": 6,
+    "method": "Updated GitHub owner URLs in README.md, docs/wiki/Home.md, and docs/wiki/Start-Here.md and refreshed the corresponding input hashes in RESULTS.json.",
+    "limits": "This automated check covers navigation only. The original legal design review and pending owner acceptance remain unchanged."
+  }
+}

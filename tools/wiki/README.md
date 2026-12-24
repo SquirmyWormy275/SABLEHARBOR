@@ -1,6 +1,6 @@
 # Wiki publication
 
-Issue [#11](https://github.com/SquirmyWormy275/SABLEHARBOR/issues/11) requires a supported
+Issue [#11](https://github.com/akaper275/SABLEHARBOR/issues/11) requires a supported
 publication path and verification of the live Wiki. This exporter consumes the existing
 `docs/wiki/` Markdown. It does not modify the reader/catalog generators, publications,
 approved artwork, or source files.

@@ -260,6 +260,25 @@ def validate():
         assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
     updates.update(tpa_records)
+    # GitHub account rename (SquirmyWormy275 -> akaper275) refreshes the
+    # GitHub Wiki URLs in README.md, docs/wiki/Home.md, and docs/wiki/Start-Here.md;
+    # all six routes and historical legal-design receipts remain unchanged.
+    rename_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-24.json"
+    rename = json.loads(rename_path.read_text())
+    assert rename["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert rename["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert rename["previous_successor_sha256"] == sha(tpa_path)
+    rename_records = {record["path"]: record for record in rename["records"]}
+    assert len(rename["records"]) == len(rename_records) == 3
+    assert set(rename_records) == {
+        "docs/wiki/Start-Here.md",
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in rename_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(rename_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():

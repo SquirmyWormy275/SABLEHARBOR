@@ -8,7 +8,7 @@ The Markdown files in this folder supply the Wiki's articles and navigation. Sta
 
 ## Publication status
 
-Read the [live GitHub Wiki](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki) for the published company guides. Changes are reviewed in this repository before they are published there. The manifest described below lets maintainers check that the two agree.
+Read the [live GitHub Wiki](https://github.com/akaper275/SABLEHARBOR/wiki) for the published company guides. Changes are reviewed in this repository before they are published there. The manifest described below lets maintainers check that the two agree.
 
 The live Wiki's `sable-harbor-wiki-manifest.json` records what was published: the source revision, page hashes, and input files. The [publication freshness workflow](../../.github/workflows/wiki-freshness.yml) checks those inputs and the remote pages after changes to main and once a day. It flags stale pages, edits made directly to the Wiki, and failures to inspect the publication. It does not publish changes.
 
@@ -40,6 +40,6 @@ The [automated browser review](../../tools/ci/README.md#wiki-browser-review) che
 <details>
 <summary>Earlier Wiki editions</summary>
 
-The first 56-page edition was accepted in September 2026. [PR #155](https://github.com/SquirmyWormy275/SABLEHARBOR/pull/155) added fuller business, department and history articles, along with 198 complete supporting records. Older reports that the Wiki was unavailable describe the period before publication.
+The first 56-page edition was accepted in September 2026. [PR #155](https://github.com/akaper275/SABLEHARBOR/pull/155) added fuller business, department and history articles, along with 198 complete supporting records. Older reports that the Wiki was unavailable describe the period before publication.
 
 </details>

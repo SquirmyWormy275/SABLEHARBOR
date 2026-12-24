@@ -143,9 +143,12 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # 1,757 -> 1,761 for the four TPA / SOC benchmark cards alongside v0.4.0
     # environment documentation and release index refreshes. Institutional
     # objects, relationships, publication pairs and evidence rows remain unchanged.
+    # December 24 (GitHub username rename SquirmyWormy275 -> akaper275):
+    # refreshed README.md, docs/wiki/*, and tools/wiki/README.md reader hashes;
+    # all 1,761 reader files, institutional objects, relationships, and evidence rows unchanged.
     Path("docs/internal/institutional_catalog.sqlite3"): (
         16818176,
-        "3e1981acec23965385aa95f6b49cffef9cac485945c91b0fdbda078355e6907a",
+        "3a72c05cae82d36513327a1476bb7dd34e78122ffa629fa5a0863ec258d9ec6e",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery

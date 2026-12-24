@@ -133,11 +133,11 @@ def build_directory(root: Path, files: list[Path], revision: str, names: dict) -
             ]
             for path in batch:
                 relative = path.relative_to(root).as_posix()
-                url = f"https://github.com/SquirmyWormy275/SABLEHARBOR/blob/{revision}/{quote(relative, safe='/')}"
+                url = f"https://github.com/akaper275/SABLEHARBOR/blob/{revision}/{quote(relative, safe='/')}"
                 # Escaping protects filenames without replacing their visible spelling.
                 text = relative.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
                 download = (
-                    f"https://raw.githubusercontent.com/SquirmyWormy275/SABLEHARBOR/"
+                    f"https://raw.githubusercontent.com/akaper275/SABLEHARBOR/"
                     f"{revision}/{quote(relative, safe='/')}"
                 )
                 row = f"- [{text}]({url}) · [Download]({download})"
@@ -192,7 +192,7 @@ def release_downloads(root: Path) -> tuple[dict, list[str]]:
         for asset in release["assets"]:
             url = asset["url"]
             if not url.startswith(
-                "https://github.com/SquirmyWormy275/SABLEHARBOR/releases/download/"
+                "https://github.com/akaper275/SABLEHARBOR/releases/download/"
             ):
                 raise ValueError("Release asset is outside the public repository")
             label = asset["name"].replace("[", "\\[").replace("]", "\\]")
