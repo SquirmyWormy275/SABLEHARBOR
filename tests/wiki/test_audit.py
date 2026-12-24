@@ -43,7 +43,7 @@ class ExportAuditTests(unittest.TestCase):
             root = Path(temp)
             (root / "Home.md").write_text(
                 "# Home\n\n[Record]"
-                "(https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Record#detail)\n"
+                "(https://github.com/akaper275/SABLEHARBOR/wiki/Record#detail)\n"
             )
             (root / "Record.md").write_text("# Record\n\n## Detail\n")
             self.assertEqual(audit_export(root)["errors"], [])

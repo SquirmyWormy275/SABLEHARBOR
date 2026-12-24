@@ -150,7 +150,7 @@ def audit_export(directory, root=ROOT):
     edges = {name: set() for name in pages}
     visible_edges = {name: set() for name in pages}
     errors, checked = [], 0
-    prefix = "/SquirmyWormy275/SABLEHARBOR/wiki/"
+    prefix = "/akaper275/SABLEHARBOR/wiki/"
     for name, page in pages.items():
         for href, label in page.links:
             url = urlsplit(href)
@@ -226,7 +226,7 @@ def audit_export(directory, root=ROOT):
         if readme_path.exists():
             readme = Page(readme_path.read_text())
             if not any(
-                href == "https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Files"
+                href == "https://github.com/akaper275/SABLEHARBOR/wiki/Files"
                 for href, _ in readme.visible_links
             ):
                 errors.append("README: missing direct All files link")

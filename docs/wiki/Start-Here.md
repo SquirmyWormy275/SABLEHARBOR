@@ -27,7 +27,7 @@ Each exercise explains what to open, the steps to take and what to produce. Keep
 
 ## Find the supporting record
 
-Use the [document library](Library.md) to browse publications by subject. The [reading room](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Reading) lets you read longer source documents in the Wiki. [All files](Files.md) takes you to every original through its collection, including datasets, maps, images and programs.
+Use the [document library](Library.md) to browse publications by subject. The [reading room](https://github.com/akaper275/SABLEHARBOR/wiki/Reading) lets you read longer source documents in the Wiki. [All files](Files.md) takes you to every original through its collection, including datasets, maps, images and programs.
 
 Long articles have an **On this page** menu. **Related reading** suggests where to go next, while **Supporting records and decision history** keeps the detailed sources available at the end. You can leave that section closed until you need it.
 

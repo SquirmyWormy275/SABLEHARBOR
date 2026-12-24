@@ -20,7 +20,7 @@ if __package__ in (None, ""):
 from tools.wiki.audit import Page
 from tools.wiki.files import build_directory, release_downloads, tracked_files
 
-REPOSITORY = "SquirmyWormy275/SABLEHARBOR"
+REPOSITORY = "akaper275/SABLEHARBOR"
 MANIFEST = "sable-harbor-wiki-manifest.json"
 MARKDOWN = MarkdownIt("commonmark", {"html": True}).enable("table")
 # Repository Markdown uses inline destinations or reference definitions. Unsupported

@@ -220,7 +220,7 @@ class WikiExportTests(unittest.TestCase):
         self.home.write_text("# Home\n\n[All files](Files.md)\n")
         (self.root / "README.md").write_text(
             "# Repository\n\n[All files]"
-            "(https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Files)\n"
+            "(https://github.com/akaper275/SABLEHARBOR/wiki/Files)\n"
         )
         for name in (
             "Files.md",
@@ -279,7 +279,7 @@ class WikiExportTests(unittest.TestCase):
         )
         self.home.write_text(
             self.home.read_text()
-            + "\n[Existing collection](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Files--data)\n"
+            + "\n[Existing collection](https://github.com/akaper275/SABLEHARBOR/wiki/Files--data)\n"
         )
         before = self.base / "before"
         original = MODULE.Exporter(self.root, SHA).build(before)
@@ -353,11 +353,11 @@ class WikiExportTests(unittest.TestCase):
                         {
                             "title": "Example release",
                             "tag": "example",
-                            "url": "https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/example",
+                            "url": "https://github.com/akaper275/SABLEHARBOR/releases/tag/example",
                             "assets": [
                                 {
                                     "name": "example.csv",
-                                    "url": "https://github.com/SquirmyWormy275/SABLEHARBOR/releases/download/"
+                                    "url": "https://github.com/akaper275/SABLEHARBOR/releases/download/"
                                     "example/example.csv",
                                 }
                             ],

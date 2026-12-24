@@ -6,7 +6,7 @@ This page brings together questions resolved by later company decisions and the 
 
 ## Company editions
 
-[Company edition 1.2.0](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/sable-harbor-company-edition-v1.2.0) is accepted and published. Its [register](../internal/company-closeout/REGISTER_v1.2.0.json) describes the fictional records it covers. Editions [1.0.0](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/sable-harbor-company-edition-v1.0.0) and [1.1.0](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/sable-harbor-company-edition-v1.1.0) remain available with their original files.
+[Company edition 1.2.0](https://github.com/akaper275/SABLEHARBOR/releases/tag/sable-harbor-company-edition-v1.2.0) is accepted and published. Its [register](../internal/company-closeout/REGISTER_v1.2.0.json) describes the fictional records it covers. Editions [1.0.0](https://github.com/akaper275/SABLEHARBOR/releases/tag/sable-harbor-company-edition-v1.0.0) and [1.1.0](https://github.com/akaper275/SABLEHARBOR/releases/tag/sable-harbor-company-edition-v1.1.0) remain available with their original files.
 
 <a id="closed-issues-and-surviving-scope-limits"></a>
 <a id="recently-closed-boundaries"></a>
@@ -20,7 +20,7 @@ This page brings together questions resolved by later company decisions and the 
 | Ownership and contributions | The September 15 directions adopt the five-holder register and voluntary proportional contributions without new units. The [financial successor](../finance/evidence/company-closeout/README.md) records the capital-account implementation. |
 | Foundry Field billing | The [September 13 adoption](../canon/FOUNDRY_FIELD_BILLING_ADOPTION_2026-09-13.md) settles the billing terms. FF-003 is a January 2027 conditional forecast. |
 | Geography and occupancy | The [geographic 1.5.0 receipt](../releases/GEOGRAPHIC_EVIDENCE_1_5_0_RECEIPT.md) records the completed fictional evidence package. The [location directory](Locations.md) describes current offices and sites. Real survey, title, engineering and construction need separate evidence. |
-| Workforce, source access and recovery | Issues [19](https://github.com/SquirmyWormy275/SABLEHARBOR/issues/19), [21](https://github.com/SquirmyWormy275/SABLEHARBOR/issues/21), [22](https://github.com/SquirmyWormy275/SABLEHARBOR/issues/22) and [24](https://github.com/SquirmyWormy275/SABLEHARBOR/issues/24) were closed for their documented personnel, portal, authorization and restore work. Their receipts describe the scope of each implementation. |
+| Workforce, source access and recovery | Issues [19](https://github.com/akaper275/SABLEHARBOR/issues/19), [21](https://github.com/akaper275/SABLEHARBOR/issues/21), [22](https://github.com/akaper275/SABLEHARBOR/issues/22) and [24](https://github.com/akaper275/SABLEHARBOR/issues/24) were closed for their documented personnel, portal, authorization and restore work. Their receipts describe the scope of each implementation. |
 | Daedalus | The [runtime receipt](../internal/company-closeout/daedalus-rehearsal-2026-09-29/ACCEPTED_RUNTIME_RECEIPT.md) records protected portal integration and the accepted model rehearsal. Broader multi-record behavior and external deployment remain outside that result. |
 
 ## Financial and legal evidence
@@ -39,4 +39,4 @@ Runtime qualification applies to the systems and conditions documented by each r
 
 ## Follow later work
 
-Use the [live issues](https://github.com/SquirmyWormy275/SABLEHARBOR/issues) and [pull requests](https://github.com/SquirmyWormy275/SABLEHARBOR/pulls) for current repository work. The [September 15 integration receipt](../internal/company-closeout/PR145_INTEGRATION.md) preserves that edition’s reconciliation and validation history. [Records and decisions](Records-and-Decisions.md) explains how dated successors relate to earlier sources.
+Use the [live issues](https://github.com/akaper275/SABLEHARBOR/issues) and [pull requests](https://github.com/akaper275/SABLEHARBOR/pulls) for current repository work. The [September 15 integration receipt](../internal/company-closeout/PR145_INTEGRATION.md) preserves that edition’s reconciliation and validation history. [Records and decisions](Records-and-Decisions.md) explains how dated successors relate to earlier sources.

@@ -63,7 +63,7 @@ terminal or browser benchmark.
 <summary>Clone and prepare a Python environment</summary>
 
 ```bash
-git clone https://github.com/SquirmyWormy275/SABLEHARBOR.git
+git clone https://github.com/akaper275/SABLEHARBOR.git
 cd SABLEHARBOR
 python -m venv .venv-env
 source .venv-env/bin/activate
@@ -81,7 +81,7 @@ above, then replace the scheduler’s action selection to try your own policy.
 This repository also holds the full, source-linked archive of the fictional
 company. You can read the records in your browser without installing anything.
 
-**[Archive home](docs/wiki/Home.md)** · **[Audit exercises](docs/wiki/Audit.md)** · **[All files](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Files)**
+**[Archive home](docs/wiki/Home.md)** · **[Audit exercises](docs/wiki/Audit.md)** · **[All files](https://github.com/akaper275/SABLEHARBOR/wiki/Files)**
 
 <a id="find-what-interests-you"></a>
 
@@ -130,7 +130,7 @@ and [delivery guide](docs/audit-suite/demo-2026-11/SOURCE_DELIVERY.md).
 ### Read and download
 
 Browse the [document library](docs/wiki/Library.md) by subject or open the
-[full-text reading room](https://github.com/SquirmyWormy275/SABLEHARBOR/wiki/Reading).
+[full-text reading room](https://github.com/akaper275/SABLEHARBOR/wiki/Reading).
 [Download workbooks, interactive maps and offline browsers](docs/reader/USE_CASES.md#downloads-and-tools)
 to use them locally. The [offline review edition](docs/releases/CLOSEOUT_EVIDENCE_RELEASES.md)
 also keeps your notes on your machine.
