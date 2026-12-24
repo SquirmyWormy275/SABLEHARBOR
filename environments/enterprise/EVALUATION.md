@@ -1,5 +1,39 @@
 # Evaluation and release evidence
 
+## TPA / SOC 1 & SOC 2 evaluation suite (v0.4.0)
+
+The [frozen TPA v1 comparison](results/tpa-benchmark-v1.json) evaluates the
+deterministic auditor reference policy and masked-random baseline across four
+three-month examination suites (`processing_integrity`, `access_review`,
+`config_and_restore`, and `multi_criterion`) on both **CLEAN** and **MESSY**
+company histories, operating seeds **5000–5009** (160 episodes total). The
+[protocol](results/tpa-protocol-v1-freeze.json) (`sha256: 7a1e5da082d2fca922bd660793f09c410f2a58a7840e93a65c31338e31e1794f`)
+pins suite definitions, seed populations, variants, and runtime hashes.
+
+| Suite | Variant | Reference success / F1 / return | Masked random success / F1 / return | Replay match |
+|---|---|---:|---:|---:|
+| [Processing Integrity](benchmarks/tpa-processing-integrity.md) | CLEAN / MESSY | 10/10 (100%) / 1.00 / 10.08–10.20 | 0/10 (0%) / 0.30–0.18 / -1.91 to -1.74 | 100% |
+| [Access Review](benchmarks/tpa-access-review.md) | CLEAN / MESSY | 10/10 (100%) / 1.00 / 10.08–10.20 | 0/10 (0%) / 0.60–0.11 / -1.17 to -2.27 | 100% |
+| [Config & Restore](benchmarks/tpa-config-and-restore.md) | CLEAN / MESSY | 10/10 (100%) / 1.00 / 10.35–10.53 | 0/10 (0%) / 0.70–0.10 / -0.94 to -1.63 | 100% |
+| [Multi-Criterion](benchmarks/tpa-multi-criterion.md) | CLEAN / MESSY | 10/10 (100%) / 1.00 / 11.97–12.33 | 0/10 (0%) / 0.30–0.05 / -1.76 to -2.00 | 100% |
+
+All 160 episodes record zero invalid commands under masks and 100% full-trace
+replay match (`sable-tpa replay`). Failed or budget-exhausted episodes never
+produce positive return. Release **0.4.0** also adds machine-readable failure
+codes (`FailureCode`), legal-book cash sufficiency and headroom observations,
+known future obligations, opt-in insolvent-proposal masking, continuous evidence
+emission (`evidence_stream`), and first-visit Monte Carlo learning for whole-company
+operations (`whole-company-world-3` / `unified-company-world-2`), while keeping
+all historical v0.3.1 benchmark records and legacy v1/v2 replay unchanged below.
+
+Reproduce the frozen TPA benchmark with the matching v0.4.0 runtime:
+
+```bash
+python environments/enterprise/examples/tpa_benchmark.py \
+  --freeze-from environments/enterprise/results/tpa-protocol-v1-freeze.json \
+  --output /tmp/tpa-benchmark-v1.json
+```
+
 ## Shared-company delayed-credit benchmark (v2)
 
 The [frozen final comparison](results/unified-policy-v2.json) evaluates two learners

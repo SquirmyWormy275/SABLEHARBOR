@@ -513,10 +513,14 @@ Browse the documents below, grouped by folder. Earlier editions remain available
 ## `environments/enterprise/benchmarks`
 
 - [Learned policies close the period and still lose on output and delayed cash](../../../environments/enterprise/benchmarks/CITABLE_NOTE.md) — MD
-- [Sable Harbor — public constraint results (v0.3.1)](../../../environments/enterprise/benchmarks/RESULTS_TABLE.md) — MD
+- [Sable Harbor — public constraint results (v0.3.1 operational / v0.4.0 TPA)](../../../environments/enterprise/benchmarks/RESULTS_TABLE.md) — MD
 - [Capability matrix: measured strengths and remaining gaps](../../../environments/enterprise/benchmarks/capability-matrix.md) — MD
 - [Liquidity and delayed obligation survival](../../../environments/enterprise/benchmarks/liquidity-delayed-obligation.md) — MD
 - [Multi-business operating output under constraints](../../../environments/enterprise/benchmarks/multi-business-operating-output.md) — MD
+- [TPA Access Review Benchmark (`tpa-access-review-v1`)](../../../environments/enterprise/benchmarks/tpa-access-review.md) — MD
+- [TPA Configuration, Restore & Change Benchmark (`tpa-config-and-restore-v1`)](../../../environments/enterprise/benchmarks/tpa-config-and-restore.md) — MD
+- [TPA Multi-Criterion Multi-Period Benchmark (`tpa-multi-criterion-v1`)](../../../environments/enterprise/benchmarks/tpa-multi-criterion.md) — MD
+- [TPA Processing Integrity Benchmark (`tpa-processing-integrity-v1`)](../../../environments/enterprise/benchmarks/tpa-processing-integrity.md) — MD
 - [Transactional integrity and evidence timing](../../../environments/enterprise/benchmarks/transactional-integrity.md) — MD
 
 ## `evidence/closeout`

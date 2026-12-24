@@ -5,6 +5,40 @@ artwork and private evaluator inputs retain their separate terms. Start with the
 [environment guide](../../environments/enterprise/README.md) and read the
 [delivery record](../../environments/enterprise/DELIVERY.md) for scope and limitations.
 
+## Environment v0.4.0
+
+[Release and downloads](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/environment-v0.4.0)
+(source commit `9093e5aed58970ff84e475e96415cb4c0d08205f`, wheel SHA-256
+`bbae22febeed079bcb053a8124f7656f9ac4aa0353b8e0f481d16157147af552`) add the
+**TPA / SOC 1 & SOC 2 Agent Evaluation Suite** (`tpa-suite-1`, `sable-tpa`,
+`/v4/` HTTP API, and `TPAExaminationEnv`) along with operational reliability
+upgrades across the whole-company (`whole-company-world-3`) and unified
+(`unified-company-world-2`) environments.
+
+Operational updates add machine-readable failure codes (`FailureCode`),
+first-class legal-book cash headroom and sufficiency flags, known future
+obligations visibility, opt-in insolvency proposal masking
+(`mask_insolvent_proposals=True`), completion-under-constraint reward bounds
+(non-positive return on failed episodes), continuous audit evidence emission
+(`evidence_stream`), and first-visit Monte Carlo learning for whole-company
+operations (`sable-whole-company-q-2`). Legacy `whole-company-world-1` and
+`whole-company-world-2` trace replay remain supported, and all historical v0.3.1
+benchmark results and cards remain preserved unchanged.
+
+The frozen TPA v1 benchmark
+([protocol](../../environments/enterprise/results/tpa-protocol-v1-freeze.json),
+[results](../../environments/enterprise/results/tpa-benchmark-v1.json))
+evaluates four examination suites across CLEAN and MESSY histories (seeds
+5000–5009, 160 episodes) with 100% full-trace replay verification. The wheel,
+source archive, `manifest.json`, and `SHA256SUMS` accompany the release.
+
+```bash
+python -m pip install './sable_harbor_env-0.4.0-py3-none-any.whl[strategic,gym,server]'
+sable-tpa catalog
+sable-tpa run --suite multi_criterion --variant MESSY --seed 5000 --periods 3 --output tpa.json
+sable-tpa replay tpa.json
+```
+
 ## Environment v0.3.1
 
 [Release and downloads](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/environment-v0.3.1)

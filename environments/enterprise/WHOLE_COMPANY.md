@@ -6,7 +6,13 @@ operating episode. Choose how to resolve work, use finite cash and capacity,
 correct or stop research, collect invoices and close successive months. A decision
 changes books, obligations or operating state that later decisions must respect.
 
-`whole-company-world-2` supports **1–12 months and 37 discrete actions**. This is a
+`whole-company-world-3` (introduced in v0.4.0; legacy `whole-company-world-1` and
+`whole-company-world-2` trace replay remain supported) supports **1–12 months and
+37 discrete actions**. Version 0.4.0 adds machine-readable failure codes
+(`FailureCode`), first-class legal-book cash headroom and sufficiency flags in
+observations, non-positive reward bounds on failed episodes, continuous audit
+evidence emission (`evidence_stream`), and first-visit Monte Carlo learning
+(`sable-whole-company-q-2`) to credit multi-step Project Cradle sequences. This is a
 finite synthetic operating model derived from Sable Harbor's existing mechanisms.
 It does not turn the company archive into a live ERP or claim that every corporate
 activity is simulated. The five-workflow `CompanyWorkflow-v1` and original invoice

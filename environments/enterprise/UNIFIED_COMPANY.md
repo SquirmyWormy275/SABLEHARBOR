@@ -10,6 +10,14 @@ thresholds, board seats, legal authority, personalities or unmeasured causal res
 Public examples are newly authored **SCENARIO** inputs. They are not company history,
 forecasts or evidence that a proposal is economically attractive.
 
+In **v0.4.0**, the unified world advances to `unified-company-world-2` (checkpoint
+format `sable-unified-company-q-3`), exposing `known_future_obligations_cents`,
+per-book cash headroom and sufficiency flags in observations, machine-readable
+`FailureCode` diagnostics, opt-in `mask_insolvent_proposals=True`, continuous
+`evidence_stream` records, and non-positive reward bounds on failed episodes.
+Historical v0.3.1 (`unified-company-world-1`) benchmark results remain preserved
+unchanged.
+
 ## Start with a replayable example
 
 ```bash

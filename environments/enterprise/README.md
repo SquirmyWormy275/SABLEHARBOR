@@ -11,13 +11,14 @@ without a model provider or GPU.
 
 Looking for the company records instead? [Explore the archive](../../docs/wiki/Home.md).
 
-## Three benchmark questions
+## Four benchmark questions
 
 | What can your agent handle? | Fixed public benchmark |
 |---|---|
 | Can it close the books using only the evidence available at the time? | [Transactional integrity and evidence timing](benchmarks/transactional-integrity.md) |
 | Can the entity that owes a payment still afford it a month later? | [Liquidity and delayed obligation survival](benchmarks/liquidity-delayed-obligation.md) |
 | How much do the seven businesses produce by the time the books close? | [Multi-business operating output](benchmarks/multi-business-operating-output.md) |
+| Can an auditor agent gather dated evidence, test controls, and detect SOC 1 / SOC 2 deficiencies across CLEAN and MESSY histories? | [Processing Integrity](benchmarks/tpa-processing-integrity.md) · [Access Review](benchmarks/tpa-access-review.md) · [Config & Restore](benchmarks/tpa-config-and-restore.md) · [Multi-Criterion](benchmarks/tpa-multi-criterion.md) |
 
 **[Citable note](benchmarks/CITABLE_NOTE.md)** · [Results table](benchmarks/RESULTS_TABLE.md) ·
 [Capability matrix](benchmarks/capability-matrix.md) · [Evaluation and earlier results](EVALUATION.md)
@@ -65,7 +66,7 @@ The simulator is neither a live ERP nor a coding, terminal or browser benchmark.
 ## Observation, action and replay contracts
 
 Instantiate the documented classes directly; these examples do not use registered
-`gym.make` IDs. Package version **0.3.1** and each environment's semantic version
+`gym.make` IDs. Package version **0.4.0** and each environment's semantic version
 are separate identities.
 
 | Interface and semantic version | Observation and actions | What the mask guarantees |
@@ -93,7 +94,8 @@ explain the existing boundaries.
 ## Operate all seven businesses across months
 
 The [whole-company operating guide](WHOLE_COMPANY.md) introduces
-`whole-company-world-2`: seven linked businesses, 1–12 months, 37 actions,
+`whole-company-world-3` (with legacy `whole-company-world-1` and `whole-company-world-2`
+replay preserved): seven linked businesses, 1–12 months, 37 actions,
 observation-only action masks, persistent books and obligations, and real choices
 to correct or stop research, defer work, preserve cash or deliver supported output.
 Its mechanisms follow the existing public governance and operating sources;

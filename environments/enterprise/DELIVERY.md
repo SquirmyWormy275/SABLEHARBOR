@@ -3,7 +3,11 @@
 The earlier v0.2 release delivered five connected workflows. That was useful but did not
 satisfy the owner's broader request to operate the company across its businesses. Version
 0.3 adds the seven-business operating world, reuses the existing Company Paths decision
-engine, and connects the two through exact shared financial state.
+engine, and connects the two through exact shared financial state. Version 0.4 adds the
+**TPA / SOC 1 & SOC 2 Agent Evaluation Suite** (`tpa-suite-1`, `sable-tpa`, `/v4/`,
+`TPAExaminationEnv`) and operational reliability upgrades (`whole-company-world-3`,
+`unified-company-world-2`) while preserving legacy v1/v2 replay and all historical
+v0.3.1 benchmark artifacts.
 
 The implementation follows accepted source mechanisms and the owner's public environment /
 private commercial Control split. It does not establish new company governance. See the
@@ -20,8 +24,10 @@ and [integration guide](UNIFIED_COMPANY.md).
 | Authored strategic decisions | Reused A1–A10 engine, disclosed input binding, native proposals/shocks/board and financial consequences | Public `strategic/` kernel; strategic RL tests; private original Company Paths regression tests |
 | One shared company | Exact operating journal import, mapped plan replacement, capital/debt cash feedback, line transitions and complete subledger reconciliation | `strategic/unified.py`; cross-month capital, no-double-counting, opening/ownership, transition and replay tests |
 | Delayed strategic credit | First-visit observed episode returns; retained online-Q comparison; exact method-preserving resume | `strategic/unified.py`; 15 learner/benchmark tests, frozen [matched comparison](results/unified-policy-v2.json) and retained failure diagnostics |
-| Independent use | Native Python, operating and unified Gymnasium, five CLIs, optional HTTP, installable wheel | Package CI on Python 3.11–3.13 and wheel execution outside checkout |
-| Private Control | Four environment families, durable jobs, resume, scoped authored inputs, portable policies, editions and comparisons in the existing UI | Private `docs/ENVIRONMENT_DELIVERY.md`, queue integration and actual-service browser tests |
+| Operational reliability (v0.4.0) | Machine-readable `FailureCode`, legal-book cash headroom/sufficiency, known future obligations, opt-in insolvent-proposal masking, non-positive failure reward bounds, `evidence_stream`, and first-visit MC operating learner | `whole_company.py`, `whole_company_learning.py`, `strategic/unified.py`; `test_operational_reliability.py`, `test_whole_company.py`, `test_unified_company.py` |
+| TPA / SOC 1 & SOC 2 evaluation suite (v0.4.0) | Four examination suites (`processing_integrity`, `access_review`, `config_and_restore`, `multi_criterion`), CLEAN/MESSY histories, evidence catalog, AICPA sampling, workpaper grader, SOC report export, Gymnasium adapter, `sable-tpa` CLI, and `/v4/` HTTP API | `tpa/` package; `test_tpa_*.py`, [frozen TPA protocol](results/tpa-protocol-v1-freeze.json), [TPA v1 results](results/tpa-benchmark-v1.json) |
+| Independent use | Native Python, operating, unified and TPA Gymnasium, six CLIs, optional HTTP (`/v2/`, `/v3/`, `/v4/`), installable wheel | Package CI on Python 3.11–3.13 and wheel execution outside checkout |
+| Private Control | Five environment families (including four frozen TPA public cards), durable jobs, resume, scoped authored inputs, portable policies, editions and comparisons in the existing UI | Private `docs/ENVIRONMENT_DELIVERY.md`, `docs/TPA_CONTROL_INTEGRATION.md`, queue integration and actual-service browser tests |
 
 The public package retains v1 whole-company trace replay and the v2 five-workflow service.
 New checkpoints identify their environment, horizon and exact implementation. Historical
@@ -55,8 +61,9 @@ infrastructure and service qualification. Local and CI browser results do not es
 properties. [Architecture](ARCHITECTURE.md#deployment-contract) describes that boundary.
 
 Release source and code live in Git. Distribution files, checksums and the release manifest
-are indexed in the [release guide](../../docs/releases/AGENT_ENVIRONMENT_RELEASES.md)
-and the [v0.3.1 release](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/environment-v0.3.1).
+are indexed in the [release guide](../../docs/releases/AGENT_ENVIRONMENT_RELEASES.md),
+the [v0.4.0 release](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/environment-v0.4.0)
+and the earlier [v0.3.1 release](https://github.com/SquirmyWormy275/SABLEHARBOR/releases/tag/environment-v0.3.1).
 An author-date experiment requested by the owner assigns November/December author metadata
 to substantive changes delivered in December. Commit messages and actual committer timestamps
 preserve when the implementation was published; those author dates do not date company facts.

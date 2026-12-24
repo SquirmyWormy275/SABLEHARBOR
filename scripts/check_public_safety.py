@@ -139,9 +139,13 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # refreshed. All 1,757 reader files verified. Institutional objects,
     # relationships, publication pairs and evidence rows remain unchanged.
     # December 16: refreshed only the three Wiki publication guides.
+    # December 23 (v0.4.0 TPA documentation sync): reader inventory grows
+    # 1,757 -> 1,761 for the four TPA / SOC benchmark cards alongside v0.4.0
+    # environment documentation and release index refreshes. Institutional
+    # objects, relationships, publication pairs and evidence rows remain unchanged.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16771072,
-        "4b8108de4cd58ef07b55e89f5ea917d8a661c6afd0124a64ab76ded6a1812372",
+        16818176,
+        "3e1981acec23965385aa95f6b49cffef9cac485945c91b0fdbda078355e6907a",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery
