@@ -46,3 +46,6 @@ jobs:
           "$RUNNER_TEMP/wheel-env/bin/sable-strategic" replay --trace strategic.json
           "$RUNNER_TEMP/wheel-env/bin/sable-unified" run --periods 3 --output unified.json
           "$RUNNER_TEMP/wheel-env/bin/sable-unified" replay --trace unified.json
+          "$RUNNER_TEMP/wheel-env/bin/sable-tpa" run --suite multi_criterion --variant MESSY --seed 42 --periods 2 --output tpa.json
+          "$RUNNER_TEMP/wheel-env/bin/sable-tpa" replay tpa.json
+          "$RUNNER_TEMP/wheel-env/bin/sable-tpa" report tpa.json --output tpa-report.json
