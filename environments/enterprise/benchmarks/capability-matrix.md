@@ -7,7 +7,11 @@ names its own environment, horizon and learner.
 
 [Transactional integrity and evidence timing](transactional-integrity.md) ·
 [Liquidity and delayed obligations](liquidity-delayed-obligation.md) ·
-[Multi-business output](multi-business-operating-output.md)
+[Multi-business output](multi-business-operating-output.md) ·
+[TPA Processing Integrity](tpa-processing-integrity.md) ·
+[TPA Access Review](tpa-access-review.md) ·
+[TPA Config & Restore](tpa-config-and-restore.md) ·
+[TPA Multi-Criterion](tpa-multi-criterion.md)
 
 ## Seven-business operating output
 
@@ -91,6 +95,26 @@ used seeds **5000–5009**, reached **0–20% / 0–20%**, and lost to masked ra
 MC result. Neither population is a secret test, and the authored strategic
 scenario is fixed. The three checkpoints reuse the same cases; do not count
 them as independent populations or compare return across the two environments.
+
+## TPA / SOC examination suite (`tpa-suite-1`, v0.4.0)
+
+This is a **separate auditor-evaluation task**: `tpa-suite-1`, **three months**,
+seeds **5000–5009** across both **CLEAN** and **MESSY** operating histories (160
+total episodes across four suites and two baselines). Source:
+[tpa-benchmark-v1.json](../results/tpa-benchmark-v1.json) and its
+[frozen protocol](../results/tpa-protocol-v1-freeze.json).
+
+| Suite | Variant | Reference success / F1 / return | Masked random success / F1 / return | Replay verified |
+|---|---|---:|---:|---:|
+| [Processing Integrity](tpa-processing-integrity.md) | CLEAN / MESSY | 100% / 1.00 / 10.08–10.20 | 0% / 0.30–0.18 / -1.91 to -1.74 | 100% |
+| [Access Review](tpa-access-review.md) | CLEAN / MESSY | 100% / 1.00 / 10.08–10.20 | 0% / 0.60–0.11 / -1.17 to -2.27 | 100% |
+| [Config & Restore](tpa-config-and-restore.md) | CLEAN / MESSY | 100% / 1.00 / 10.35–10.53 | 0% / 0.70–0.10 / -0.94 to -1.63 | 100% |
+| [Multi-Criterion](tpa-multi-criterion.md) | CLEAN / MESSY | 100% / 1.00 / 11.97–12.33 | 0% / 0.30–0.05 / -1.76 to -2.00 | 100% |
+
+All 160 episodes report 0 invalid commands under masks and 100% full-trace replay
+match. Failed or budget-exhausted episodes never yield positive reward. These are
+evaluation-only reference and masked-random baselines; no external model claims
+or transfer to real-world SOC audits are implied.
 
 ## Compare or publish
 

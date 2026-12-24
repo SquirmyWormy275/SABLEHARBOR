@@ -1,4 +1,4 @@
-# Sable Harbor — public constraint results (v0.3.1)
+# Sable Harbor — public constraint results (v0.3.1 operational / v0.4.0 TPA)
 
 Standalone table. No composite score. All numbers from retained public JSON.
 
@@ -48,7 +48,7 @@ All 160 episodes report 0 invalid commands under masks and 100% full-trace repla
 ## Reproduce (one command each)
 
 From the repository root in a Python 3.11+ virtual environment, run
-`python -m pip install './environments/enterprise[strategic]'` once for both benchmarks.
+`python -m pip install './environments/enterprise[strategic]'` once for all three benchmarks.
 
 ```bash
 # Operating + integrity
