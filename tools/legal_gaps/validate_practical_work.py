@@ -243,6 +243,23 @@ def validate():
         assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
     updates.update(archive_records)
+    # Environment v0.4.0 TPA suite links refresh the four README route hashes;
+    # all six routes and historical legal-design receipts remain unchanged.
+    tpa_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-23.json"
+    tpa = json.loads(tpa_path.read_text())
+    assert tpa["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert tpa["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert tpa["previous_successor_sha256"] == sha(archive_path)
+    tpa_records = {record["path"]: record for record in tpa["records"]}
+    assert len(tpa["records"]) == len(tpa_records) == 2
+    assert set(tpa_records) == {
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in tpa_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(tpa_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():
