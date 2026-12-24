@@ -219,8 +219,7 @@ class WikiExportTests(unittest.TestCase):
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)
         self.home.write_text("# Home\n\n[All files](Files.md)\n")
         (self.root / "README.md").write_text(
-            "# Repository\n\n[All files]"
-            "(https://github.com/akaper275/SABLEHARBOR/wiki/Files)\n"
+            "# Repository\n\n[All files](https://github.com/akaper275/SABLEHARBOR/wiki/Files)\n"
         )
         for name in (
             "Files.md",
