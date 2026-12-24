@@ -21,6 +21,12 @@ all three failures.
 [Liquidity and delayed obligations](environments/enterprise/benchmarks/liquidity-delayed-obligation.md) ·
 [Multi-business operating output](environments/enterprise/benchmarks/multi-business-operating-output.md)
 
+**TPA / SOC evaluation suite (`sable-tpa`, v0.4.0)** ·
+[Processing Integrity](environments/enterprise/benchmarks/tpa-processing-integrity.md) ·
+[Access Review](environments/enterprise/benchmarks/tpa-access-review.md) ·
+[Config & Restore](environments/enterprise/benchmarks/tpa-config-and-restore.md) ·
+[Multi-Criterion](environments/enterprise/benchmarks/tpa-multi-criterion.md)
+
 [Minimal Gymnasium example](environments/enterprise/examples/graded_gym_episode.py) ·
 [Why the numbers look like this](environments/enterprise/EVALUATION.md)
 
