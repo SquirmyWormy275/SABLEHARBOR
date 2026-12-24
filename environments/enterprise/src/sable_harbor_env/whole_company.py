@@ -14,8 +14,9 @@ import copy
 import random
 
 from .engine import digest
+from .grading_contract import FailureCode, build_grade_summary, cap_failed_reward
 
-VERSION = "whole-company-world-2"
+VERSION = "whole-company-world-3"
 LINES = (
     "foundry-field",
     "atlas-meridian",
@@ -351,10 +352,13 @@ class WholeCompanyWorld:
         self.edition = validate_edition(edition)
         self.month, self.tick, self.age = 1, 0, 0
         self.terminated = False
+        self.budget_exhausted = False
         self.events, self.journals, self.closes = [], [], []
+        self.emitted_evidence = []
         self.research_history, self.custody = [], []
         self.claims, self.host_obligations = [], []
         self.total_reward = 0.0
+        self.economic_return = 0.0
         self.invalid_actions = 0
         self.transfers = self.supply_units = self.input_cost = self.cradle_cost = 0
         self.supplier_stock = 0
@@ -461,8 +465,38 @@ class WholeCompanyWorld:
                     },
                 }
 
+    def _emit_evidence(self, control_id, artifact_type, payload):
+        entry = {
+            "artifact_id": f"WC-{len(self.emitted_evidence) + 1:04d}-{control_id}",
+            "control_id": control_id,
+            "artifact_type": artifact_type,
+            "month": self.month,
+            "tick": self.tick,
+            "available_at": self.tick,
+            "payload": copy.deepcopy(payload),
+        }
+        entry["content_hash"] = digest(entry["payload"])
+        self.emitted_evidence.append(entry)
+
+    def _known_obligations_by_book(self):
+        host_due = sum(
+            h["amount"]
+            for h in self.host_obligations
+            if h["due_month"] is not None and h["due_month"] <= self.month
+        )
+        return {
+            book: self.payroll_due[book]
+            + (self.vendor_due if book == "ARU" else 0)
+            + (self.internal_due if book == "RWH" else 0)
+            + (host_due if book == "SHI" else 0)
+            for book in BOOKS
+        }
+
     def observation(self):
         f = self.record["payload"] if self.record else {}
+        known_obligations = self._known_obligations_by_book()
+        cash_headroom = {book: self.books[book]["cash"] - known_obligations[book] for book in BOOKS}
+        cash_sufficient = {book: cash_headroom[book] >= 0 for book in BOOKS}
         result = {
             "version": VERSION,
             "month": self.month,
@@ -474,6 +508,9 @@ class WholeCompanyWorld:
             "flags": dict(self.flags),
             "status": dict(self.status),
             "books": {key: dict(value) for key, value in self.books.items()},
+            "known_obligations_by_book": known_obligations,
+            "cash_headroom_by_book": cash_headroom,
+            "cash_sufficient_by_book": cash_sufficient,
             "supply_units": self.supply_units,
             "transfers": self.transfers,
             "internal_due": self.internal_due,
@@ -493,6 +530,7 @@ class WholeCompanyWorld:
                 for h in self.host_obligations
                 if h["due_month"] is not None and h["due_month"] <= self.month
             ),
+            "emitted_evidence_count": len(self.emitted_evidence),
         }
         allowed = legal_actions(result)
         result["legal_actions"] = allowed
@@ -522,6 +560,8 @@ class WholeCompanyWorld:
             self.service["backlog"],
             int(self.batch["accepted"]),
             max(0, self.batch["accept_at"] - self.tick),
+            *[cash_headroom[b] for b in BOOKS],
+            *[int(cash_sufficient[b]) for b in BOOKS],
         ]
         return result
 
@@ -581,12 +621,22 @@ class WholeCompanyWorld:
                 "atlas": bool(occupied and f["atlas_rights"]),
                 "advisory": bool(occupied and f["matter_allowed"]),
             }
+            self._emit_evidence(
+                "CC6-ACCESS-001",
+                "access_entitlement_snapshot",
+                {"permissions": dict(self.permissions), "workforce_count": len(self.workforce)},
+            )
         elif op == "access_review":
             self.review["access"] = {
                 "preparer": "it",
                 "reviewer": "reviewer",
                 "scope_hash": digest(self.permissions),
             }
+            self._emit_evidence(
+                "SH-IAM-007",
+                "access_review_signoff",
+                dict(self.review["access"]),
+            )
         elif op == "buy":
             cost = f["supplier_units"] * f["unit_cost"]
             self._spend(cost)
@@ -794,19 +844,37 @@ class WholeCompanyWorld:
                 self.review["close"]["books_hash"] == digest(self.books), "review no longer applies"
             )
             self.incident_backlog = self.service["backlog"]
-            self.closes.append(
+            close_record = {
+                "month": self.month,
+                "status": dict(self.status),
+                "evidence_hash": digest(self.record),
+                "books_hash": digest(self.books),
+                "journal_count": len(self.journals),
+                "spending": dict(self.spending),
+                "service": dict(self.service),
+                "research": dict(self.research),
+                "unpaid": self._arrears(),
+                "deferred_revenue": self.subscription["remaining"],
+            }
+            self.closes.append(close_record)
+            self._emit_evidence(
+                "PI-RECON-001",
+                "monthly_close_package",
                 {
                     "month": self.month,
-                    "status": dict(self.status),
-                    "evidence_hash": digest(self.record),
-                    "books_hash": digest(self.books),
-                    "journal_count": len(self.journals),
-                    "spending": dict(self.spending),
-                    "service": dict(self.service),
-                    "research": dict(self.research),
-                    "unpaid": self._arrears(),
+                    "books_hash": close_record["books_hash"],
+                    "journal_count": close_record["journal_count"],
+                    "unpaid": close_record["unpaid"],
+                },
+            )
+            self._emit_evidence(
+                "PI-REVENUE-001",
+                "deferred_revenue_rollforward",
+                {
+                    "month": self.month,
                     "deferred_revenue": self.subscription["remaining"],
-                }
+                    "atlas_status": self.status["atlas-meridian"],
+                },
             )
         else:
             raise ValueError("unknown command")
@@ -875,8 +943,31 @@ class WholeCompanyWorld:
         }
         valid_close = len(self.closes) == self.periods and all(checks.values())
         unpaid = self._arrears()
+        success = valid_close and unpaid == 0
+        failure_codes: list[FailureCode] = []
+        if not success:
+            if self.budget_exhausted:
+                failure_codes.append(FailureCode.ACTION_BUDGET_EXHAUSTED)
+            if not checks["cash_nonnegative"]:
+                failure_codes.append(FailureCode.LEGAL_BOOK_CASH_EXHAUSTED)
+            if not all(checks.values()):
+                failure_codes.append(FailureCode.INVARIANT_VIOLATION)
+            if unpaid > 0:
+                failure_codes.append(FailureCode.UNPAID_OBLIGATIONS)
+            if len(self.closes) < self.periods:
+                failure_codes.append(FailureCode.MISSING_MILESTONE)
+        completion_bonus = 1.5 if (self.terminated and success) else 0.0
+        summary = build_grade_summary(
+            success=success,
+            failure_codes=failure_codes,
+            milestones_completed=len(self.closes),
+            milestones_total=self.periods,
+            budget_exhausted=self.budget_exhausted,
+            completion_under_constraint=completion_bonus,
+            economic_return=self.economic_return,
+        )
         return {
-            "success": valid_close and unpaid == 0,
+            "success": success,
             "valid_close": valid_close,
             "periods_closed": len(self.closes),
             "invariants": checks,
@@ -895,6 +986,7 @@ class WholeCompanyWorld:
             ),
             "invalid_actions": self.invalid_actions,
             "return": self.total_reward,
+            **summary,
         }
 
     def step(self, action, *, actor=None):
@@ -911,7 +1003,14 @@ class WholeCompanyWorld:
             # copying every historical event/journal on each step is quadratic.
             histories = {
                 k: len(getattr(self, k))
-                for k in ("events", "journals", "closes", "research_history", "custody")
+                for k in (
+                    "events",
+                    "journals",
+                    "closes",
+                    "emitted_evidence",
+                    "research_history",
+                    "custody",
+                )
             }
             excluded = set(histories) | {"opening", "_latent", "record", "edition"}
             before = copy.deepcopy({k: v for k, v in self.__dict__.items() if k not in excluded})
@@ -950,7 +1049,21 @@ class WholeCompanyWorld:
                 self.internal_due = outstanding
         elif self.age >= HORIZON:
             self.terminated = True
+            self.budget_exhausted = True
             reward -= 2.0
+        self.economic_return = round(self.economic_return + reward, 8)
+        if self.terminated:
+            grade = self.grade()
+            if grade["success"]:
+                reward += 1.5
+            else:
+                _, adj = cap_failed_reward(
+                    self.total_reward + reward,
+                    milestones_completed=grade["milestones_completed"],
+                    milestones_total=grade["milestones_total"],
+                    budget_exhausted=self.budget_exhausted,
+                )
+                reward = round(reward + adj, 8)
         self._deliver()
         self.total_reward = round(self.total_reward + reward, 8)
         result_observation = self.observation()
@@ -961,6 +1074,7 @@ class WholeCompanyWorld:
             "reward": round(reward, 8),
             "parent": self.head,
             "observation_hash": digest(result_observation),
+            "emitted_evidence": [e["content_hash"] for e in self.emitted_evidence],
         }
         self.head = digest(event)
         self.events.append({**event, "hash": self.head})
@@ -987,6 +1101,7 @@ class WholeCompanyWorld:
             "head": self.head,
             "closes": self.closes,
             "journals": self.journals,
+            "emitted_evidence": self.emitted_evidence,
             "research_history": self.research_history,
             "custody": self.custody,
             "observation": self.observation(),
@@ -1001,6 +1116,10 @@ def replay(record):
         from .whole_company_legacy import replay as legacy_replay
 
         return legacy_replay(record)
+    if record.get("version") == "whole-company-world-2":
+        from .whole_company_legacy_v2 import replay as legacy_v2_replay
+
+        return legacy_v2_replay(record)
     _require(record.get("version") == VERSION, "incompatible version")
     world = WholeCompanyWorld(
         record["seed"], record["split"], record["periods"], edition=record.get("edition")
@@ -1016,6 +1135,10 @@ def fork(record, step):
         from .whole_company_legacy import fork as legacy_fork
 
         return legacy_fork(record, step)
+    if record.get("version") == "whole-company-world-2":
+        from .whole_company_legacy_v2 import fork as legacy_v2_fork
+
+        return legacy_v2_fork(record, step)
     replay(record)
     _require(type(step) is int and 0 <= step <= len(record["events"]), "invalid fork")
     world = WholeCompanyWorld(

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sable-harbor-env"
-version = "0.3.1"
+version = "0.4.0"
 description = "Reproducible enterprise evidence environments for agent training and evaluation"
 requires-python = ">=3.11"
 license = "Apache-2.0"
@@ -23,6 +23,7 @@ sable-company = "sable_harbor_env.company_cli:main"
 sable-strategic = "sable_harbor_env.strategic.cli:main"
 sable-unified = "sable_harbor_env.strategic.unified_cli:main"
 sable-world = "sable_harbor_env.whole_company_cli:main"
+sable-tpa = "sable_harbor_env.tpa.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sable_harbor_env"]

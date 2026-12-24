@@ -27,7 +27,7 @@ def test_checkpoint_method_is_required_valid_and_covered_by_checksum():
     body = U.unified_example()
     original = U.train(body, episodes=1, periods=1)
     assert original["method"] == U.DEFAULT_METHOD == "first_visit_mc"
-    assert original["format"] == "sable-unified-company-q-2"
+    assert original["format"] == "sable-unified-company-q-3"
     tampered = copy.deepcopy(original)
     tampered["method"] = "online_q"
     with pytest.raises(ScenarioError, match="hash mismatch"):
@@ -68,7 +68,8 @@ def test_authored_october_payment_reaches_the_august_proposal_return():
         result = world.step(action)
         trajectory.append((key, action, result["reward"]))
     assert selected_at is not None
-    assert trajectory[selected_at][2] == 0
+    # Selecting a proposal that exceeds disclosed SHI headroom carries an immediate soft penalty.
+    assert trajectory[selected_at][2] == pytest.approx(-0.35)
     assert len(trajectory) - selected_at > 60
     assert world.failure == "Strategic obligations exhausted SHI cash"
     payment = next(j for j in world.st.ledger.journals if "vendor payment" in j.memo)
@@ -89,7 +90,7 @@ def test_authored_october_payment_reaches_the_august_proposal_return():
 
 def test_learned_validation_uses_no_reference_fallback(monkeypatch):
     body = U.unified_example()
-    checkpoint = U.train(body, seed=17, episodes=40, periods=4, method="first_visit_mc")
+    checkpoint = U.train(body, seed=17, episodes=60, periods=4, method="first_visit_mc")
 
     def forbidden(*args, **kwargs):
         raise AssertionError("Learned evaluation called the reference scheduler")
@@ -115,9 +116,7 @@ def test_learned_validation_uses_no_reference_fallback(monkeypatch):
     )
     assert standard["learning_method"] == stress["learning_method"] == "first_visit_mc"
     assert standard["mean_success"] == 1.0
-    assert stress["mean_success"] == pytest.approx(2 / 3)
-    assert stress["tasks"]["shared_company"]["failures"] == [
-        "Strategic obligations exhausted SHI cash"
-    ]
+    assert stress["mean_success"] == 1.0
+    assert stress["tasks"]["shared_company"]["failures"] == []
     assert standard["tasks"]["shared_company"]["invalid_actions"] == 0
     assert stress["tasks"]["shared_company"]["invalid_actions"] == 0

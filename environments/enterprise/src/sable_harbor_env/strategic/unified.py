@@ -20,6 +20,7 @@ from pathlib import Path
 from statistics import mean
 
 from .. import whole_company as W
+from ..grading_contract import FailureCode, build_grade_summary, cap_failed_reward
 from ..whole_company_learning import key as operating_key
 from . import engine as E
 from . import integration_transitions as T
@@ -28,8 +29,8 @@ from . import rl as R
 from .example import example
 from .schema import ScenarioError
 
-VERSION = "unified-company-world-1"
-FORMAT = "sable-unified-company-q-2"
+VERSION = "unified-company-world-2"
+FORMAT = "sable-unified-company-q-3"
 METHODS = ("online_q", "first_visit_mc")
 DEFAULT_METHOD = "first_visit_mc"
 BEGIN = len(W.ACTIONS)
@@ -54,9 +55,15 @@ ACCOUNT_MAP = {
     "host_payable": "OPERATING_HOST_PAYABLE",
 }
 REWARD = {
-    "operating": "whole-company-world-2 action reward",
-    "strategic": "monthly consolidated cash change / opening cash; -0.25 per new failed covenant",
-    "terminal": "+1 for reconciled solvent completion; -1 otherwise",
+    "operating": "whole-company-world-3 action reward",
+    "strategic": (
+        "monthly consolidated cash change / opening cash; -0.25 per new failed covenant; "
+        "-0.35 for selecting a proposal exceeding known legal-book headroom"
+    ),
+    "completion_under_constraint": "+2.0 only when all periods close solvent and reconciled",
+    "terminal_failure": (
+        "-1.0 plus non-positive failure cap so failed episodes never yield positive reward"
+    ),
     "classification": "EVALUATION_RULE_NOT_COMPANY_POLICY",
 }
 
@@ -108,9 +115,19 @@ def _body(state):
 
 
 class Episode:
-    def __init__(self, state, scenario_key="PUBLIC-UNIFIED", periods=3, seed=0, split="train"):
+    def __init__(
+        self,
+        state,
+        scenario_key="PUBLIC-UNIFIED",
+        periods=3,
+        seed=0,
+        split="train",
+        *,
+        mask_insolvent_proposals=False,
+    ):
         self.body = _body(state)
         self.scenario, self.candidates, binding = R.source(self.body, scenario_key, periods)
+        self.mask_insolvent_proposals = bool(mask_insolvent_proposals)
         integration = self.body.get("integration", {})
         mapping = integration.get("operating_lines", {})
         if integration.get("units") != UNITS or integration.get("timing") != TIMING:
@@ -163,11 +180,22 @@ class Episode:
         self.selected, self.pending, self.imported = [], [], 0
         self.steps, self.transfers, self.imports = [], [], []
         self.transitions, self.extra_costs = [], []
+        self.evidence_stream = []
         self.terminated, self.failure, self.invalid = False, None, 0
+        self.budget_exhausted = False
+        self.operating_budget_exhausted = False
+        self.exhausted_books = []
         self.total_reward = 0.0
+        self.economic_return = 0.0
         self.scale = max(abs(float(E.consolidated_cash(self.st))), 1.0)
         self.head = E.digest(
-            {"version": VERSION, "binding": self.binding, "seed": seed, "split": split}
+            {
+                "version": VERSION,
+                "binding": self.binding,
+                "seed": seed,
+                "split": split,
+                "mask_insolvent_proposals": self.mask_insolvent_proposals,
+            }
         )
         # Operating books are a subledger. Opening cash is copied once from the
         # controlling strategic ledger; the offset is a disclosed control balance.
@@ -186,24 +214,153 @@ class Episode:
             raise ScenarioError("Strategic cash must have exact cent precision")
         return int(amount)
 
+    def _horizon_end_month(self):
+        return L.next_month(L.month_key(self.scenario.start), self.periods)
+
+    def _known_future_obligations_cents(self, known: date):
+        """Committed legal-book cash obligations visible as of ``known`` (no future leakage)."""
+        obligations = self.operating._known_obligations_by_book()
+        horizon_end_key = self._horizon_end_month()
+        horizon_end_date = L.month_end(horizon_end_key)
+        for item in self.st.scheduled:
+            rec = item.get("recorded_at")
+            if rec is not None and rec > known:
+                continue
+            if item["date"] > horizon_end_date:
+                continue
+            book = item["entity"]
+            if book not in obligations:
+                continue
+            for line in item["lines"]:
+                if line.account == "CASH" and line.credit > 0:
+                    obligations[book] += int(line.credit * 100)
+        for proj in self.st.projects.values():
+            book = proj["entity"]
+            if book not in obligations:
+                continue
+            for phase in proj["phases"]:
+                if phase["status"] not in ("COMMITTED", "IN_PROGRESS"):
+                    continue
+                remaining = max(Decimal(0), Decimal(phase["budget"]) - Decimal(phase["incurred"]))
+                if remaining <= 0:
+                    continue
+                # Include committed schedule items payable within the episode horizon.
+                lag = int(phase.get("payment_lag_months", 0))
+                due_in_horizon = Decimal(0)
+                for mkey, amt in phase.get("schedule", {}).items():
+                    pay_month = L.next_month(mkey, lag)
+                    if pay_month <= horizon_end_key:
+                        due_in_horizon += Decimal(str(amt))
+                obligations[book] += int(min(remaining, due_in_horizon) * 100)
+        for ins in self.st.instruments.values():
+            book = ins["borrower"]
+            if book not in obligations:
+                continue
+            for pay_date, amt in ins["schedule"]:
+                if known <= pay_date <= horizon_end_date and amt > 0:
+                    obligations[book] += int(amt * 100)
+        # Include already-selected proposals still pending in this month's decision phase.
+        for idx in self.pending:
+            for book, amt in self._proposal_cash_outflow_cents(self.candidates[idx]).items():
+                if book in obligations:
+                    obligations[book] += amt
+        return obligations
+
+    def _proposal_cash_outflow_cents(self, event):
+        """Disclosed legal-book cash outflows from a currently released proposal's payload."""
+        outflows: dict[str, int] = {}
+        payload = event.payload or {}
+        horizon_end_key = self._horizon_end_month()
+        if event.kind == "A5_CAPITAL_PROJECT":
+            entity = payload.get("entity_id")
+            if entity in W.BOOKS:
+                total = Decimal(0)
+                for phase in payload.get("phases", []):
+                    lag = int(phase.get("payment_lag_months", 0))
+                    schedule = phase.get("schedule", {})
+                    if schedule:
+                        for mkey, amt in schedule.items():
+                            if L.next_month(mkey, lag) <= horizon_end_key:
+                                total += Decimal(str(amt))
+                    else:
+                        total += Decimal(str(phase.get("budget", "0")))
+                if total > 0:
+                    outflows[entity] = int(total * 100)
+        elif event.kind == "A6_FINANCING":
+            subkind = payload.get("kind")
+            if subkind in {"PREPAYMENT", "DIVIDEND", "REPURCHASE"}:
+                amount = Decimal(str(payload.get("amount", "0")))
+                entity = payload.get("entity_id")
+                if not entity and payload.get("instrument_id") in self.st.instruments:
+                    entity = self.st.instruments[payload["instrument_id"]]["borrower"]
+                if entity in W.BOOKS and amount > 0:
+                    outflows[entity] = int(amount * 100)
+        return outflows
+
+    def _emit_evidence(self, control_id, artifact_type, payload):
+        entry = {
+            "artifact_id": f"UN-{len(self.evidence_stream) + 1:04d}-{control_id}",
+            "control_id": control_id,
+            "artifact_type": artifact_type,
+            "month": self.month,
+            "step": len(self.steps),
+            "available_at": len(self.steps),
+            "payload": copy.deepcopy(payload),
+        }
+        entry["content_hash"] = E.digest(entry["payload"])
+        self.evidence_stream.append(entry)
+
     def available(self):
         if self.terminated:
             return []
         if self.phase == "operations":
             return self.operating.observation()["legal_actions"]
         key = L.next_month(L.month_key(self.scenario.start), self.month + 1)
-        return [BEGIN] + [
-            BEGIN + 1 + i
-            for i, e in enumerate(self.candidates)
-            if i not in self.selected and L.month_key(e.effective_at) == key
-        ]
+        known = date.fromisoformat(key + "-01")
+        headroom = None
+        if self.mask_insolvent_proposals:
+            obligations = self._known_future_obligations_cents(known)
+            headroom = {b: self.operating.books[b]["cash"] - obligations[b] for b in W.BOOKS}
+        options = [BEGIN]
+        for i, e in enumerate(self.candidates):
+            if i in self.selected or L.month_key(e.effective_at) != key:
+                continue
+            if headroom is not None:
+                outflows = self._proposal_cash_outflow_cents(e)
+                if any(headroom[b] - amt < 0 for b, amt in outflows.items()):
+                    continue
+            options.append(BEGIN + 1 + i)
+        return options
 
     def observation(self):
         op = self.operating.observation()
         key = L.next_month(L.month_key(self.scenario.start), self.month + 1)
         known = date.fromisoformat(key + "-01")
         closed = max(L.month_key(self.scenario.start), E.latest_closed(self.st, known))
+        cash_available = {b: self.operating.books[b]["cash"] for b in W.BOOKS}
+        known_obligations = self._known_future_obligations_cents(known)
+        cash_headroom = {b: cash_available[b] - known_obligations[b] for b in W.BOOKS}
+        cash_sufficient = {b: cash_headroom[b] >= 0 for b in W.BOOKS}
         options = self.available()
+        proposals = []
+        for i, e in enumerate(self.candidates):
+            if BEGIN + 1 + i not in options:
+                continue
+            outflows = self._proposal_cash_outflow_cents(e)
+            would_exhaust = any(cash_headroom[b] - amt < 0 for b, amt in outflows.items())
+            proposals.append(
+                {
+                    "action": BEGIN + 1 + i,
+                    "event_id": e.event_id,
+                    "kind": e.kind,
+                    "effective_at": e.effective_at.isoformat(),
+                    "rationale": e.rationale,
+                    "required_cash_by_book_cents": outflows,
+                    "would_exhaust_legal_book": would_exhaust,
+                }
+            )
+        all_sufficient = all(cash_sufficient.values())
+        any_affordable_proposal = [int(not p["would_exhaust_legal_book"]) for p in proposals]
         return {
             "version": VERSION,
             "phase": self.phase,
@@ -212,27 +369,36 @@ class Episode:
             "balances": R.plain(E.consolidated(self.st, through=closed, known=known)),
             "latest_closed_month": closed,
             "known_at": known.isoformat(),
-            "cash_available_cents": {b: self.operating.books[b]["cash"] for b in W.BOOKS},
-            "proposals": [
-                {
-                    "action": BEGIN + 1 + i,
-                    "event_id": e.event_id,
-                    "kind": e.kind,
-                    "effective_at": e.effective_at.isoformat(),
-                    "rationale": e.rationale,
-                }
-                for i, e in enumerate(self.candidates)
-                if BEGIN + 1 + i in options
-            ],
+            "cash_available_cents": cash_available,
+            "known_future_obligations_cents": known_obligations,
+            "cash_headroom_cents": cash_headroom,
+            "cash_sufficient_by_book": cash_sufficient,
+            "all_books_cash_sufficient": all_sufficient,
+            "proposals": proposals,
             "available_actions": options,
             "terminated": self.terminated,
-            "features": [self.month, self.phase, operating_key(op), *self.selected],
+            "emitted_evidence_count": len(self.evidence_stream)
+            + len(self.operating.emitted_evidence),
+            "features": (
+                [
+                    self.month,
+                    self.phase,
+                    operating_key(op),
+                    int(all_sufficient),
+                    *any_affordable_proposal,
+                    *self.selected,
+                ]
+                if self.phase == "decisions"
+                else [self.month, self.phase, operating_key(op), *self.selected]
+            ),
         }
 
     def _sync_cash(self):
         for book in W.BOOKS:
             cash = self._cash(book)
             if cash < 0:
+                if book not in self.exhausted_books:
+                    self.exhausted_books.append(book)
                 raise ScenarioError(f"Strategic obligations exhausted {book} cash")
             delta = cash - self.operating.books[book]["cash"]
             if not delta:
@@ -274,6 +440,15 @@ class Episode:
             E.apply_event(self.st, event, self.snapshots)
         self._sync_cash()
         self.transitions.extend(T.apply_transitions(self.operating, self.st, self.mapping, key))
+        self._emit_evidence(
+            "CC8-CHANGE-001",
+            "strategic_decision_boundary",
+            {
+                "month": key,
+                "applied_events": [e.event_id for _, e in events],
+                "board_records": len(self.st.board),
+            },
+        )
         self.pending = []
         self.phase = "operations"
 
@@ -305,7 +480,8 @@ class Episode:
                 **extra,
             )
         self.imported = len(self.operating.journals)
-        self.imports.append({"month": key, "rows": len(rows), "sha256": E.digest(rows)})
+        import_record = {"month": key, "rows": len(rows), "sha256": E.digest(rows)}
+        self.imports.append(import_record)
         # Authored events were applied once before the operating batch. Only the
         # mapped native plan flows are omitted; debt/projects/other lines keep
         # their original source engine rules and schedules.
@@ -316,6 +492,16 @@ class Episode:
         self.snapshots[key] = copy.deepcopy(self.st)
         self.month += 1
         self._sync_cash()
+        self._emit_evidence(
+            "PI-RECON-001",
+            "unified_monthly_reconciliation",
+            {
+                "month": key,
+                "import_sha256": import_record["sha256"],
+                "reconciled": self.reconciliation(),
+                "cash_by_book_cents": {b: self.operating.books[b]["cash"] for b in W.BOOKS},
+            },
+        )
         self.phase = "decisions"
         self.terminated = self.month == self.periods
 
@@ -324,7 +510,10 @@ class Episode:
             raise ScenarioError("Unified episode terminated")
         before_cash = E.consolidated_cash(self.st)
         before_covenants = sum(not x["pass"] for x in self.st.covenant_tests)
+        before_obs = self.observation()
         reward = 0.0
+        operating_delta = 0.0
+        headroom_penalty = 0.0
         if type(action) is not int or action not in self.available():
             self.invalid += 1
             reward = -0.15
@@ -335,15 +524,24 @@ class Episode:
                         self._begin()
                     else:
                         i = action - BEGIN - 1
+                        proposal_info = next(
+                            (p for p in before_obs["proposals"] if p["action"] == action), None
+                        )
+                        if proposal_info and proposal_info["would_exhaust_legal_book"]:
+                            headroom_penalty = -0.35
                         self.selected.append(i)
                         self.pending.append(i)
                 else:
                     closed = len(self.operating.closes)
+                    before_op_econ = self.operating.economic_return
                     result = self.operating.step(action)
                     reward = result["reward"]
+                    operating_delta = self.operating.economic_return - before_op_econ
                     if len(self.operating.closes) > closed:
                         self._close()
                     elif self.operating.terminated:
+                        self.operating_budget_exhausted = True
+                        self.budget_exhausted = True
                         self.failure, self.terminated = (
                             "Operating month exhausted its action budget",
                             True,
@@ -353,12 +551,30 @@ class Episode:
         # Cash may post at the decision boundary or before a close fails.
         # Each actual ledger delta is counted once; step deltas sum to the
         # declared monthly cash change without dropping immediate financing.
-        reward += float(E.consolidated_cash(self.st) - before_cash) / self.scale
-        reward -= 0.25 * (sum(not x["pass"] for x in self.st.covenant_tests) - before_covenants)
-        if len(self.steps) >= self.periods * (W.HORIZON + 1) + len(self.candidates) + 12:
+        cash_delta = float(E.consolidated_cash(self.st) - before_cash) / self.scale
+        covenant_penalty = -0.25 * (
+            sum(not x["pass"] for x in self.st.covenant_tests) - before_covenants
+        )
+        reward += cash_delta + covenant_penalty + headroom_penalty
+        self.economic_return += operating_delta + cash_delta + covenant_penalty
+        if not self.terminated and (
+            len(self.steps) >= self.periods * (W.HORIZON + 1) + len(self.candidates) + 12
+        ):
+            self.budget_exhausted = True
             self.failure, self.terminated = "Unified action budget exhausted", True
         if self.terminated:
-            reward += 1.0 if self.grade()["success"] else -1.0
+            grade = self.grade()
+            if grade["success"]:
+                reward += 2.0
+            else:
+                reward -= 1.0
+                _, adj = cap_failed_reward(
+                    self.total_reward + reward,
+                    milestones_completed=grade["milestones_completed"],
+                    milestones_total=grade["milestones_total"],
+                    budget_exhausted=self.budget_exhausted,
+                )
+                reward += adj
         self.total_reward += reward
         obs = self.observation()
         row = {
@@ -366,6 +582,7 @@ class Episode:
             "reward": reward,
             "observation_sha256": E.digest(obs),
             "strategic_state_sha256": E.digest(E.state_view(self.st)),
+            "evidence_stream_sha256": E.digest([e["content_hash"] for e in self.evidence_stream]),
             "previous": self.head,
         }
         self.head = E.digest(row)
@@ -399,8 +616,8 @@ class Episode:
         reconciled = all(self._cash(b) == self.operating.books[b]["cash"] for b in W.BOOKS)
         subledger = self.reconciliation()
         failed = sum(not c["pass"] for c in self.st.covenant_tests)
-        return {
-            "success": self.terminated
+        success = (
+            self.terminated
             and self.month == self.periods
             and not self.failure
             and operating["success"]
@@ -408,16 +625,53 @@ class Episode:
             and reconciled
             and all(subledger.values())
             and not failed
-            and not self.invalid,
+            and not self.invalid
+        )
+        failure_codes: list[FailureCode] = []
+        if not success:
+            if self.exhausted_books or (
+                self.failure and "exhausted" in self.failure and "cash" in self.failure
+            ):
+                failure_codes.append(FailureCode.LEGAL_BOOK_CASH_EXHAUSTED)
+            if self.operating_budget_exhausted:
+                failure_codes.append(FailureCode.OPERATING_BUDGET_EXHAUSTED)
+            if self.budget_exhausted:
+                failure_codes.append(FailureCode.ACTION_BUDGET_EXHAUSTED)
+            if failed:
+                failure_codes.append(FailureCode.COVENANT_FAILURE)
+            if strategic or not all(operating["invariants"].values()):
+                failure_codes.append(FailureCode.INVARIANT_VIOLATION)
+            if not reconciled or not all(subledger.values()):
+                failure_codes.append(FailureCode.SUBLEDGER_MISMATCH)
+            if self.invalid:
+                failure_codes.append(FailureCode.INVALID_ACTION)
+            if self.month < self.periods:
+                failure_codes.append(FailureCode.MISSING_MILESTONE)
+            for code in operating.get("failure_codes", []):
+                failure_codes.append(FailureCode(code))
+        completion_bonus = 2.0 if (self.terminated and success) else 0.0
+        summary = build_grade_summary(
+            success=success,
+            failure_codes=failure_codes,
+            milestones_completed=self.month,
+            milestones_total=self.periods,
+            budget_exhausted=self.budget_exhausted,
+            completion_under_constraint=completion_bonus,
+            economic_return=self.economic_return,
+        )
+        return {
+            "success": success,
             "operating": operating,
             "strategic_invariant_failures": strategic,
             "cash_reconciled": reconciled,
             "subledger_reconciled": subledger,
             "cash": float(E.consolidated_cash(self.st)),
+            "exhausted_books": list(self.exhausted_books),
             "failed_covenants": failed,
             "invalid_actions": self.invalid,
             "periods_closed": self.month,
             "failure": self.failure,
+            **summary,
         }
 
     def export(self):
@@ -427,6 +681,7 @@ class Episode:
                 "binding": self.binding,
                 "seed": self.seed,
                 "split": self.split,
+                "mask_insolvent_proposals": self.mask_insolvent_proposals,
                 "steps": self.steps,
                 "grade": self.grade(),
                 "head": self.head,
@@ -436,6 +691,7 @@ class Episode:
                 "control_transfers": self.transfers,
                 "line_transitions": self.transitions,
                 "additional_costs": self.extra_costs,
+                "evidence_stream": self.evidence_stream,
                 "return": self.total_reward,
                 "classification": "SCENARIO_NOT_COMPANY_CANON",
             }
@@ -449,6 +705,7 @@ def replay(state, record):
         record["binding"]["periods"],
         record["seed"],
         record["split"],
+        mask_insolvent_proposals=record.get("mask_insolvent_proposals", False),
     )
     if world.binding != record["binding"]:
         raise ScenarioError("Unified replay binding changed")

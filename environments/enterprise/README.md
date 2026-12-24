@@ -1,10 +1,13 @@
 # SABLE HARBOR agent environments
 
 Train and evaluate agents in a source-grounded synthetic enterprise simulator.
-Agents work with dated evidence, role limits and shared books. **Release 0.3.1**
-includes source-linked operating controls, independent journal checks, exact
-replay, Gymnasium and HTTP interfaces, resumable training and public baselines.
-You can run it locally without a model provider or GPU.
+Agents work with dated evidence, role limits and shared books. **Release 0.4.0**
+adds the complete **TPA / SOC 1 & SOC 2 Agent Evaluation Suite** (`tpa-suite-1`,
+`sable-tpa`, `/v4/` HTTP API, and `TPAExaminationEnv`) along with operational
+reliability upgrades (machine-readable failure codes, first-class legal-book
+cash sufficiency visibility, completion-under-constraint rewards, and continuous
+evidence emission) while preserving legacy v1/v2 replay. You can run it locally
+without a model provider or GPU.
 
 Looking for the company records instead? [Explore the archive](../../docs/wiki/Home.md).
 
@@ -68,8 +71,9 @@ are separate identities.
 | Interface and semantic version | Observation and actions | What the mask guarantees |
 |---|---|---|
 | `CompanyWorkflowEnv`, `company-world-1` | 25 bounded integer `MultiDiscrete` features; 13 discrete actions. Exact order, roles and amounts: [CompanyWorkflow-v1 contract](CONTRACT.md#observations-and-knowledge). | Role and termination only; prerequisites can still fail. Mask is in `info['action_mask']`. |
-| `WholeCompanyEnv`, `whole-company-world-2` | `int64` Box of released operating features; 37 discrete actions. [Transactional card](benchmarks/transactional-integrity.md#observation-action-and-replay-contract) describes the groups and links the exact feature/action ordering. | Released precondition feasibility; neither completion nor optimality. Mask is in `info['action_mask']`. |
-| `UnifiedCompanyEnv`, `unified-company-world-1` | Dict of operating features, phase, month, strategic balances, cash by legal book and mask; 102 discrete slots, including 64 fixed proposal slots. [Liquidity card](benchmarks/liquidity-delayed-obligation.md#observation-action-and-replay-contract) and [encoder](src/sable_harbor_env/strategic/unified_gym.py) define order and units. | Released actions in the current phase; neither future affordability nor good investment choices. |
+| `WholeCompanyEnv`, `whole-company-world-3` | `int64` Box of released operating features including legal-book cash headroom/sufficiency; 37 discrete actions. Legacy `whole-company-world-1` and `whole-company-world-2` replay remain supported. | Released precondition feasibility; neither completion nor optimality. Mask is in `info['action_mask']`. |
+| `UnifiedCompanyEnv`, `unified-company-world-2` | Dict of operating features, phase, month, strategic balances, per-book cash, known future obligations, cash headroom, sufficiency flags, and mask; 102 discrete slots. Optional `mask_insolvent_proposals=True`. | Released actions in the current phase; explicit legal-book cash failure codes and non-positive failure bounds. |
+| `TPAExaminationEnv`, `tpa-suite-1` | Dict of operating summary, evidence catalog, workpaper state, period, remaining budget, report progress, and mask; discrete auditor/dual actions (`sable-tpa`, `/v4/`). | Observable audit workflow ordering only; never exposes hidden ground-truth deficiencies. |
 
 Native observations retain richer dated records and exact amounts. The company
 and operating Gym adapters compress them into feature vectors; unified Gym uses
@@ -111,6 +115,31 @@ reports 93.3–100% standard and 96.7–100% stress completion across three trai
 seeds, with all failures retained. The reference policy still earns higher returns.
 The new checkpoint format records its learning method; older policies keep their
 original release binding.
+
+## TPA / SOC 1 & SOC 2 evaluation suite
+
+The `sable_harbor_env.tpa` package evaluates auditor agents (and dual-mode
+operating + monitoring agents) on multi-month synthetic examinations mapped from
+Sable Harbor's CCF (`SH-IAM-007`, `SH-CFG-002`, `SH-BCM-003`, `PI-RECON-001`,
+`PI-REVENUE-001`, `CC6-ACCESS-001`, `CC8-CHANGE-001`, `SH-DAT-001`, `SH-DAT-002`)
+to AICPA Trust Services Criteria (Security `CC1`–`CC9`, Availability `A1`,
+Processing Integrity `PI1`, Confidentiality `C1`, Privacy `P1`–`P8`) and SOC 1
+ICFR control objectives.
+
+- [Processing Integrity card](benchmarks/tpa-processing-integrity.md)
+- [Access Review card](benchmarks/tpa-access-review.md)
+- [Config & Restore card](benchmarks/tpa-config-and-restore.md)
+- [Multi-Criterion card](benchmarks/tpa-multi-criterion.md)
+
+```bash
+sable-tpa catalog
+sable-tpa run --suite multi_criterion --variant MESSY --seed 5000 --periods 3 --output /tmp/tpa.json
+sable-tpa replay /tmp/tpa.json
+sable-tpa report /tmp/tpa.json --output /tmp/tpa-report.json
+python environments/enterprise/examples/tpa_benchmark.py \
+  --freeze-from environments/enterprise/results/tpa-protocol-v1-freeze.json \
+  --output /tmp/tpa-benchmark-v1.json
+```
 
 ## Learn the system in order
 

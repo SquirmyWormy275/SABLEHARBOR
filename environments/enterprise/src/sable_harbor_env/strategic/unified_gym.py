@@ -42,6 +42,17 @@ def encode(observation):
         "cash_available_cents": np.asarray(
             [observation["cash_available_cents"][book] for book in U.W.BOOKS], dtype=np.float64
         ),
+        "known_future_obligations_cents": np.asarray(
+            [observation["known_future_obligations_cents"][book] for book in U.W.BOOKS],
+            dtype=np.float64,
+        ),
+        "cash_headroom_cents": np.asarray(
+            [observation["cash_headroom_cents"][book] for book in U.W.BOOKS], dtype=np.float64
+        ),
+        "cash_sufficient_by_book": np.asarray(
+            [int(observation["cash_sufficient_by_book"][book]) for book in U.W.BOOKS],
+            dtype=np.int8,
+        ),
         "action_mask": mask,
     }
 
@@ -56,14 +67,23 @@ class UnifiedCompanyEnv(gym.Env):
         scenario_key="PUBLIC-UNIFIED",
         periods=3,
         split="train",
+        mask_insolvent_proposals=False,
         render_mode=None,
     ):
         self.state = U._body(state) if state is not None else U.unified_example()
         self.scenario_key, self.periods, self.split = scenario_key, periods, split
+        self.mask_insolvent_proposals = bool(mask_insolvent_proposals)
         self.render_mode = render_mode
         if render_mode not in (None, "ansi"):
             raise ValueError("supported render mode is ansi")
-        probe = U.Episode(self.state, scenario_key, periods, 0, split).observation()
+        probe = U.Episode(
+            self.state,
+            scenario_key,
+            periods,
+            0,
+            split,
+            mask_insolvent_proposals=self.mask_insolvent_proposals,
+        ).observation()
         self.action_space = spaces.Discrete(ACTION_COUNT)
         bound = np.finfo(np.float64).max
         self.observation_space = spaces.Dict(
@@ -82,6 +102,13 @@ class UnifiedCompanyEnv(gym.Env):
                 "cash_available_cents": spaces.Box(
                     -bound, bound, shape=(len(U.W.BOOKS),), dtype=np.float64
                 ),
+                "known_future_obligations_cents": spaces.Box(
+                    -bound, bound, shape=(len(U.W.BOOKS),), dtype=np.float64
+                ),
+                "cash_headroom_cents": spaces.Box(
+                    -bound, bound, shape=(len(U.W.BOOKS),), dtype=np.float64
+                ),
+                "cash_sufficient_by_book": spaces.MultiBinary(len(U.W.BOOKS)),
                 "action_mask": spaces.MultiBinary(ACTION_COUNT),
             }
         )
@@ -93,7 +120,12 @@ class UnifiedCompanyEnv(gym.Env):
             raise ValueError("scenario configuration is fixed at construction")
         chosen = seed if seed is not None else int(self.np_random.integers(0, 2**31))
         self.world = U.Episode(
-            copy.deepcopy(self.state), self.scenario_key, self.periods, chosen, self.split
+            copy.deepcopy(self.state),
+            self.scenario_key,
+            self.periods,
+            chosen,
+            self.split,
+            mask_insolvent_proposals=self.mask_insolvent_proposals,
         )
         observation = encode(self.world.observation())
         return observation, {"action_mask": observation["action_mask"].copy()}

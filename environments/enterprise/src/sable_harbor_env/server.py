@@ -356,4 +356,7 @@ def create_app(state: Path, manager_token: str, *, max_episodes: int = 5000) -> 
     from .whole_company_server import install_whole_company_api
 
     install_whole_company_api(app, connect, manager, bearer, max_episodes)
+    from .tpa_server import install_tpa_api
+
+    install_tpa_api(app, connect, manager, bearer, max_episodes)
     return app

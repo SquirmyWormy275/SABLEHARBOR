@@ -1,0 +1,112 @@
+{
+  "classification": "PUBLIC_SYNTHETIC_EVALUATION_PROTOCOL_NOT_COMPANY_CANON",
+  "default_messy_params": {
+    "access_review": {
+      "CC6-ACCESS-001": {
+        "unapproved_provisioning": 1,
+        "untimely_deprovisioning": 1
+      },
+      "SH-IAM-007": {
+        "missing_reviews": 2,
+        "unremediated_exceptions": 1
+      }
+    },
+    "config_and_restore": {
+      "CC8-CHANGE-001": {
+        "failed_test_deployed": 1,
+        "missing_peer_review": 1
+      },
+      "SH-BCM-003": {
+        "app_usability_failures": 1,
+        "unrestorable_backups": 1
+      },
+      "SH-CFG-002": {
+        "drifted_systems": 2
+      }
+    },
+    "multi_criterion": {
+      "CC8-CHANGE-001": {
+        "failed_test_deployed": 0,
+        "missing_peer_review": 1
+      },
+      "PI-RECON-001": {
+        "post_cutoff_journals": 1,
+        "unapproved_manual_jes": 0
+      },
+      "PI-REVENUE-001": {
+        "misstated_contracts": 1
+      },
+      "SH-BCM-003": {
+        "app_usability_failures": 1,
+        "unrestorable_backups": 0
+      },
+      "SH-CFG-002": {
+        "drifted_systems": 2
+      },
+      "SH-IAM-007": {
+        "missing_reviews": 2,
+        "unremediated_exceptions": 1
+      }
+    },
+    "processing_integrity": {
+      "PI-RECON-001": {
+        "post_cutoff_journals": 1,
+        "unapproved_manual_jes": 1
+      },
+      "PI-REVENUE-001": {
+        "misstated_contracts": 1
+      }
+    }
+  },
+  "episodes": 10,
+  "periods": 3,
+  "policies": [
+    "reference",
+    "masked_random"
+  ],
+  "protocol_schema": "SH-TPA-PROTOCOL-FREEZE-V1",
+  "sha256": "7a1e5da082d2fca922bd660793f09c410f2a58a7840e93a65c31338e31e1794f",
+  "source_sha256": {
+    "controls.py": "4cf492c7be12bd5881b26175ec0f1d2bbac581a1e767ff1d620974f2e43098a9",
+    "evidence.py": "a4813b68b644e66619ad5ba2cf0611371cdbdf297d9ed33aaabc71c509758da8",
+    "grading.py": "5e2be4dfb1640f222a19465c3503c32f348a849668e8cabb33084bf5897d7240",
+    "gym_env.py": "c656544fd328784a3cefb84d7e56f8de5cd5a42eedf55878928f8f960b2dfd3d",
+    "injection.py": "18aea1f0dc800f59e135f2297376a5da307ddee2c8cc87d9f23e3fa8a7b9598c",
+    "multiagent.py": "7c566405ee36d3e4aa18e4ab5fb9b4b8f1bbbfacdf3a8d0444db589e643994fd",
+    "procedures.py": "9fe1d06692413e5570f87a53f887352b1760cf9ea6476fba99aa103401439a71",
+    "report.py": "2455b9a9e00748eda6547a0d41543a07f9b7694120e225dbf5acf03065d6c766",
+    "scenarios.py": "347931bb8c7e36db205d937ecbf43edaef9b6c85f170c77fa91868f43c50be46"
+  },
+  "start_seed": 5000,
+  "suites": {
+    "access_review": [
+      "SH-IAM-007",
+      "CC6-ACCESS-001"
+    ],
+    "config_and_restore": [
+      "SH-CFG-002",
+      "SH-BCM-003",
+      "CC8-CHANGE-001"
+    ],
+    "multi_criterion": [
+      "SH-IAM-007",
+      "SH-CFG-002",
+      "SH-BCM-003",
+      "PI-RECON-001",
+      "PI-REVENUE-001",
+      "CC6-ACCESS-001",
+      "CC8-CHANGE-001",
+      "SH-DAT-001",
+      "SH-DAT-002"
+    ],
+    "processing_integrity": [
+      "PI-RECON-001",
+      "PI-REVENUE-001"
+    ]
+  },
+  "variants": [
+    "CLEAN",
+    "MESSY"
+  ],
+  "version": "tpa-suite-1"
+}

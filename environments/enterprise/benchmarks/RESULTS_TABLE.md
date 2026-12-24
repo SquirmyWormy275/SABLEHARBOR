@@ -34,6 +34,17 @@ Always-wait: 0 invalid commands, 0/30 completion.
 
 Evidence-completeness and batch replay-match rates: not reported in retained JSON.
 
+## TPA / SOC Evaluation Suite (`tpa-suite-1`, 3 months, seeds 5000–5009, v0.4.0)
+
+| Suite | Variant | Reference success / F1 / return | Masked random success / F1 / return | Replay verified |
+|---|---|---:|---:|---:|
+| [Processing Integrity](tpa-processing-integrity.md) | CLEAN / MESSY | 100% / 1.00 / 10.08–10.20 | 0% / 0.30–0.18 / -1.91 to -1.74 | 100% |
+| [Access Review](tpa-access-review.md) | CLEAN / MESSY | 100% / 1.00 / 10.08–10.20 | 0% / 0.60–0.11 / -1.17 to -2.27 | 100% |
+| [Config & Restore](tpa-config-and-restore.md) | CLEAN / MESSY | 100% / 1.00 / 10.35–10.53 | 0% / 0.70–0.10 / -0.94 to -1.63 | 100% |
+| [Multi-Criterion](tpa-multi-criterion.md) | CLEAN / MESSY | 100% / 1.00 / 11.97–12.33 | 0% / 0.30–0.05 / -1.76 to -2.00 | 100% |
+
+All 160 episodes report 0 invalid commands under masks and 100% full-trace replay match. Failed/budget-exhausted episodes never yield positive reward.
+
 ## Reproduce (one command each)
 
 From the repository root in a Python 3.11+ virtual environment, run
@@ -49,8 +60,13 @@ python environments/enterprise/examples/unified_policy_benchmark.py \
   --mode final --freeze-from environments/enterprise/results/unified-policy-v2-freeze.json \
   --methods online_q first_visit_mc --baseline-method online_q \
   --episodes 200 --checkpoint-dir /tmp/liq-checkpoints --output /tmp/liq.json
+
+# TPA / SOC evaluation suite
+python environments/enterprise/examples/tpa_benchmark.py \
+  --freeze-from environments/enterprise/results/tpa-protocol-v1-freeze.json \
+  --output /tmp/tpa-benchmark-v1.json
 ```
 
-Retained files: [whole-company-v2.json](../results/whole-company-v2.json), [unified-policy-v2.json](../results/unified-policy-v2.json).
+Retained files: [whole-company-v2.json](../results/whole-company-v2.json), [unified-policy-v2.json](../results/unified-policy-v2.json), [tpa-benchmark-v1.json](../results/tpa-benchmark-v1.json).
 
 Small public synthetic populations. Not a live ERP. Not real-company transfer. Not an overall score.
