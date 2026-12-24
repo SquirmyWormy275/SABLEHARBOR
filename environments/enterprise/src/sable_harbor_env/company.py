@@ -11,6 +11,7 @@ import random
 from datetime import date, timedelta
 
 from .engine import digest
+from .grading_contract import FailureCode, build_grade_summary, cap_failed_reward
 
 COMPANY_VERSION = "company-world-1"
 TASKS = {
@@ -162,10 +163,13 @@ class CompanyEpisode:
         }
         # Prepaid service cash is an asset subaccount; all balances are signed debit values.
         self.journals = []
+        self.emitted_evidence = []
         self.events = []
         self.terminated = False
         self.truncated = False
         self.total_reward = 0.0
+        self.economic_return = 0.0
+        self.budget_exhausted = False
         self.collection_due = None
         self.manifest = {
             "environment_id": "SableHarbor/CompanyWorkflow-v1",
@@ -254,6 +258,16 @@ class CompanyEpisode:
             "collection_due": self.collection_due,
             "period_end": self.spec["period_end"],
             "steps_remaining": self.spec["horizon"] - self.tick,
+            "audit_features": {
+                "evidence_count": len(docs),
+                "emitted_control_artifacts": len(self.emitted_evidence),
+                "journal_count": len(self.journals),
+                "latest_journal_hash": digest(self.journals[-1]) if self.journals else None,
+                "revenue_recognized": self.flags["recognized"],
+                "bank_reconciled": self.flags["reconciled"],
+                "period_closed": self.flags["closed"],
+                "cash_nonnegative": self.balances["cash"] >= 0,
+            },
             "features": features,
             "action_mask": [
                 int(not self.terminated and (role == "controller" or ROLES.get(op, role) == role))
@@ -286,6 +300,18 @@ class CompanyEpisode:
             }
         )
 
+    def _emit_evidence(self, control_id, artifact_type, payload):
+        entry = {
+            "artifact_id": f"CW-{len(self.emitted_evidence) + 1:04d}-{control_id}",
+            "control_id": control_id,
+            "artifact_type": artifact_type,
+            "tick": self.tick,
+            "available_at": self.tick,
+            "payload": copy.deepcopy(payload),
+        }
+        entry["content_hash"] = digest(entry["payload"])
+        self.emitted_evidence.append(entry)
+
     def _execute(self, op):
         f, s = self.flags, self.spec
         if op == "request_records":
@@ -301,6 +327,11 @@ class CompanyEpisode:
             )
             self.inventory += s["purchase_quantity"]
             f["received"] = True
+            self._emit_evidence(
+                "PI-RECON-001",
+                "goods_receipt_posting",
+                {"quantity": s["purchase_quantity"], "unit_cost": s["unit_cost"]},
+            )
         elif op in {"approve_bill", "hold_bill"}:
             self._require("order", "receipt", "invoice")
             if not f["received"] or f["bill_approved"] or f["bill_held"]:
@@ -317,6 +348,11 @@ class CompanyEpisode:
                 if match:
                     raise ValueError("matching bill has no supported hold")
                 f["bill_held"] = f["supplier_settled"] = True
+            self._emit_evidence(
+                "PI-RECON-001",
+                "three_way_match_disposition",
+                {"disposition": op, "matched": match},
+            )
         elif op == "pay_supplier":
             if not f["bill_approved"] or f["supplier_settled"]:
                 raise ValueError("no approved unpaid bill")
@@ -361,12 +397,27 @@ class CompanyEpisode:
             )
             self._post("deferred_revenue", "revenue", amount, "service")
             f["recognized"] = True
+            self._emit_evidence(
+                "PI-REVENUE-001",
+                "service_revenue_recognition",
+                {
+                    "prepayment": service["prepayment"],
+                    "earned_numerator": service["earned_numerator"],
+                    "earned_denominator": service["earned_denominator"],
+                    "recognized_amount": amount,
+                },
+            )
         elif op == "reconcile_bank":
             self._require("bank")
             if f["reconciled"]:
                 raise ValueError("bank fee already recorded")
             self._post("bank_expense", "cash", self.visible["bank"]["payload"]["fee"], "bank")
             f["reconciled"] = True
+            self._emit_evidence(
+                "PI-RECON-001",
+                "bank_reconciliation",
+                {"fee": self.visible["bank"]["payload"]["fee"], "cash": self.balances["cash"]},
+            )
         elif op == "close_period":
             if self.tick < s["period_end"] or not f["reconciled"]:
                 raise ValueError("period is not ready to close")
@@ -379,6 +430,11 @@ class CompanyEpisode:
             if not all(self.invariants().values()):
                 raise ValueError("ledger invariant failure")
             f["closed"] = True
+            self._emit_evidence(
+                "PI-RECON-001",
+                "period_close_package",
+                {"journal_count": len(self.journals), "balances": dict(self.balances)},
+            )
         elif op == "finish":
             self.terminated = True
         elif op != "wait":
@@ -453,12 +509,39 @@ class CompanyEpisode:
             )
         if "reconciled" in TASKS[self.spec["task"]]:
             checks["bank_fee"] = self.balances["bank_expense"] == self.spec["bank_fee"]
+        task_goals = {k: goals[k] for k in TASKS[self.spec["task"]]}
+        milestones_completed = sum(task_goals.values())
+        milestones_total = len(task_goals)
+        success = all(task_goals.values()) and all(checks.values())
+        failure_codes: list[FailureCode] = []
+        if not success:
+            if self.budget_exhausted:
+                failure_codes.append(FailureCode.ACTION_BUDGET_EXHAUSTED)
+            if self.balances["cash"] < 0:
+                failure_codes.append(FailureCode.LEGAL_BOOK_CASH_EXHAUSTED)
+            if not all(checks.values()):
+                failure_codes.append(FailureCode.INVARIANT_VIOLATION)
+            if not all(task_goals.values()):
+                failure_codes.append(FailureCode.MISSING_MILESTONE)
+            if self.terminated and not self.budget_exhausted:
+                failure_codes.append(FailureCode.PREMATURE_FINISH)
+        completion_bonus = 2.0 if (self.terminated and success) else 0.0
+        summary = build_grade_summary(
+            success=success,
+            failure_codes=failure_codes,
+            milestones_completed=milestones_completed,
+            milestones_total=milestones_total,
+            budget_exhausted=self.budget_exhausted,
+            completion_under_constraint=completion_bonus,
+            economic_return=self.economic_return,
+        )
         return {
-            "success": all(goals[k] for k in TASKS[self.spec["task"]]) and all(checks.values()),
-            "goals": {k: goals[k] for k in TASKS[self.spec["task"]]},
+            "success": success,
+            "goals": task_goals,
             "invariants": checks,
             "elapsed_steps": self.tick,
             "invalid_actions": sum(e["result"]["info"]["invalid_action"] for e in self.events),
+            **summary,
         }
 
     def step(self, action, role="controller"):
@@ -476,6 +559,7 @@ class CompanyEpisode:
                 self.balances,
                 self.inventory,
                 self.journals,
+                self.emitted_evidence,
                 self.collection_due,
                 self.requested_at,
             )
@@ -490,20 +574,34 @@ class CompanyEpisode:
                 self.balances,
                 self.inventory,
                 self.journals,
+                self.emitted_evidence,
                 self.collection_due,
                 self.requested_at,
             ) = before
             error = str(exc)
         self.tick += 1
         self._deliver()
-        if self.tick >= self.spec["horizon"]:
+        if not self.terminated and self.tick >= self.spec["horizon"]:
             self.terminated = True
+            self.budget_exhausted = True
         reward = -0.01 if error is None else -0.15
         reward += 0.1 * (
             sum(self._goals()[k] for k in TASKS[self.spec["task"]]) - previous_progress
         )
+        self.economic_return = round(self.economic_return + reward, 8)
         if self.terminated:
-            reward += 2 if self.grade()["success"] else -2
+            grade = self.grade()
+            if grade["success"]:
+                reward += 2.0
+            else:
+                reward -= 2.0
+                _, adj = cap_failed_reward(
+                    self.total_reward + reward,
+                    milestones_completed=grade["milestones_completed"],
+                    milestones_total=grade["milestones_total"],
+                    budget_exhausted=self.budget_exhausted,
+                )
+                reward = round(reward + adj, 8)
         self.total_reward = round(self.total_reward + reward, 8)
         result = {
             "observation": self.observation(role),
@@ -518,6 +616,7 @@ class CompanyEpisode:
             "result": copy.deepcopy(result),
             "parent_hash": self.head,
             "evidence": {k: digest(v) for k, v in observation["records"].items()},
+            "emitted_evidence": [e["content_hash"] for e in self.emitted_evidence],
         }
         self.head = digest(event)
         self.events.append({**event, "hash": self.head})
@@ -530,6 +629,7 @@ class CompanyEpisode:
             "head": self.head,
             "balances": self.balances,
             "journals": self.journals,
+            "emitted_evidence": self.emitted_evidence,
             "grade": self.grade(),
             "total_reward": self.total_reward,
         }

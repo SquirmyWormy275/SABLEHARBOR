@@ -6,6 +6,7 @@ from decimal import Decimal
 
 import pytest
 
+from sable_harbor_env.grading_contract import FailureCode
 from sable_harbor_env.strategic import unified as U
 
 
@@ -68,8 +69,15 @@ def assert_cash_reward_reconciles(world):
         Decimal(accounts.get("CASH", "0")) for accounts in world.scenario.opening.balances.values()
     )
     change = float(U.E.consolidated_cash(world.st) - opening) / world.scale
-    terminal = 1 if world.grade()["success"] else -1
-    assert world.total_reward - world.operating.total_reward - terminal == pytest.approx(change)
+    # Uncapped economic return always reconciles exact operating + strategic cash deltas.
+    assert world.economic_return - world.operating.economic_return == pytest.approx(change)
+    if world.grade()["success"]:
+        completion = world.grade()["completion_under_constraint"]
+        assert world.total_reward - world.operating.total_reward - completion == pytest.approx(
+            change
+        )
+    else:
+        assert world.total_reward <= 0.0
 
 
 @pytest.mark.parametrize("periods", [1, 2])
@@ -91,8 +99,10 @@ def test_begin_failure_retains_the_cash_cost_already_posted():
     world = finish(prepayment_fixture("1100"), choose=True)
     assert not world.grade()["success"]
     assert world.failure == "Strategic obligations exhausted SHI cash"
+    assert FailureCode.LEGAL_BOOK_CASH_EXHAUSTED in world.grade()["failure_codes"]
     assert world.month == 0 and world.operating.total_reward == 0
-    assert world.total_reward == pytest.approx(-1 - 1100 / world.scale)
+    assert world.total_reward == pytest.approx(-1.35 - 1100 / world.scale)
+    assert world.total_reward <= 0.0
     assert_cash_reward_reconciles(world)
 
 
@@ -100,5 +110,8 @@ def test_close_failure_retains_the_cash_cost_already_posted():
     world = finish(U.unified_example(), periods=4, choose=True)
     assert not world.grade()["success"]
     assert world.failure == "Strategic obligations exhausted SHI cash"
+    assert FailureCode.LEGAL_BOOK_CASH_EXHAUSTED in world.grade()["failure_codes"]
+    assert world.grade()["exhausted_books"] == ["SHI"]
     assert world.month == 4
+    assert world.total_reward <= 0.0
     assert_cash_reward_reconciles(world)

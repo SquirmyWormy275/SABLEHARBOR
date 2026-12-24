@@ -15,8 +15,8 @@ from .engine import digest
 from .learning import interval
 from .whole_company import ACTIONS, LINES, VERSION, WholeCompanyWorld, reference_action
 
-FORMAT = "sable-whole-company-q-1"
-METHOD = "Masked tabular Q-learning; 25% reference exploration; mixed train/stress"
+FORMAT = "sable-whole-company-q-2"
+METHOD = "Masked first-visit Monte Carlo; 25% reference exploration; mixed train/stress"
 POLICIES = ("reference", "random", "masked_random", "wait", "qlearning")
 
 
@@ -24,7 +24,7 @@ def key(obs):
     """Only released observations; omit seed, latent state and exact random amounts."""
     mask = sum(int(v) << i for i, v in enumerate(obs["action_mask"]))
     # Public liquidity bins and time budget retain decision-relevant constraints
-    # without treating every fixture amount or month as an unrelated task.
+    # without fragmenting the state space.
     cash = [min(10, max(0, b["cash"] // 10000)) for b in obs["books"].values()]
     return f"{mask:x}:{min(3, obs['remaining_in_month'] // 20)}:" + ",".join(map(str, cash))
 
@@ -129,9 +129,11 @@ def train_whole_company(seed=17, episodes=200, prior=None, *, periods=3, progres
             rng.randrange(2**31), "stress" if number % 3 == 0 else "train", periods
         )
         teacher = number % 4 == 0
+        trajectory = []
         while not world.terminated:
             obs = world.observation()
-            row = q.setdefault(key(obs), [0.0] * len(ACTIONS))
+            state_key = key(obs)
+            q.setdefault(state_key, [0.0] * len(ACTIONS))
             legal = [i for i, v in enumerate(obs["action_mask"]) if v]
             epsilon = max(0.06, 0.5 * 0.997**number)
             action = (
@@ -142,13 +144,19 @@ def train_whole_company(seed=17, episodes=200, prior=None, *, periods=3, progres
                 else policy_action(obs, "qlearning", rng, q)
             )
             result = world.step(action)
-            next_obs = result["observation"]
-            future = 0.0
-            if not result["terminated"]:
-                next_row = q.setdefault(key(next_obs), [0.0] * len(ACTIONS))
-                future = max(next_row[i] for i, v in enumerate(next_obs["action_mask"]) if v)
-            target = result["reward"] + 0.99 * future
-            row[action] += 0.2 * (target - row[action])
+            trajectory.append((state_key, action, result["reward"]))
+        # First-visit Monte Carlo returns credit delayed multi-step outputs
+        # (e.g., Project Cradle capture -> review -> acceptance -> sale) rather
+        # than letting immediate bypass holds dominate one-step TD backups.
+        returns, running = [], 0.0
+        for _, _, r in reversed(trajectory):
+            running = r + 0.99 * running
+            returns.append(running)
+        seen = set()
+        for (state_key, action, _), value in zip(trajectory, reversed(returns), strict=True):
+            if (state_key, action) not in seen:
+                q[state_key][action] += 0.2 * (value - q[state_key][action])
+                seen.add((state_key, action))
         if progress:
             progress(number + 1)
     return checkpoint(seed, start + episodes, periods, q)
