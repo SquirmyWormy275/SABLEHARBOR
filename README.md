@@ -2,159 +2,102 @@
 
 <img src="assets/brand/logos/sable-harbor__reverse-horizontal.png" alt="Sable Harbor" width="360">
 
-Sable Harbor is a source-grounded synthetic enterprise simulator with exact replay.
-Agents act within assigned roles, work from dated evidence and post to shared
-books. An independent grader checks the journals.
+Sable Harbor is a deterministic, replay-verified enterprise simulator for training and evaluating RL and LLM agents, built on top of a complete fictional seven-business company archive.
 
-In the seven-business benchmark, learned policies close every evaluated period
-but trail the reference scheduler on output. On Project Cradle, all three learned
-checkpoints lose to masked random. In the delayed-cash benchmark, the
-Monte Carlo learner beats masked random on completion but trails the reference
-on return. The policy trained with seed 42 exhausted its action budget in
-all three failures.
+Agents operate under role restrictions, dated evidence, integer-cent double-entry books, and independent graders. Every episode produces a SHA-256 hash-chained trace you can replay from scratch or fork at any step. No GPU or external API is required to run locally.
 
-**[Citable note](environments/enterprise/benchmarks/CITABLE_NOTE.md)** ·
-[Results table](environments/enterprise/benchmarks/RESULTS_TABLE.md) ·
-[Capability matrix](environments/enterprise/benchmarks/capability-matrix.md)
+---
 
-**Benchmark cards** · [Transactional integrity and evidence timing](environments/enterprise/benchmarks/transactional-integrity.md) ·
-[Liquidity and delayed obligations](environments/enterprise/benchmarks/liquidity-delayed-obligation.md) ·
-[Multi-business operating output](environments/enterprise/benchmarks/multi-business-operating-output.md)
+<a id="train-an-agent-in-the-public-environment"></a>
 
-**TPA / SOC evaluation suite (`sable-tpa`, v0.4.0)** ·
-[Processing Integrity](environments/enterprise/benchmarks/tpa-processing-integrity.md) ·
-[Access Review](environments/enterprise/benchmarks/tpa-access-review.md) ·
-[Config & Restore](environments/enterprise/benchmarks/tpa-config-and-restore.md) ·
-[Multi-Criterion](environments/enterprise/benchmarks/tpa-multi-criterion.md)
+## Quickstart
 
-[Minimal Gymnasium example](environments/enterprise/examples/graded_gym_episode.py) ·
-[Why the numbers look like this](environments/enterprise/EVALUATION.md)
-
-## Train an agent in the public environment
-
-From the repository root in an active Python 3.11+ virtual environment, run a
-graded company close with the reference scheduler and replay its full journal.
+### Install from PyPI
 
 ```bash
-python -m pip install './environments/enterprise[gym]'
-python environments/enterprise/examples/graded_gym_episode.py --seed 42 --output var/environment/company.json
-sable-company replay var/environment/company.json
+pip install sable-harbor-env
 ```
 
-Seed 42 returns `success: true`, `elapsed_steps: 18` and `invalid_actions: 0`.
-All nine goals and fourteen invariants pass. Replay returns `"matches": true`.
-The first journal entry records the amount in integer cents.
-
-```json
-{"amount_minor": 4731, "credit": "goods_received", "debit": "inventory", "effective_at": 5, "id": "J-1", "recorded_at": 5, "source": "receipt"}
-```
-
-The [environment guide](environments/enterprise/README.md) covers contracts,
-training and seven-business episodes. The public package runs locally without
-a model provider or GPU. [Alexandria is separate](environments/enterprise/DELIVERY.md).
-
-The tutorial grade is separate from the benchmark results. The benchmarks use
-small, public, synthetic populations. They give no overall score or evidence
-of transfer to real companies. The retained JSON does not measure batch rates for
-evidence completeness or exact replay. This is neither a live ERP nor a coding,
-terminal or browser benchmark.
-
-<details>
-<summary>Clone and prepare a Python environment</summary>
+Or install from a local clone (with Gymnasium, strategic, and HTTP server extras):
 
 ```bash
 git clone https://github.com/akaper275/SABLEHARBOR.git
 cd SABLEHARBOR
-python -m venv .venv-env
-source .venv-env/bin/activate
+python -m venv .venv && source .venv/bin/activate
+pip install './environments/enterprise[gym,strategic,server]'
 ```
 
-On Windows, activate with `.venv-env\Scripts\activate`. Run the three commands
-above, then replace the scheduler’s action selection to try your own policy.
+### Run and verify an episode in 2 commands
 
-</details>
+```bash
+# Run a 3-month seven-business operating episode and replay-verify its journals
+sable-world run --seed 5000 --periods 3 --output /tmp/world.json
+sable-world replay /tmp/world.json
+
+# Or run a SOC 1 / SOC 2 auditor examination on messy company records
+sable-tpa run --suite multi_criterion --variant MESSY --seed 5000 --periods 3 --output /tmp/tpa.json
+sable-tpa replay /tmp/tpa.json
+```
+
+### Connect an agent in Python (Tool-Use RLVR, Gymnasium, MARL, or MCP)
+
+```python
+from sable_harbor_env.tool_env import EnterpriseToolEnv
+
+env = EnterpriseToolEnv(domain="tpa_examination", suite_name="processing_integrity", variant="MESSY", seed=5000)
+tools = env.tool_schemas()  # OpenAI / Anthropic / MCP JSON schemas
+result = env.call_tool("request_evidence", {"control_id": "PI-RECON-001", "period": 1})
+assert env.verify_underlying_replay()
+```
+
+- **Gymnasium:** `from sable_harbor_env.registry import register_gym_envs; register_gym_envs()` → `gym.make("SableHarbor/WholeCompany-v4")` or `gym.make("SableHarbor/UnifiedCompany-v3")`
+- **Multi-agent (MARL):** `RolePartitionedWholeCompanyEnv` (5 role-scoped seats, SoD enforcement, optional PettingZoo AEC wrapper)
+- **HTTP server (`/v1`–`/v5`):** `sable-env serve --state /tmp/sable-state --port 8790`
+- **MCP server (stdio):** `sable-mcp --domain tpa_examination --suite processing_integrity --variant MESSY`
+
+See [environments/enterprise/README.md](environments/enterprise/README.md) for full contracts, CLI flags, and baseline training scripts.
+
+---
+
+## Environments (`sable-harbor-env` v0.5.0)
+
+| Environment | What the agent does | Key mechanics | CLI |
+|---|---|---|---|
+| **Accounting workflows** (`company-world-1`) | Close 5 linked accounting cycles (`procure_to_pay`, `freight_to_cash`, `revenue_cutoff`, `treasury_close`, `company_close`) | Role locks, delayed supporting docs, integer-cent ledger invariants | `sable-company` |
+| **Seven-business operations** (`whole-company-world-4`) | Operate 7 businesses across 1–12 months under shared cash, IT capacity, and supply contention | 40 actions, multi-objective reward vector, optional 5-seat MARL & unmasked modes | `sable-world` |
+| **Operations + strategy** (`unified-company-world-3`) | Balance monthly operating cash against capital projects, covenants, and regulatory shocks | Procedural scenario generator (`train`/`val`/`test`/`stress`/`ood`), `fork_unified()` | `sable-unified` |
+| **TPA / SOC 1 & SOC 2 audits** (`tpa-suite-1`) | Request evidence, declare populations, sample, test controls, draft report, and issue an opinion | `CLEAN`/`MESSY` histories, `DELAYED`/`PARTIAL` client modes, dual-mode adversarial operator | `sable-tpa` |
+| **Tool-Use & MCP** (`sable-tool-env-1`) | Drive any environment above via typed JSON-Schema tool calls | `/v5/tool-episodes` HTTP API + `sable-mcp` stdio server, exact replay | `sable-mcp` |
+
+**Benchmarks & methodology:** [Citable note](environments/enterprise/benchmarks/CITABLE_NOTE.md) · [Results table](environments/enterprise/benchmarks/RESULTS_TABLE.md) · [Capability matrix](environments/enterprise/benchmarks/capability-matrix.md) · [Evaluation guide](environments/enterprise/EVALUATION.md)
+
+The private team control plane (durable job queue, external LLM/HTTP actor runner, private edition DSL, correspondence archive, RL dataset export, and audit logs) lives separately in [Alexandria](environments/enterprise/DELIVERY.md).
+
+---
 
 <a id="explore-the-synthetic-company"></a>
 
 ## Explore the company archive
 
-This repository also holds the full, source-linked archive of the fictional
-company. You can read the records in your browser without installing anything.
-
-**[Archive home](docs/wiki/Home.md)** · **[Audit exercises](docs/wiki/Audit.md)** · **[All files](https://github.com/akaper275/SABLEHARBOR/wiki/Files)**
+Alongside the simulator, this repo contains the fictional company's full source-linked record library (operating models, accounting workpapers, legal agreements, org charts, facility maps, and separate CLEAN/MESSY audit histories). You can browse it directly on GitHub without installing anything.
 
 <a id="find-what-interests-you"></a>
 
-### Rooms of the archive
-
-| Room | Where to start |
+| Area | Start here |
 |---|---|
-| [Businesses & people](docs/wiki/businesses/README.md) | Meet the teams behind the seven businesses and see what each produces. |
-| [Audit & accounting](docs/wiki/Audit.md) | Trace an invoice to the ledger, reconcile an acquisition or test a control. |
-| [Maps & facilities](docs/wiki/Locations.md) | Find offices and floor plans. Check which sites are operating and which are proposed. |
-| [Source decisions](docs/wiki/Records-and-Decisions.md) | Trace a company fact to the decision behind it and see what changed. |
-| [Legal & transactions](docs/reader/transactions/README.md) | Read agreements, check approvals and identify missing records. |
-| [CLEAN/MESSY](docs/audit-suite/CLEAN_MESSY_INTAKE.md) | Choose one of two alternative company histories for each audit test run. |
-
-### Open an exercise
-
-**Was the carrier paid?** In five minutes, [follow a rail shipment into the ledger](docs/audit-suite/company-records/README.md#follow-a-rail-shipment-into-the-ledger).
-Match a waybill to a $210 switching charge, compare two versions of the invoice
-and decide what would prove payment. All four records open in your browser.
-
-The [exercise index](docs/reader/exercises/README.md) covers [customer billing](docs/reader/exercises/INVOICE.md),
-[acquisitions](docs/reader/exercises/ACQUISITION.md) and [contracts](docs/reader/exercises/CONTRACTS.md).
-For the [operating review workbook](enterprise/operations/publications/operating-review-v1.0.0.xlsx),
-start with **Results** or **Cash obligations** and follow the
-[finance guide](docs/finance/READER_EXERCISES.md) to the [supporting records and reconciliations](docs/finance/evidence/coverage/README.md).
-
-The [company source library](docs/audit-suite/company-records/README.md) includes
-both histories in Git, including the recovered 5,714-version snapshot and later
-authored additions. Check [which files are records and which are backups](docs/audit-suite/DATA_AVAILABILITY.md).
-The optional [audit workspace](docs/audit-suite/LOCAL_WORKSPACE.md) lets you request evidence,
-select samples and prepare workpapers in separate CLEAN and MESSY cases.
-
-The [November demonstration](docs/audit-suite/demo-2026-11/client-records/README.md)
-has 70 artifacts in three submissions covering access reviews, configuration,
-restoration and narrated walkthroughs. Check the [scope](docs/audit-suite/demo-2026-11/SCOPE.md)
-and [delivery guide](docs/audit-suite/demo-2026-11/SOURCE_DELIVERY.md).
-
-### Take a look around
+| **Archive home & wiki** | [Wiki home](docs/wiki/Home.md) · [Businesses & people](docs/wiki/businesses/README.md) · [Source decisions](docs/wiki/Records-and-Decisions.md) |
+| **Audit & accounting** | [Audit guide](docs/wiki/Audit.md) · [CLEAN/MESSY intake](docs/audit-suite/CLEAN_MESSY_INTAKE.md) · [Company source library](docs/audit-suite/company-records/README.md) |
+| **Exercises & legal** | [Exercise index](docs/reader/exercises/README.md) · [Legal & transactions](docs/reader/transactions/README.md) · [Finance guide](docs/finance/READER_EXERCISES.md) |
+| **Maps & facilities** | [Locations](docs/wiki/Locations.md) · [Maps and floor plans](geospatial/maps/facilities/ARTIFACT_INDEX.md) · [Facility atlas PDF](geospatial/maps/SABLE_HARBOR_Facility_Atlas_v0.2.0.pdf) |
+| **Models & data** | [Company models](enterprise/README.md) · [Industrial cases](industrial/README.md) · [Blackridge](blackridge/README.md) · [Database guide](db/README.md) |
 
 [<img src="geospatial/facilities/visitor/v08/artifacts/visitor-map-v08.png" alt="Sacramento campus visitor map" width="760">](geospatial/facilities/visitor/v08/artifacts/visitor-map-v08.png)
 
-[Visitor PDF](geospatial/facilities/visitor/v08/artifacts/visitor-map-v08.pdf) ·
-[Maps and floor plans](geospatial/maps/facilities/ARTIFACT_INDEX.md) ·
-[Facility atlas PDF](geospatial/maps/SABLE_HARBOR_Facility_Atlas_v0.2.0.pdf)
+---
 
-### Read and download
+## License & scope
 
-Browse the [document library](docs/wiki/Library.md) by subject or open the
-[full-text reading room](https://github.com/akaper275/SABLEHARBOR/wiki/Reading).
-[Download workbooks, interactive maps and offline browsers](docs/reader/USE_CASES.md#downloads-and-tools)
-to use them locally. The [offline review edition](docs/releases/CLOSEOUT_EVIDENCE_RELEASES.md)
-also keeps your notes on your machine.
-
-### Dates and status
-
-Keep the release, scenario and period together. A plan alone cannot establish
-that a facility opened or a test took place. Check dates and status to distinguish
-history from forecasts, proposals and earlier editions. Released exercises keep
-their original assumptions. If records conflict or evidence is missing, consult
-the [source and format guide](docs/reader/SOURCES_AND_FORMATS.md) and
-[open questions](docs/wiki/Open-Questions.md).
-
-### Work with the archive
-
-[Business dossiers](docs/business-lines/README.md) · [Organization charts](docs/organization/README.md) ·
-[Departments](docs/wiki/Home.md#departments-and-institutions) · [Controlled documents](docs/CONTROLLED_DOCUMENT_INDEX.md) ·
-[Brand assets](assets/brand/README.md)
-
-[Company models](enterprise/README.md) · [Industrial cases](industrial/README.md) ·
-[Geospatial records](geospatial/README.md) · [Blackridge](blackridge/README.md) ·
-[Database guide](db/README.md) · [Tools](tools/)
-
-[Contributing](CONTRIBUTING.md) · [Maintainer rules](MAINTAINERS.md) · [Wiki publication](docs/wiki/README.md)
-
-Original software and public environment training fixtures use Apache-2.0.
-Company records, artwork and third-party materials have [separate terms](LICENSE.md).
+- Software and public environment fixtures (`environments/enterprise/`): **Apache-2.0**.
+- Fictional company records, artwork, and third-party materials: see [LICENSE.md](LICENSE.md).
+- Everything in this repository is synthetic. Benchmark results measure performance on public synthetic tasks and do not claim transfer to real companies or live ERPs.
+- [Contributing](CONTRIBUTING.md) · [Maintainer rules](MAINTAINERS.md) · [Security](SECURITY.md)

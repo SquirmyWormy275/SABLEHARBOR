@@ -279,6 +279,22 @@ def validate():
         assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
         assert update["historical_sha256"] == receipt["input_hashes"][relative]
     updates.update(rename_records)
+    # v0.5.0 README clarity scrub preserves all six reader routes and historical legal receipts.
+    v050_path = BASE / "review-support/qa/v3/NAVIGATION_SUCCESSOR_2026-12-25.json"
+    v050 = json.loads(v050_path.read_text())
+    assert v050["state"] == "AUTOMATED_NAVIGATION_REVIEW"
+    assert v050["historical_receipt_sha256"] == successor["historical_receipt_sha256"]
+    assert v050["previous_successor_sha256"] == sha(rename_path)
+    v050_records = {record["path"]: record for record in v050["records"]}
+    assert len(v050["records"]) == len(v050_records) == 2
+    assert set(v050_records) == {
+        "docs/reader/usability/RESULTS.json",
+        "tools/legal_gaps/validate_practical_work.py",
+    }
+    for relative, update in v050_records.items():
+        assert update["previous_current_sha256"] == updates[relative]["current_sha256"]
+        assert update["historical_sha256"] == receipt["input_hashes"][relative]
+    updates.update(v050_records)
     for group in ("input_hashes", "evidence_hashes"):
         assert receipt[group], "Empty review coverage"
         for relative, digest in receipt[group].items():
