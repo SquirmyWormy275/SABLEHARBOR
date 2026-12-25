@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sable-harbor-env"
-version = "0.4.0"
+version = "0.5.0"
 description = "Reproducible enterprise evidence environments for agent training and evaluation"
 requires-python = ">=3.11"
 license = "Apache-2.0"
@@ -15,6 +15,9 @@ dependencies = []
 strategic = ["pydantic>=2,<3"]
 gym = ["gymnasium>=1.0,<2", "numpy>=1.26,<3"]
 server = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+marl = ["pettingzoo>=1.24,<2", "gymnasium>=1.0,<2", "numpy>=1.26,<3"]
+mcp = ["mcp>=1.2,<2"]
+rl = ["gymnasium>=1.0,<2", "numpy>=1.26,<3", "sb3-contrib>=2.4,<3", "torch>=2.3,<3"]
 test = ["pytest>=8,<10", "httpx>=0.27,<1"]
 
 [project.scripts]
@@ -24,6 +27,7 @@ sable-strategic = "sable_harbor_env.strategic.cli:main"
 sable-unified = "sable_harbor_env.strategic.unified_cli:main"
 sable-world = "sable_harbor_env.whole_company_cli:main"
 sable-tpa = "sable_harbor_env.tpa.cli:main"
+sable-mcp = "sable_harbor_env.mcp_server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sable_harbor_env"]

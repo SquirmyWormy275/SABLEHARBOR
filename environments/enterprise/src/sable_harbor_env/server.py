@@ -21,6 +21,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from .engine import ACTIONS, ENVIRONMENT_ID, VERSION, Episode, replay
+from .episode_cache import ActiveEpisodeCache
 from .learning import evaluate, load_checkpoint, train
 
 
@@ -91,23 +92,30 @@ def create_app(state: Path, manager_token: str, *, max_episodes: int = 5000) -> 
     database.chmod(0o600)
     app = FastAPI(title="SABLE HARBOR environment runtime", version=VERSION)
     training_slot = threading.Lock()
+    episode_cache = ActiveEpisodeCache(max_entries=256)
+    app.state.episode_cache = episode_cache
 
     @app.middleware("http")
     async def bound_request(request: Request, call_next):
         data = bytearray()
         async for chunk in request.stream():
             data.extend(chunk)
+            path = request.url.path
             limit = (
                 16 * 1024 * 1024
-                if request.url.path
-                in {
-                    "/v2/train",
-                    "/v2/evaluate",
-                    "/v2/checkpoints/validate",
-                    "/v3/train",
-                    "/v3/evaluate",
-                    "/v3/checkpoints/validate",
-                }
+                if (
+                    path
+                    in {
+                        "/v2/train",
+                        "/v2/evaluate",
+                        "/v2/checkpoints/validate",
+                        "/v3/train",
+                        "/v3/evaluate",
+                        "/v3/checkpoints/validate",
+                        "/v4/evaluate",
+                    }
+                    or path.startswith("/v5/")
+                )
                 else 32768
             )
             if len(data) > limit:
@@ -130,13 +138,20 @@ def create_app(state: Path, manager_token: str, *, max_episodes: int = 5000) -> 
         if not hmac.compare_digest(token_hash(token), token_hash(manager_token)):
             raise HTTPException(403, "manager credential required")
 
-    def get_episode(db, episode_id, token=None):
+    def get_episode(db, episode_id, token=None, *, verify_replay=False):
         row = db.execute("SELECT * FROM episodes WHERE id = ?", (episode_id,)).fetchone()
         if row is None or (
             token is not None and not hmac.compare_digest(row["token_hash"], token_hash(token))
         ):
             raise HTTPException(404, "episode unavailable")
-        return replay(json.loads(row["record"]))
+        record = json.loads(row["record"])
+        if not verify_replay:
+            cached = episode_cache.get("v1", episode_id, record.get("head"))
+            if cached is not None:
+                return cached
+        ep = replay(record)
+        episode_cache.put("v1", episode_id, ep.head, ep)
+        return ep
 
     @app.get("/health")
     def health():
@@ -170,6 +185,7 @@ def create_app(state: Path, manager_token: str, *, max_episodes: int = 5000) -> 
                 "INSERT INTO episodes VALUES (?, ?, ?)",
                 (episode_id, token_hash(token), json.dumps(episode.export())),
             )
+            episode_cache.put("v1", episode_id, episode.head, episode)
         return {
             "episode_id": episode_id,
             "agent_token": token,
@@ -207,27 +223,30 @@ def create_app(state: Path, manager_token: str, *, max_episodes: int = 5000) -> 
             try:
                 result = episode.step(body.action)
             except ValueError as exc:
+                episode_cache.invalidate("v1", episode_id)
                 raise HTTPException(409, str(exc)) from exc
             result["step"] = episode.day
+            exported = episode.export()
             db.execute(
                 "UPDATE episodes SET record=? WHERE id=?",
-                (json.dumps(episode.export()), episode_id),
+                (json.dumps(exported), episode_id),
             )
             db.execute(
                 "INSERT INTO requests VALUES (?, ?, ?, ?)",
                 (episode_id, body.request_id, encoded, json.dumps(result)),
             )
+            episode_cache.put("v1", episode_id, episode.head, episode)
         return result
 
     @app.get("/v1/manage/episodes/{episode_id}", dependencies=[Depends(manager)])
     def export(episode_id: str):
         with connect() as db:
-            return get_episode(db, episode_id).export()
+            return get_episode(db, episode_id, verify_replay=True).export()
 
     @app.post("/v1/manage/episodes/{episode_id}/replay", dependencies=[Depends(manager)])
     def verify(episode_id: str):
         with connect() as db:
-            episode = get_episode(db, episode_id)
+            episode = get_episode(db, episode_id, verify_replay=True)
         return {"matches": True, "head": episode.head, "steps": episode.day}
 
     @app.post("/v1/benchmarks", dependencies=[Depends(manager)], status_code=201)
@@ -359,4 +378,7 @@ def create_app(state: Path, manager_token: str, *, max_episodes: int = 5000) -> 
     from .tpa_server import install_tpa_api
 
     install_tpa_api(app, connect, manager, bearer, max_episodes)
+    from .tool_server import install_tool_api
+
+    install_tool_api(app, connect, manager, bearer, max_episodes)
     return app

@@ -67,6 +67,9 @@ class TPAScenarioConfig:
     mode: str = "auditor"  # auditor or dual
     operating_backend: str = "whole_company"  # whole_company or unified_company
     client_mode: str = "COOPERATIVE"  # COOPERATIVE, DELAYED, PARTIAL
+    operating_policy: str = "reference"  # reference or adversarial
+    adversarial_aggressiveness: float = 0.7
+    mask_mode: str = "full"  # full, role_only, or none
 
     def resolved_controls(self) -> tuple[str, ...]:
         if self.controls is not None:
@@ -76,7 +79,7 @@ class TPAScenarioConfig:
         return SUITES[self.suite_name]
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "suite_name": self.suite_name,
             "variant": self.variant.upper(),
             "seed": self.seed,
@@ -88,6 +91,13 @@ class TPAScenarioConfig:
             "operating_backend": self.operating_backend,
             "client_mode": self.client_mode,
         }
+        # Omit new fields when at defaults to keep v0.4.0 tpa-suite-1 manifest digests identical.
+        if self.operating_policy != "reference":
+            payload["operating_policy"] = self.operating_policy
+            payload["adversarial_aggressiveness"] = self.adversarial_aggressiveness
+        if self.mask_mode != "full":
+            payload["mask_mode"] = self.mask_mode
+        return payload
 
 
 @dataclass

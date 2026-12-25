@@ -70,8 +70,9 @@ def install_whole_company_api(app, connect, manager, bearer, max_episodes):
         """)
     work = threading.Lock()
     auth = Depends(bearer)
+    cache = getattr(app.state, "episode_cache", None)
 
-    def get(db, episode_id, token=None):
+    def get(db, episode_id, token=None, *, verify_replay=False):
         row = db.execute("SELECT record FROM whole_episodes WHERE id=?", (episode_id,)).fetchone()
         role = None
         if token is not None:
@@ -81,7 +82,15 @@ def install_whole_company_api(app, connect, manager, bearer, max_episodes):
                     break
         if row is None or token is not None and role is None:
             raise HTTPException(404, "whole-company episode unavailable")
-        return replay(json.loads(row["record"])), role
+        record = json.loads(row["record"])
+        if cache is not None and not verify_replay:
+            cached = cache.get("v3", episode_id, record.get("head"))
+            if cached is not None:
+                return cached, role
+        world = replay(record)
+        if cache is not None:
+            cache.put("v3", episode_id, world.head, world)
+        return world, role
 
     def retain(db, world, roles):
         if db.execute("SELECT count(*) FROM whole_episodes").fetchone()[0] >= max_episodes:
@@ -93,6 +102,8 @@ def install_whole_company_api(app, connect, manager, bearer, max_episodes):
         )
         for role, token in credentials.items():
             db.execute("INSERT INTO whole_actors VALUES(?,?,?)", (episode_id, role, digest(token)))
+        if cache is not None:
+            cache.put("v3", episode_id, world.head, world)
         return {
             "episode_id": episode_id,
             "actor_tokens": credentials,
@@ -159,22 +170,27 @@ def install_whole_company_api(app, connect, manager, bearer, max_episodes):
             try:
                 result = world.step(body.action, actor=None if role == "scheduler" else role)
             except ValueError as exc:
+                if cache is not None:
+                    cache.invalidate("v3", episode_id)
                 raise HTTPException(409, str(exc)) from exc
             result["step"] = world.tick
+            exported = world.export()
             db.execute(
                 "UPDATE whole_episodes SET record=? WHERE id=?",
-                (json.dumps(world.export()), episode_id),
+                (json.dumps(exported), episode_id),
             )
             db.execute(
                 "INSERT INTO whole_requests VALUES(?,?,?,?,?)",
                 (episode_id, role, body.request_id, encoded, json.dumps(result)),
             )
+            if cache is not None:
+                cache.put("v3", episode_id, world.head, world)
         return result
 
     @app.get("/v3/manage/episodes/{episode_id}", dependencies=[Depends(manager)])
     def export(episode_id: str):
         with connect() as db:
-            world, _ = get(db, episode_id)
+            world, _ = get(db, episode_id, verify_replay=True)
         return world.export()
 
     @app.post(
@@ -183,7 +199,7 @@ def install_whole_company_api(app, connect, manager, bearer, max_episodes):
     def branch(episode_id: str, body: Fork):
         with connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            world, _ = get(db, episode_id)
+            world, _ = get(db, episode_id, verify_replay=True)
             roles = [
                 r[0]
                 for r in db.execute(
@@ -208,6 +224,8 @@ def install_whole_company_api(app, connect, manager, bearer, max_episodes):
             for table in ("whole_requests", "whole_actors"):
                 db.execute(f"DELETE FROM {table} WHERE episode_id=?", (episode_id,))
             db.execute("DELETE FROM whole_episodes WHERE id=?", (episode_id,))
+        if cache is not None:
+            cache.invalidate("v3", episode_id)
         return {"deleted": episode_id}
 
     @app.post("/v3/checkpoints/validate", dependencies=[Depends(manager)])

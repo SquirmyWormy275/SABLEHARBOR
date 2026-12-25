@@ -81,6 +81,24 @@ def cap_failed_reward(
     return round(raw_total_reward + adjustment, 8), adjustment
 
 
+def build_reward_components(
+    *,
+    economic_output: float = 0.0,
+    liquidity_headroom: float = 0.0,
+    control_integrity: float = 0.0,
+    evidence_precision: float = 0.0,
+    inquiry_cost: float = 0.0,
+) -> dict[str, float]:
+    """Canonical multi-objective reward breakdown emitted alongside scalar reward."""
+    return {
+        "economic_output": round(float(economic_output), 8),
+        "liquidity_headroom": round(float(liquidity_headroom), 8),
+        "control_integrity": round(float(control_integrity), 8),
+        "evidence_precision": round(float(evidence_precision), 8),
+        "inquiry_cost": round(float(inquiry_cost), 8),
+    }
+
+
 def build_grade_summary(
     *,
     success: bool,
@@ -90,10 +108,11 @@ def build_grade_summary(
     budget_exhausted: bool,
     completion_under_constraint: float,
     economic_return: float,
+    reward_components: dict[str, float] | None = None,
 ) -> dict:
     """Return standardized machine-readable grading fields shared by all graders."""
     ordered = [] if success else ordered_failure_codes(failure_codes)
-    return {
+    summary: dict = {
         "failure_codes": ordered,
         "primary_failure_code": ordered[0] if ordered else None,
         "budget_exhausted": budget_exhausted,
@@ -102,3 +121,6 @@ def build_grade_summary(
         "completion_under_constraint": round(completion_under_constraint, 8),
         "economic_return": round(economic_return, 8),
     }
+    if reward_components is not None:
+        summary["reward_components"] = {k: round(float(v), 8) for k, v in reward_components.items()}
+    return summary

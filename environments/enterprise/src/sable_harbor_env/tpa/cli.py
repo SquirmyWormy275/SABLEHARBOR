@@ -43,6 +43,10 @@ def main(argv: list[str] | None = None) -> None:
     run_p.add_argument(
         "--client-mode", choices=("COOPERATIVE", "DELAYED", "PARTIAL"), default="COOPERATIVE"
     )
+    run_p.add_argument(
+        "--operating-policy", choices=("reference", "adversarial"), default="reference"
+    )
+    run_p.add_argument("--mask-mode", choices=("full", "role_only", "none"), default="full")
     run_p.add_argument("--policy", choices=("reference", "masked_random"), default="reference")
     run_p.add_argument("--output", type=Path)
 
@@ -61,6 +65,13 @@ def main(argv: list[str] | None = None) -> None:
     eval_p.add_argument("--episodes", type=int, default=10)
     eval_p.add_argument("--periods", type=int, default=3)
     eval_p.add_argument("--mode", choices=("auditor", "dual"), default="auditor")
+    eval_p.add_argument(
+        "--client-mode", choices=("COOPERATIVE", "DELAYED", "PARTIAL"), default="COOPERATIVE"
+    )
+    eval_p.add_argument(
+        "--operating-policy", choices=("reference", "adversarial"), default="reference"
+    )
+    eval_p.add_argument("--mask-mode", choices=("full", "role_only", "none"), default="full")
     eval_p.add_argument("--output", type=Path)
 
     args = parser.parse_args(argv)
@@ -85,6 +96,8 @@ def main(argv: list[str] | None = None) -> None:
                 periods=args.periods,
                 mode=args.mode,
                 client_mode=args.client_mode,
+                operating_policy=args.operating_policy,
+                mask_mode=args.mask_mode,
             )
             ep = TPAExaminationEpisode(cfg)
             rng = random.Random(f"sable-tpa-run:{args.suite}:{args.variant}:{args.seed}")
@@ -121,6 +134,9 @@ def main(argv: list[str] | None = None) -> None:
                 episodes=args.episodes,
                 periods=args.periods,
                 mode=args.mode,
+                client_mode=args.client_mode,
+                operating_policy=args.operating_policy,
+                mask_mode=args.mask_mode,
             )
             _write(result, args.output)
     except (ValueError, KeyError, OSError) as exc:

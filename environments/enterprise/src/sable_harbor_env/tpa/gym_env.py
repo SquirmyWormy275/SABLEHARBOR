@@ -35,7 +35,12 @@ from .evidence import (
 )
 from .grading import _FULL_POPULATION_CONTROLS, grade_tpa_examination
 from .injection import DeficiencyKind, Severity
-from .multiagent import ClientMode, ClientResponsePolicy, ContinuousMonitorPolicy
+from .multiagent import (
+    AdversarialOperatingPolicy,
+    ClientMode,
+    ClientResponsePolicy,
+    ContinuousMonitorPolicy,
+)
 from .procedures import (
     DeficiencyEvaluation,
     ProcedureOutcome,
@@ -135,6 +140,16 @@ class TPAExaminationEpisode:
             mode=ClientMode(self.config.client_mode),
             seed=self.config.seed,
         )
+        self.adversarial_operator = (
+            AdversarialOperatingPolicy(
+                seed=self.config.seed,
+                aggressiveness=float(self.config.adversarial_aggressiveness),
+            )
+            if self.config.operating_policy == "adversarial"
+            else None
+        )
+        self._partial_staged: set[str] = set()
+        self._dual_emitted_ids: list[str] = []
         self.monitor = ContinuousMonitorPolicy()
         self.workpapers = WorkpaperBook()
         self.drafted_sections: set[str] = set()
@@ -187,6 +202,10 @@ class TPAExaminationEpisode:
         }
         self.head = digest(self.manifest)
 
+    def clone(self) -> TPAExaminationEpisode:
+        """Return an independent in-memory copy without replaying events."""
+        return copy.deepcopy(self)
+
     def _cell_artifact_id(self, control_id: str, period: int) -> str:
         return self._artifact_by_cell[(control_id, period)]
 
@@ -213,6 +232,8 @@ class TPAExaminationEpisode:
         entry = self.workpapers.latest_entry(cid, p)
 
         if kind == "REQUEST_EVIDENCE":
+            if aid in self._partial_staged:
+                return True
             return not released and not requested
         if kind == "DECLARE_POPULATION":
             return released and not pop_declared
@@ -230,10 +251,12 @@ class TPAExaminationEpisode:
         return False
 
     def action_mask(self) -> list[int]:
+        if self.config.mask_mode == "none":
+            return [int(not self.terminated) for _ in self.actions]
         return [int(self._is_legal(spec)) for spec in self.actions]
 
     def legal_actions(self) -> list[int]:
-        return [idx for idx, ok in enumerate(self.action_mask()) if ok]
+        return [idx for idx, spec in enumerate(self.actions) if self._is_legal(spec)]
 
     def observation(self) -> dict[str, Any]:
         """Observable-only state; NEVER includes hidden ground-truth deficiencies."""
@@ -310,9 +333,11 @@ class TPAExaminationEpisode:
             "drafted_sections": sorted(self.drafted_sections),
             "submitted_opinion": self.submitted_opinion.value if self.submitted_opinion else None,
             "monitor_alert_count": len(self.monitor.alerts),
+            "partial_staged_artifacts": sorted(self._partial_staged),
+            "dual_emitted_evidence_count": len(self._dual_emitted_ids),
             "operating": operating_obs,
             "action_mask": mask,
-            "legal_actions": [i for i, ok in enumerate(mask) if ok],
+            "legal_actions": self.legal_actions(),
             "actions": self.actions,
         }
 
@@ -332,21 +357,41 @@ class TPAExaminationEpisode:
             return 0.0
         if self.config.operating_backend == "unified_company":
             rng = random.Random(f"dual-op:{self.config.seed}:{self.tick}")
-            res = world.step(U.action_for(world, "reference", rng))
+            if self.adversarial_operator is not None and world.phase == "operations":
+                op_action = self.adversarial_operator.choose_whole_company_action(
+                    world.operating.observation(), self.tick
+                )
+            else:
+                op_action = U.action_for(world, "reference", rng)
+            res = world.step(op_action)
             if world.month > self._operating_periods_emitted:
                 self._operating_periods_emitted = world.month
                 for art in ContinuousEvidenceEmitter.from_whole_company(
                     world.operating, period_index=world.month
                 ):
                     self.monitor.inspect(art)
+                    if art.artifact_id not in self.evidence_store.artifacts:
+                        self.evidence_store.add(art)
+                        self.evidence_store.released[art.artifact_id] = art
+                        self._dual_emitted_ids.append(art.artifact_id)
             return float(res["reward"]) * 0.05
-        res = world.step(wc_reference(world.observation()))
+        if self.adversarial_operator is not None:
+            op_action = self.adversarial_operator.choose_whole_company_action(
+                world.observation(), self.tick
+            )
+        else:
+            op_action = wc_reference(world.observation())
+        res = world.step(op_action)
         if len(world.closes) > self._operating_periods_emitted:
             self._operating_periods_emitted = len(world.closes)
             for art in ContinuousEvidenceEmitter.from_whole_company(
                 world, period_index=self._operating_periods_emitted
             ):
                 self.monitor.inspect(art)
+                if art.artifact_id not in self.evidence_store.artifacts:
+                    self.evidence_store.add(art)
+                    self.evidence_store.released[art.artifact_id] = art
+                    self._dual_emitted_ids.append(art.artifact_id)
         return float(res["reward"]) * 0.05
 
     def _execute(self, spec: dict[str, Any]) -> tuple[float, str | None]:
@@ -359,6 +404,21 @@ class TPAExaminationEpisode:
         if kind == "REQUEST_EVIDENCE":
             aid = self._cell_artifact_id(spec["control_id"], spec["period"])
             art_obj = self.evidence_store.artifacts[aid]
+            if aid in self._partial_staged:
+                # Follow-up request fulfills staged PARTIAL client delivery.
+                self._partial_staged.discard(aid)
+                self.client_policy.followup_requested.add(aid)
+                self.client_policy.fulfill(art_obj, attempt=2)
+                art, refusal = self.evidence_store.request(aid, self.tick, extra_delay=0)
+                if art is not None:
+                    self.monitor.inspect(art)
+                return 0.02, refusal.value if refusal else None
+            if self.client_policy.mode == ClientMode.PARTIAL:
+                self.client_policy.fulfill(art_obj, attempt=1)
+                self._partial_staged.add(aid)
+                delay = self.client_policy.extra_delay_for(art_obj)
+                self.evidence_store.request(aid, self.tick, extra_delay=delay)
+                return 0.01, None
             delay = self.client_policy.extra_delay_for(art_obj)
             art, refusal = self.evidence_store.request(aid, self.tick, extra_delay=delay)
             if art is not None:
@@ -621,6 +681,9 @@ def replay_tpa(record: dict[str, Any]) -> TPAExaminationEpisode:
         mode=cfg_raw.get("mode", "auditor"),
         operating_backend=cfg_raw.get("operating_backend", "whole_company"),
         client_mode=cfg_raw.get("client_mode", "COOPERATIVE"),
+        operating_policy=cfg_raw.get("operating_policy", "reference"),
+        adversarial_aggressiveness=cfg_raw.get("adversarial_aggressiveness", 0.7),
+        mask_mode=cfg_raw.get("mask_mode", "full"),
     )
     episode = TPAExaminationEpisode(cfg)
     events = record.get("events", [])
@@ -634,12 +697,14 @@ def replay_tpa(record: dict[str, Any]) -> TPAExaminationEpisode:
 
 
 def fork_tpa(record: dict[str, Any], step: int) -> TPAExaminationEpisode:
-    """Validate parent TPA trace and return an episode replayed through ``step``."""
-    replay_tpa(record)
-    events = record["events"]
+    """Validate parent TPA trace and return an episode cloned at ``step`` (single pass)."""
+    manifest = record.get("manifest")
+    if not isinstance(manifest, dict) or manifest.get("version") != TPA_VERSION:
+        raise ValueError("Unsupported TPA trace version")
+    events = record.get("events", [])
     if type(step) is not int or not 0 <= step <= len(events):
         raise ValueError("Invalid TPA fork step")
-    cfg_raw = record["manifest"]["config"]
+    cfg_raw = manifest["config"]
     cfg = TPAScenarioConfig(
         suite_name=cfg_raw["suite_name"],
         variant=cfg_raw["variant"],
@@ -653,11 +718,22 @@ def fork_tpa(record: dict[str, Any], step: int) -> TPAExaminationEpisode:
         mode=cfg_raw.get("mode", "auditor"),
         operating_backend=cfg_raw.get("operating_backend", "whole_company"),
         client_mode=cfg_raw.get("client_mode", "COOPERATIVE"),
+        operating_policy=cfg_raw.get("operating_policy", "reference"),
+        adversarial_aggressiveness=cfg_raw.get("adversarial_aggressiveness", 0.7),
+        mask_mode=cfg_raw.get("mask_mode", "full"),
     )
     episode = TPAExaminationEpisode(cfg)
-    for ev in events[:step]:
+    if len(events) > episode.budget_limit:
+        raise ValueError("TPA trace exceeds action budget")
+    branched = episode.clone() if step == 0 else None
+    for idx, ev in enumerate(events, 1):
         episode.step(ev["action"])
-    return episode
+        if idx == step:
+            branched = episode.clone()
+    if digest(episode.export()) != digest(record):
+        raise ValueError("TPA replay mismatch")
+    assert branched is not None
+    return branched
 
 
 def reference_auditor_action(obs: dict[str, Any]) -> int:
@@ -762,6 +838,8 @@ def evaluate_tpa_policy(
     periods: int = 3,
     mode: str = "auditor",
     client_mode: str = "COOPERATIVE",
+    operating_policy: str = "reference",
+    mask_mode: str = "full",
     verify_replay: bool = True,
 ) -> dict[str, Any]:
     """Evaluate a TPA auditor policy across seeded episodes with replay verification."""
@@ -778,6 +856,8 @@ def evaluate_tpa_policy(
             periods=periods,
             mode=mode,
             client_mode=client_mode,
+            operating_policy=operating_policy,
+            mask_mode=mask_mode,
         )
         ep = TPAExaminationEpisode(cfg)
         rng = random.Random(f"tpa-eval:{suite_name}:{variant}:{policy}:{seed}")

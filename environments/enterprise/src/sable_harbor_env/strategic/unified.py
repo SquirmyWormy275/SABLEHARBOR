@@ -20,7 +20,12 @@ from pathlib import Path
 from statistics import mean
 
 from .. import whole_company as W
-from ..grading_contract import FailureCode, build_grade_summary, cap_failed_reward
+from ..grading_contract import (
+    FailureCode,
+    build_grade_summary,
+    build_reward_components,
+    cap_failed_reward,
+)
 from ..whole_company_learning import key as operating_key
 from . import engine as E
 from . import integration_transitions as T
@@ -29,8 +34,8 @@ from . import rl as R
 from .example import example
 from .schema import ScenarioError
 
-VERSION = "unified-company-world-2"
-FORMAT = "sable-unified-company-q-3"
+VERSION = "unified-company-world-3"
+FORMAT = "sable-unified-company-q-4"
 METHODS = ("online_q", "first_visit_mc")
 DEFAULT_METHOD = "first_visit_mc"
 BEGIN = len(W.ACTIONS)
@@ -55,7 +60,7 @@ ACCOUNT_MAP = {
     "host_payable": "OPERATING_HOST_PAYABLE",
 }
 REWARD = {
-    "operating": "whole-company-world-3 action reward",
+    "operating": "whole-company-world-4 action reward",
     "strategic": (
         "monthly consolidated cash change / opening cash; -0.25 per new failed covenant; "
         "-0.35 for selecting a proposal exceeding known legal-book headroom"
@@ -124,10 +129,14 @@ class Episode:
         split="train",
         *,
         mask_insolvent_proposals=False,
+        mask_mode="full",
     ):
         self.body = _body(state)
         self.scenario, self.candidates, binding = R.source(self.body, scenario_key, periods)
         self.mask_insolvent_proposals = bool(mask_insolvent_proposals)
+        if mask_mode not in W.MASK_MODES:
+            raise ScenarioError(f"Unsupported mask_mode: {mask_mode}")
+        self.mask_mode = mask_mode
         integration = self.body.get("integration", {})
         mapping = integration.get("operating_lines", {})
         if integration.get("units") != UNITS or integration.get("timing") != TIMING:
@@ -165,7 +174,7 @@ class Episode:
         self.st = E.initial_state(self.scenario)
         self.st.scheduled.extend(E._opening_schedule(self.scenario))
         self.snapshots = {L.month_key(self.scenario.start): copy.deepcopy(self.st)}
-        self.operating = W.WholeCompanyWorld(seed, split, periods)
+        self.operating = W.WholeCompanyWorld(seed, split, periods, mask_mode=self.mask_mode)
         self.seed, self.split, self.periods = seed, split, periods
         self.binding = {
             **binding,
@@ -187,6 +196,7 @@ class Episode:
         self.exhausted_books = []
         self.total_reward = 0.0
         self.economic_return = 0.0
+        self.reward_components = build_reward_components()
         self.scale = max(abs(float(E.consolidated_cash(self.st))), 1.0)
         self.head = E.digest(
             {
@@ -195,6 +205,7 @@ class Episode:
                 "seed": seed,
                 "split": split,
                 "mask_insolvent_proposals": self.mask_insolvent_proposals,
+                "mask_mode": self.mask_mode,
             }
         )
         # Operating books are a subledger. Opening cash is copied once from the
@@ -207,6 +218,10 @@ class Episode:
             self.operating.books[book]["cash"] = cash
             self.operating.books[book]["equity"] = -cash
         self.operating.opening = copy.deepcopy(self.operating.books)
+
+    def clone(self) -> Episode:
+        """Return an independent in-memory copy without replaying steps."""
+        return copy.deepcopy(self)
 
     def _cash(self, book):
         amount = self.st.ledger.balances(entity=book).get("CASH", Decimal(0)) * 100
@@ -557,6 +572,17 @@ class Episode:
         )
         reward += cash_delta + covenant_penalty + headroom_penalty
         self.economic_return += operating_delta + cash_delta + covenant_penalty
+        bad_action = type(action) is not int or action not in before_obs["available_actions"]
+        invalid_pen = 0.15 if bad_action else 0.0
+        step_components = build_reward_components(
+            economic_output=operating_delta,
+            liquidity_headroom=cash_delta + headroom_penalty,
+            control_integrity=covenant_penalty - invalid_pen,
+            evidence_precision=0.0,
+            inquiry_cost=-0.01 if self.phase == "operations" else 0.0,
+        )
+        for comp_k, comp_v in step_components.items():
+            self.reward_components[comp_k] = round(self.reward_components[comp_k] + comp_v, 8)
         if not self.terminated and (
             len(self.steps) >= self.periods * (W.HORIZON + 1) + len(self.candidates) + 12
         ):
@@ -566,6 +592,9 @@ class Episode:
             grade = self.grade()
             if grade["success"]:
                 reward += 2.0
+                self.reward_components["control_integrity"] = round(
+                    self.reward_components["control_integrity"] + 2.0, 8
+                )
             else:
                 reward -= 1.0
                 _, adj = cap_failed_reward(
@@ -587,7 +616,12 @@ class Episode:
         }
         self.head = E.digest(row)
         self.steps.append({**row, "sha256": self.head})
-        return {"observation": obs, "reward": reward, "terminated": self.terminated}
+        return {
+            "observation": obs,
+            "reward": reward,
+            "terminated": self.terminated,
+            "reward_components": step_components,
+        }
 
     def reconciliation(self):
         result = {}
@@ -658,6 +692,7 @@ class Episode:
             budget_exhausted=self.budget_exhausted,
             completion_under_constraint=completion_bonus,
             economic_return=self.economic_return,
+            reward_components=self.reward_components,
         )
         return {
             "success": success,
@@ -682,6 +717,7 @@ class Episode:
                 "seed": self.seed,
                 "split": self.split,
                 "mask_insolvent_proposals": self.mask_insolvent_proposals,
+                "mask_mode": self.mask_mode,
                 "steps": self.steps,
                 "grade": self.grade(),
                 "head": self.head,
@@ -706,6 +742,7 @@ def replay(state, record):
         record["seed"],
         record["split"],
         mask_insolvent_proposals=record.get("mask_insolvent_proposals", False),
+        mask_mode=record.get("mask_mode", "full"),
     )
     if world.binding != record["binding"]:
         raise ScenarioError("Unified replay binding changed")
@@ -714,6 +751,32 @@ def replay(state, record):
     if world.export() != record:
         raise ScenarioError("Unified replay mismatch")
     return {"verified": True, "head": world.head}
+
+
+def fork_unified(state, record, step: int) -> Episode:
+    """Validate parent export and return an independent episode forked at ``step``."""
+    if type(step) is not int or not 0 <= step <= len(record["steps"]):
+        raise ScenarioError("Invalid unified fork step")
+    world = Episode(
+        state,
+        record["binding"]["scenario_key"],
+        record["binding"]["periods"],
+        record["seed"],
+        record["split"],
+        mask_insolvent_proposals=record.get("mask_insolvent_proposals", False),
+        mask_mode=record.get("mask_mode", "full"),
+    )
+    if world.binding != record["binding"]:
+        raise ScenarioError("Unified replay binding changed")
+    branched = world.clone() if step == 0 else None
+    for idx, row in enumerate(record["steps"], 1):
+        world.step(row["action"])
+        if idx == step:
+            branched = world.clone()
+    if world.export() != record:
+        raise ScenarioError("Unified replay mismatch")
+    assert branched is not None
+    return branched
 
 
 def catalog(state, scenario_key="PUBLIC-UNIFIED", periods=3):

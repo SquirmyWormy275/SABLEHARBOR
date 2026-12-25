@@ -27,7 +27,7 @@ def test_checkpoint_method_is_required_valid_and_covered_by_checksum():
     body = U.unified_example()
     original = U.train(body, episodes=1, periods=1)
     assert original["method"] == U.DEFAULT_METHOD == "first_visit_mc"
-    assert original["format"] == "sable-unified-company-q-3"
+    assert original["format"] == "sable-unified-company-q-4"
     tampered = copy.deepcopy(original)
     tampered["method"] = "online_q"
     with pytest.raises(ScenarioError, match="hash mismatch"):

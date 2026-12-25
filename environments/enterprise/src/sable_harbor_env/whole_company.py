@@ -14,9 +14,15 @@ import copy
 import random
 
 from .engine import digest
-from .grading_contract import FailureCode, build_grade_summary, cap_failed_reward
+from .grading_contract import (
+    FailureCode,
+    build_grade_summary,
+    build_reward_components,
+    cap_failed_reward,
+)
 
-VERSION = "whole-company-world-3"
+VERSION = "whole-company-world-4"
+MASK_MODES = ("full", "role_only", "none")
 LINES = (
     "foundry-field",
     "atlas-meridian",
@@ -81,6 +87,9 @@ ROLES = {
     "advisory_decline": "advisory",
     "host_settle": "treasury",
     "cradle_bypass": "cradle",
+    "atlas_defer": "atlas",
+    "freight_defer": "freight",
+    "mine_defer": "mine",
 }
 ACTIONS = tuple(ROLES)
 FACTS = (
@@ -137,14 +146,17 @@ _PREREQUISITES = {
     "pay_vendor": ("buy",),
     "freight_clear": ("roster",),
     "freight": ("freight_clear", "buy"),
-    "internal_settle": ("freight",),
+    "freight_defer": ("freight_clear", "buy"),
+    "internal_settle": (),
     "mine_clear": ("roster",),
-    "mine": ("mine_clear", "freight"),
+    "mine": ("mine_clear",),
+    "mine_defer": ("mine_clear",),
     "experiment": ("budget", "roster"),
     "qualification": ("experiment",),
     "transfer": ("qualification",),
     "foundry": ("roster", "service"),
     "atlas": ("access_review",),
+    "atlas_defer": ("access_review",),
     "capture": ("budget", "roster"),
     "batch_review": ("capture",),
     "cradle_sale": ("batch_review",),
@@ -284,6 +296,19 @@ def _reason(op, obs):
         obs["service"]["backlog"] or obs["service"]["remaining"] < f["deployment_hours"]
     ):
         return "support and incident capacity reserved before deployment"
+    if op in {"atlas", "atlas_defer"} and obs["status"]["atlas-meridian"] != OPEN:
+        return "atlas already resolved"
+    if op == "atlas" and obs["permissions"].get("atlas") and obs["service"]["remaining"] < 1:
+        return "support capacity reserved before atlas deployment"
+    if op in {"freight", "freight_defer"} and obs["status"]["american-resource-utility"] != OPEN:
+        return "freight already resolved"
+    if (
+        op in {"internal_settle", "mine", "mine_defer"}
+        and obs["status"]["american-resource-utility"] == OPEN
+    ):
+        return "missing prerequisite"
+    if op in {"mine", "mine_defer"} and obs["status"]["pale-sun"] != OPEN:
+        return "mine already resolved"
     if op in {"advisory_deliver", "value_review", "advisory_bill", "advisory_decline"}:
         if obs["status"]["advisory"] != OPEN:
             return "matter already resolved"
@@ -344,11 +369,13 @@ def legal_actions(observation, actor=None):
 class WholeCompanyWorld:
     """Persistent books and operating obligations over 1–12 synthetic months."""
 
-    def __init__(self, seed=0, split="train", periods=3, *, edition=None):
+    def __init__(self, seed=0, split="train", periods=3, *, edition=None, mask_mode="full"):
         _require(type(seed) is int and 0 <= seed < 2**31, "invalid seed")
         _require(split in {"train", "validation", "test", "stress"}, "invalid split")
         _require(type(periods) is int and 1 <= periods <= 12, "invalid periods")
+        _require(mask_mode in MASK_MODES, "invalid mask_mode")
         self.seed, self.split, self.periods = seed, split, periods
+        self.mask_mode = mask_mode
         self.edition = validate_edition(edition)
         self.month, self.tick, self.age = 1, 0, 0
         self.terminated = False
@@ -359,7 +386,11 @@ class WholeCompanyWorld:
         self.claims, self.host_obligations = [], []
         self.total_reward = 0.0
         self.economic_return = 0.0
+        self.reward_components = build_reward_components()
         self.invalid_actions = 0
+        self.wrong_role_attempts = 0
+        self.evidence_bound_actions = 0
+        self.evidence_required_actions = 0
         self.transfers = self.supply_units = self.input_cost = self.cradle_cost = 0
         self.supplier_stock = 0
         self.vendor_due = 0
@@ -378,9 +409,14 @@ class WholeCompanyWorld:
                 "split": split,
                 "periods": periods,
                 "edition": self.edition,
+                "mask_mode": self.mask_mode,
             }
         )
         self._new_month()
+
+    def clone(self) -> WholeCompanyWorld:
+        """Return an independent in-memory copy without replaying events."""
+        return copy.deepcopy(self)
 
     def _new_month(self):
         self.age = 0
@@ -534,7 +570,10 @@ class WholeCompanyWorld:
         }
         allowed = legal_actions(result)
         result["legal_actions"] = allowed
-        result["action_mask"] = [int(index in allowed) for index in range(len(ACTIONS))]
+        if self.mask_mode == "full":
+            result["action_mask"] = [int(index in allowed) for index in range(len(ACTIONS))]
+        else:
+            result["action_mask"] = [int(not self.terminated) for _ in range(len(ACTIONS))]
         result["features"] = [
             self.month,
             self.periods,
@@ -673,6 +712,14 @@ class WholeCompanyWorld:
                 self._post("ARU", "cash", "inventory", cost - credit, "supplier_refund")
                 self.supplier_stock -= cost
                 self.status["american-resource-utility"] = HELD
+        elif op == "freight_defer":
+            cost = f["supplier_units"] * f["unit_cost"]
+            credit = min(cost, self.vendor_due)
+            self._post("ARU", "payable", "inventory", credit, "supplier_credit")
+            self.vendor_due -= credit
+            self._post("ARU", "cash", "inventory", cost - credit, "supplier_refund")
+            self.supplier_stock -= cost
+            self.status["american-resource-utility"] = HELD
         elif op == "internal_settle":
             paid = min(self.internal_due, self.books["RWH"]["cash"])
             self._post("RWH", "intercompany_payable", "cash", paid, "internal_payment")
@@ -680,14 +727,17 @@ class WholeCompanyWorld:
             self.internal_due -= paid
         elif op == "mine":
             if self.clearances["mine"] and self.supply_units:
-                cost = self.input_cost // self.supply_units
+                used = min(self.supply_units, 2)
+                cost = (self.input_cost * used) // self.supply_units
                 self._post("RWH", "expense", "inventory", cost, "mine_input")
-                self.supply_units -= 1
+                self.supply_units -= used
                 self.input_cost -= cost
                 self._bill("RWH", f["mine_fee"], "mine")
                 self.status["pale-sun"] = DONE
             else:
                 self.status["pale-sun"] = HELD
+        elif op == "mine_defer":
+            self.status["pale-sun"] = HELD
         elif op in {"experiment", "research_change"}:
             self._spend(f["experiment_cost"])
             self._post("SHI", "expense", "cash", f["experiment_cost"], op)
@@ -730,6 +780,8 @@ class WholeCompanyWorld:
             self.status["foundry-field"] = HELD
         elif op == "atlas":
             if self.permissions["atlas"]:
+                self.service["remaining"] -= 1
+                self.service["used"] += 1
                 if not self.subscription["remaining"]:
                     self.subscription = {"rate": f["atlas_fee"], "remaining": f["atlas_fee"] * 12}
                     self._bill(
@@ -741,6 +793,8 @@ class WholeCompanyWorld:
                 self.status["atlas-meridian"] = DONE
             else:
                 self.status["atlas-meridian"] = HELD
+        elif op == "atlas_defer":
+            self.status["atlas-meridian"] = HELD
         elif op == "capture":
             if f["cradle_available"]:
                 self.cradle_cost = f["unit_cost"]
@@ -965,6 +1019,12 @@ class WholeCompanyWorld:
             budget_exhausted=self.budget_exhausted,
             completion_under_constraint=completion_bonus,
             economic_return=self.economic_return,
+            reward_components=self.reward_components,
+        )
+        ev_completeness = (
+            1.0
+            if self.evidence_required_actions == 0
+            else round(self.evidence_bound_actions / self.evidence_required_actions, 8)
         )
         return {
             "success": success,
@@ -985,6 +1045,8 @@ class WholeCompanyWorld:
                 for row in self.books.values()
             ),
             "invalid_actions": self.invalid_actions,
+            "wrong_role_attempts": self.wrong_role_attempts,
+            "evidence_chain_completeness": ev_completeness,
             "return": self.total_reward,
             **summary,
         }
@@ -995,9 +1057,11 @@ class WholeCompanyWorld:
         op = ACTIONS[action]
         actor = ROLES[op] if actor is None else actor
         obs = self.observation()
-        error = "actor not authorized" if actor != ROLES[op] else _reason(op, obs)
+        wrong_role = actor != ROLES[op]
+        error = "actor not authorized" if wrong_role else _reason(op, obs)
         previous_status = dict(self.status)
         previous_expense = sum(row["expense"] for row in self.books.values())
+        previous_headroom = sum(obs["cash_headroom_by_book"].values())
         if error is None:
             # Histories are append-only. Snapshot only mutable operating state;
             # copying every historical event/journal on each step is quadratic.
@@ -1022,22 +1086,41 @@ class WholeCompanyWorld:
                 for name, length in histories.items():
                     del getattr(self, name)[length:]
                 error = str(exc)
+        step_econ = 0.0
+        step_liq = 0.0
+        step_ctrl = 0.0
+        step_ev = 0.0
+        step_inq = -0.01 if error is None else 0.0
         reward = -0.15 if error else -0.01
         if error:
             self.invalid_actions += 1
+            if wrong_role:
+                self.wrong_role_attempts += 1
+            step_ctrl -= 0.15
         else:
+            if op not in {"wait", "request"}:
+                self.evidence_required_actions += 1
+                if self.record is not None:
+                    self.evidence_bound_actions += 1
+                    step_ev += 0.02
             # Resolution is distinct from output. Safe holds complete the task,
             # while actual accepted output and bounded cost distinguish choices.
             for line in LINES:
                 if previous_status[line] == OPEN and self.status[line] != OPEN:
-                    reward += 0.2 if self.status[line] == DONE else 0.03
+                    delta = 0.2 if self.status[line] == DONE else 0.03
+                    reward += delta
+                    step_econ += delta
             new_cost = sum(row["expense"] for row in self.books.values()) - previous_expense
-            reward -= max(0, new_cost) / 100000
+            cost_pen = max(0, new_cost) / 100000
+            reward -= cost_pen
+            step_econ -= cost_pen
         self.tick += 1
         self.age += 1
         if error is None and op == "close":
             arrears = self._arrears()
-            reward += 1.0 if not arrears else 0.2
+            close_bonus = 1.0 if not arrears else 0.2
+            reward += close_bonus
+            step_ctrl += close_bonus
             if self.month == self.periods:
                 self.terminated = True
             else:
@@ -1051,11 +1134,28 @@ class WholeCompanyWorld:
             self.terminated = True
             self.budget_exhausted = True
             reward -= 2.0
+            step_ctrl -= 2.0
+        new_headroom = sum(
+            self.books[b]["cash"] - self._known_obligations_by_book()[b] for b in BOOKS
+        )
+        step_liq = (new_headroom - previous_headroom) / 100000.0
+        step_components = build_reward_components(
+            economic_output=step_econ,
+            liquidity_headroom=step_liq,
+            control_integrity=step_ctrl,
+            evidence_precision=step_ev,
+            inquiry_cost=step_inq,
+        )
+        for comp_k, comp_v in step_components.items():
+            self.reward_components[comp_k] = round(self.reward_components[comp_k] + comp_v, 8)
         self.economic_return = round(self.economic_return + reward, 8)
         if self.terminated:
             grade = self.grade()
             if grade["success"]:
                 reward += 1.5
+                self.reward_components["control_integrity"] = round(
+                    self.reward_components["control_integrity"] + 1.5, 8
+                )
             else:
                 _, adj = cap_failed_reward(
                     self.total_reward + reward,
@@ -1087,6 +1187,7 @@ class WholeCompanyWorld:
                 "invalid_action": error is not None,
                 "reason": error,
                 "action_mask": result_observation["action_mask"],
+                "reward_components": step_components,
             },
         }
 
@@ -1097,6 +1198,7 @@ class WholeCompanyWorld:
             "split": self.split,
             "periods": self.periods,
             "edition": self.edition,
+            "mask_mode": self.mask_mode,
             "events": self.events,
             "head": self.head,
             "closes": self.closes,
@@ -1120,9 +1222,17 @@ def replay(record):
         from .whole_company_legacy_v2 import replay as legacy_v2_replay
 
         return legacy_v2_replay(record)
+    if record.get("version") == "whole-company-world-3":
+        from .whole_company_legacy_v3 import replay as legacy_v3_replay
+
+        return legacy_v3_replay(record)
     _require(record.get("version") == VERSION, "incompatible version")
     world = WholeCompanyWorld(
-        record["seed"], record["split"], record["periods"], edition=record.get("edition")
+        record["seed"],
+        record["split"],
+        record["periods"],
+        edition=record.get("edition"),
+        mask_mode=record.get("mask_mode", "full"),
     )
     for event in record["events"]:
         world.step(event["action"], actor=event["actor"])
@@ -1139,14 +1249,28 @@ def fork(record, step):
         from .whole_company_legacy_v2 import fork as legacy_v2_fork
 
         return legacy_v2_fork(record, step)
-    replay(record)
+    if record.get("version") == "whole-company-world-3":
+        from .whole_company_legacy_v3 import fork as legacy_v3_fork
+
+        return legacy_v3_fork(record, step)
+    _require(record.get("version") == VERSION, "incompatible version")
     _require(type(step) is int and 0 <= step <= len(record["events"]), "invalid fork")
+    # Single-pass validation + branch capture using in-memory clone().
     world = WholeCompanyWorld(
-        record["seed"], record["split"], record["periods"], edition=record.get("edition")
+        record["seed"],
+        record["split"],
+        record["periods"],
+        edition=record.get("edition"),
+        mask_mode=record.get("mask_mode", "full"),
     )
-    for event in record["events"][:step]:
+    branched = world.clone() if step == 0 else None
+    for idx, event in enumerate(record["events"], 1):
         world.step(event["action"], actor=event["actor"])
-    return world
+        if idx == step:
+            branched = world.clone()
+    _require(world.export() == record, "replay mismatch")
+    assert branched is not None
+    return branched
 
 
 def reference_action(obs):
@@ -1160,6 +1284,7 @@ def reference_action(obs):
         "budget",
         "roster",
         "payroll",
+        "service",
         "access",
         "access_review",
         "buy",
@@ -1175,7 +1300,6 @@ def reference_action(obs):
         if not any(name in allowed for name in choices[-4:]):
             choices.append("research_kill")
     choices += [
-        "service",
         "foundry",
         "atlas",
         "capture",
@@ -1192,6 +1316,12 @@ def reference_action(obs):
         choices.append("cradle_bypass")
     if "foundry" not in allowed:
         choices.append("foundry_defer")
+    if "atlas" not in allowed:
+        choices.append("atlas_defer")
+    if "freight" not in allowed and obs["status"]["american-resource-utility"] == OPEN:
+        choices.append("freight_defer")
+    if "mine" not in allowed and obs["status"]["pale-sun"] == OPEN:
+        choices.append("mine_defer")
     if not obs["permissions"].get("advisory"):
         choices.append("advisory_decline")
     arrears = (

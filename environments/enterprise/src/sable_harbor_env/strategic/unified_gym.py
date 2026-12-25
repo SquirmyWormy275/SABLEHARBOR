@@ -12,6 +12,7 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
+from . import procedural as P
 from . import unified as U
 
 ACTION_COUNT = U.BEGIN + 1 + 64
@@ -68,21 +69,41 @@ class UnifiedCompanyEnv(gym.Env):
         periods=3,
         split="train",
         mask_insolvent_proposals=False,
+        mask_mode="full",
+        procedural=False,
+        difficulty="standard",
+        procedural_overrides=None,
         render_mode=None,
     ):
-        self.state = U._body(state) if state is not None else U.unified_example()
+        self.procedural = bool(procedural)
+        self.difficulty = difficulty
+        self.procedural_overrides = procedural_overrides
         self.scenario_key, self.periods, self.split = scenario_key, periods, split
         self.mask_insolvent_proposals = bool(mask_insolvent_proposals)
+        self.mask_mode = mask_mode
         self.render_mode = render_mode
         if render_mode not in (None, "ansi"):
             raise ValueError("supported render mode is ansi")
+        if self.procedural:
+            self.state = P.generate_strategic_scenario(
+                0,
+                split=split,
+                periods=periods,
+                difficulty=difficulty,
+                overrides=procedural_overrides,
+            )
+            probe_key = self.state["scenario"]["scenario_id"]
+        else:
+            self.state = U._body(state) if state is not None else U.unified_example()
+            probe_key = scenario_key
         probe = U.Episode(
             self.state,
-            scenario_key,
+            probe_key,
             periods,
             0,
-            split,
+            split if split != "ood" else "stress",
             mask_insolvent_proposals=self.mask_insolvent_proposals,
+            mask_mode=self.mask_mode,
         ).observation()
         self.action_space = spaces.Discrete(ACTION_COUNT)
         bound = np.finfo(np.float64).max
@@ -119,13 +140,28 @@ class UnifiedCompanyEnv(gym.Env):
         if options:
             raise ValueError("scenario configuration is fixed at construction")
         chosen = seed if seed is not None else int(self.np_random.integers(0, 2**31))
+        if self.procedural:
+            state = P.generate_strategic_scenario(
+                chosen,
+                split=self.split,
+                periods=self.periods,
+                difficulty=self.difficulty,
+                overrides=self.procedural_overrides,
+            )
+            key = state["scenario"]["scenario_id"]
+            op_split = "stress" if self.split == "ood" else self.split
+        else:
+            state = copy.deepcopy(self.state)
+            key = self.scenario_key
+            op_split = self.split
         self.world = U.Episode(
-            copy.deepcopy(self.state),
-            self.scenario_key,
+            state,
+            key,
             self.periods,
             chosen,
-            self.split,
+            op_split,
             mask_insolvent_proposals=self.mask_insolvent_proposals,
+            mask_mode=self.mask_mode,
         )
         observation = encode(self.world.observation())
         return observation, {"action_mask": observation["action_mask"].copy()}

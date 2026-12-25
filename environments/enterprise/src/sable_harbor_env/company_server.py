@@ -60,8 +60,9 @@ def install_company_api(app, connect, manager, bearer, max_episodes):
         """)
     work = threading.Lock()
     agent_auth = Depends(bearer)
+    cache = getattr(app.state, "episode_cache", None)
 
-    def get(db, episode_id, token=None):
+    def get(db, episode_id, token=None, *, verify_replay=False):
         row = db.execute("SELECT * FROM company_episodes WHERE id=?", (episode_id,)).fetchone()
         import hmac
 
@@ -71,7 +72,15 @@ def install_company_api(app, connect, manager, bearer, max_episodes):
             and not hmac.compare_digest(row["token_hash"], digest(token))
         ):
             raise HTTPException(404, "company episode unavailable")
-        return replay_company(json.loads(row["record"])), row["role"]
+        record = json.loads(row["record"])
+        if cache is not None and not verify_replay:
+            cached = cache.get("v2", episode_id, record.get("head"))
+            if cached is not None:
+                return cached, row["role"]
+        world = replay_company(record)
+        if cache is not None:
+            cache.put("v2", episode_id, world.head, world)
+        return world, row["role"]
 
     @app.get("/v2/catalog", dependencies=[Depends(manager)])
     def catalog():
@@ -99,6 +108,8 @@ def install_company_api(app, connect, manager, bearer, max_episodes):
                 "INSERT INTO company_episodes VALUES (?,?,?,?)",
                 (episode_id, digest(token), body.role, json.dumps(world.export())),
             )
+            if cache is not None:
+                cache.put("v2", episode_id, world.head, world)
         return {
             "episode_id": episode_id,
             "agent_token": token,
@@ -135,22 +146,27 @@ def install_company_api(app, connect, manager, bearer, max_episodes):
             try:
                 result = world.step(body.action, role)
             except ValueError as exc:
+                if cache is not None:
+                    cache.invalidate("v2", episode_id)
                 raise HTTPException(409, str(exc)) from exc
             result["step"] = world.tick
+            exported = world.export()
             db.execute(
                 "UPDATE company_episodes SET record=? WHERE id=?",
-                (json.dumps(world.export()), episode_id),
+                (json.dumps(exported), episode_id),
             )
             db.execute(
                 "INSERT INTO company_requests VALUES (?,?,?,?)",
                 (episode_id, body.request_id, encoded, json.dumps(result)),
             )
+            if cache is not None:
+                cache.put("v2", episode_id, world.head, world)
         return result
 
     @app.get("/v2/manage/episodes/{episode_id}", dependencies=[Depends(manager)])
     def export(episode_id: str):
         with connect() as db:
-            world, _ = get(db, episode_id)
+            world, _ = get(db, episode_id, verify_replay=True)
         return world.export()
 
     @app.post("/v2/train", dependencies=[Depends(manager)])

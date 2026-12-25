@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..grading_contract import FailureCode, build_grade_summary
+from ..grading_contract import FailureCode, build_grade_summary, build_reward_components
 from .controls import get_control, mapping_for_finding
 from .evidence import EvidenceStore, evaluate_sample_adequacy
 from .injection import GroundTruthDeficiency, Severity
@@ -220,6 +220,21 @@ def grade_tpa_examination(
         + report_check["score"],
         8,
     )
+    reward_components = build_reward_components(
+        economic_output=(
+            float(operational_grade.get("economic_return", 0.0))
+            if operational_grade is not None
+            else 0.0
+        ),
+        liquidity_headroom=0.0,
+        control_integrity=(
+            (2.0 if opinion_correct else -2.0)
+            + (1.0 if workpaper_integrity else -1.0)
+            - 0.15 * invalid_actions
+        ),
+        evidence_precision=3.0 * f1 + 1.5 * severity_accuracy + sampling_adequacy_rate,
+        inquiry_cost=-0.01 * budget_used,
+    )
     summary = build_grade_summary(
         success=success,
         failure_codes=failure_codes,
@@ -228,6 +243,7 @@ def grade_tpa_examination(
         budget_exhausted=budget_exhausted,
         completion_under_constraint=completion_bonus,
         economic_return=economic_score,
+        reward_components=reward_components,
     )
 
     finding_citations = [
