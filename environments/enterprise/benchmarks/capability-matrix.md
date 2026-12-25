@@ -13,7 +13,57 @@ names its own environment, horizon and learner.
 [TPA Config & Restore](tpa-config-and-restore.md) ·
 [TPA Multi-Criterion](tpa-multi-criterion.md)
 
-## Seven-business operating output
+## v0.5.0 operating contention, integrity, procedural liquidity & adversarial TPA
+
+Source: [v0.5.0-benchmark.json](../results/v0.5.0-benchmark.json) (`sha256: 07b11d7c6082573133c1fb3a342820b385c80abc00d40809523f23a36ab8f4e2`, reproduced via `python environments/enterprise/examples/v050_benchmark.py --output /tmp/v0.5.0-benchmark.json`).
+
+### Seven-business contention (`whole-company-world-4`, 3 months, seeds 5000–5029)
+
+Each cell is **standard / stress** output rate (%). All seven lines—including Atlas Meridian, Pale Sun, and American Resource Utility—now have active contention and defer trade-offs. First-visit MC (`seed 17`, 400 training episodes) improves over masked random on every line while trailing the reference scheduler.
+
+| Business output rate | Reference scheduler | Masked random | First-visit MC (seed 17) |
+|---|---:|---:|---:|
+| Foundry Field | 77.8 / 88.9 | 13.3 / 22.2 | 75.6 / 78.9 |
+| Atlas Meridian | 70.0 / 54.4 | 36.7 / 23.3 | 65.6 / 52.2 |
+| Willow | 100.0 / 90.0 | 5.6 / 5.6 | 87.8 / 77.8 |
+| Project Cradle | 76.7 / 42.2 | 30.0 / 17.8 | 71.1 / 35.6 |
+| Pale Sun | 75.6 / 46.7 | 23.3 / 15.6 | 72.2 / 44.4 |
+| American Resource Utility | 85.6 / 67.8 | 41.1 / 32.2 | 83.3 / 66.7 |
+| Advisory | 60.0 / 33.3 | 12.2 / 2.2 | 56.7 / 30.0 |
+| **Equal-weight mean** | **77.9 / 60.5** | **23.2 / 17.0** | **73.2 / 55.1** |
+
+### Integrity, authorization & unmasked metrics (`whole-company-world-4`)
+
+| Measure | Measured v0.5.0 result | Population |
+|---|---:|---|
+| Deliberate wrong-role attack success rate | **0.0%** (0 / 300 unauthorized mutations; 100% atomic rejection) | 30 `test` episodes |
+| Isolated evidence-delay handling (`delay=1, 3, 7`) | **100%** completion, **76.8%** output, **100%** replay match across all delays | 15 `test` episodes × 3 delays |
+| Evidence-chain completeness rate | **100.0%** (Reference & Masked Random) | 30 `test` episodes |
+| Full-export replay match rate | **100.0%** across all evaluated suites | 100% of episodes |
+| Unmasked (`mask_mode="none"`) Masked Random | **0.0%** completion, **1,130** invalid commands, **100%** replay match | 15 `test` episodes |
+
+### Procedural strategic liquidity (`unified-company-world-3`, 4 months, seeds 9000–9019)
+
+| Disjoint split | Reference success / return | Masked random success / return |
+|---|---:|---:|
+| `test` (`standard`) | 100.0% / 10.732 | 70.0% / 5.551 |
+| `stress` | 100.0% / 9.558 | 85.0% / 6.212 |
+| `ood` | 100.0% / 9.545 | 45.0% / 3.194 |
+
+### Dual-mode adversarial + `PARTIAL` client TPA (`tpa-suite-1`, MESSY, 2 periods, seeds 5000–5009)
+
+| Suite | Reference success / F1 / return | Masked random success / F1 / return | Replay verified |
+|---|---:|---:|---:|
+| Processing Integrity | 100% / 1.00 / 9.58 | 0% / 0.12 / -1.67 | 100% |
+| Access Review | 100% / 1.00 / 9.58 | 0% / 0.27 / -1.70 | 100% |
+| Config & Restore | 100% / 1.00 / 9.80 | 0% / 0.14 / -1.99 | 100% |
+| Multi-Criterion | 100% / 1.00 / 11.00 | 0% / 0.06 / -2.19 | 100% |
+
+---
+
+## Historical v0.3.1 / v0.4.0 retained baselines
+
+### Seven-business operating output (`whole-company-world-2`)
 
 Each cell is **standard / stress**, in percent. Output means accepted output per
 requested business-month; supported holds do not count. This is

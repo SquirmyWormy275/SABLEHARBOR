@@ -1,12 +1,21 @@
 # Learned policies close the period and still lose on output and delayed cash
 
-**Sable Harbor public benchmarks, environment v0.3.1**
+**Sable Harbor public benchmarks, environment v0.5.0 (with retained v0.3.1 / v0.4.0 records)**
 
 Source-grounded synthetic enterprise simulator. Exact replay. Published results where completion is free and the interesting metrics are not.
 
 This note is the citable summary. Full cards, reproduction commands, and retained JSON live in the repository.
 
-## Three measured gaps
+## v0.5.0 measured benchmarks
+
+- **All 7 operating lines discriminate (`whole-company-world-4`, 30 std / 30 stress episodes):** Masked random drops to **23.2% / 17.0%** equal-weight output; 400-episode First-visit MC reaches **73.2% / 55.1%** (beating masked random on all 7 lines); Reference reaches **77.9% / 60.5%**.
+- **Previously unmeasured integrity & security metrics are now measured:** **0.0%** unauthorized mutations across 300 deliberate wrong-role attacks (**100%** atomic rejection), **100%** evidence-chain completeness, **100%** full-export replay match, and **0%** completion (**1,130** invalid actions) for unmasked (`mask_mode="none"`) masked random.
+- **Procedural strategic liquidity (`unified-company-world-3`, 20 disjoint seeds/split):** Reference completes **100%** across `test`, `stress`, and `ood`; masked random drops to **70% / 85% / 45%**.
+- **Dual-mode adversarial + `PARTIAL` client TPA (`tpa-suite-1`, MESSY):** Reference reaches **100% / 1.00 F1** across all 4 suites with **100%** replay match; masked random scores **0% / 0.06–0.27 F1**.
+
+Reproduce `v0.5.0`: `python environments/enterprise/examples/v050_benchmark.py --output /tmp/v0.5.0-benchmark.json` (retained JSON: `environments/enterprise/results/v0.5.0-benchmark.json`).
+
+## Three retained v0.3.1 gaps
 
 **1. Multi-business operating output** (`whole-company-world-2`, three months, seeds 5000–5029)
 
@@ -39,7 +48,7 @@ No composite score. Populations are small, public, and synthetic.
 
 ## Reproduce
 
-Public repository: https://github.com/SquirmyWormy275/SABLEHARBOR
+Public repository: https://github.com/akaper275/SABLEHARBOR
 
 Operating output and integrity (from repo root, Python 3.11+):
 

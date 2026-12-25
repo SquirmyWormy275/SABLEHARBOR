@@ -146,11 +146,12 @@ ALLOWED_LARGE_PUBLIC_ARTIFACTS = {
     # December 24 (GitHub username rename SquirmyWormy275 -> akaper275):
     # refreshed README.md, docs/wiki/*, and tools/wiki/README.md reader hashes;
     # all 1,761 reader files, institutional objects, relationships, and evidence rows unchanged.
-    # December 25 (v0.5.0 README quickstart scrub): refreshed README.md reader hash;
+    # December 25 (v0.5.0 README scrub + v0.5.0 benchmark cards): refreshed README.md,
+    # CITABLE_NOTE.md, RESULTS_TABLE.md, and capability-matrix.md reader hashes;
     # all 1,761 reader files, institutional objects, relationships, and evidence rows unchanged.
     Path("docs/internal/institutional_catalog.sqlite3"): (
-        16801792,
-        "ff524ea0b4cc1517b6070d025ea7c031752432aa400c784250bf2155fbecdd99",
+        16809984,
+        "1663c9ebadedb667e3f82bea6f5450b37da6c209cc2b18b521e7dda7e6f08181",
     ),
     # November 6 company-record edition: the delivery manifest grows past 10 MiB
     # with declared authored extensions (16,455 versions across twenty-three). The delivery

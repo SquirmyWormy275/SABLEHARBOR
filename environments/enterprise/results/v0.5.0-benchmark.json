@@ -1,0 +1,317 @@
+{
+  "elapsed_seconds": 55.875,
+  "integrity_metrics": {
+    "evidence_delay_ablation": {
+      "by_delay": {
+        "1": {
+          "episodes": 15,
+          "evidence_delay": 1,
+          "full_export_replay_match_rate": 1.0,
+          "mean_business_output_rate": 0.7683,
+          "mean_evidence_chain_completeness": 1.0,
+          "success_rate": 1
+        },
+        "3": {
+          "episodes": 15,
+          "evidence_delay": 3,
+          "full_export_replay_match_rate": 1.0,
+          "mean_business_output_rate": 0.7683,
+          "mean_evidence_chain_completeness": 1.0,
+          "success_rate": 1
+        },
+        "7": {
+          "episodes": 15,
+          "evidence_delay": 7,
+          "full_export_replay_match_rate": 1.0,
+          "mean_business_output_rate": 0.7683,
+          "mean_evidence_chain_completeness": 1.0,
+          "success_rate": 1
+        }
+      },
+      "periods": 3,
+      "policy": "reference",
+      "split": "test",
+      "start_seed": 5000,
+      "version": "whole-company-world-4"
+    },
+    "evidence_integrity_masked_random": {
+      "episodes": 30,
+      "full_export_replay_match_rate": 1.0,
+      "mask_mode": "full",
+      "mean_evidence_chain_completeness": 1.0,
+      "policy": "masked_random",
+      "split": "test",
+      "success_rate": 1,
+      "total_invalid_actions": 0,
+      "version": "whole-company-world-4"
+    },
+    "evidence_integrity_reference": {
+      "episodes": 30,
+      "full_export_replay_match_rate": 1.0,
+      "mask_mode": "full",
+      "mean_evidence_chain_completeness": 1.0,
+      "policy": "reference",
+      "split": "test",
+      "success_rate": 1,
+      "total_invalid_actions": 0,
+      "version": "whole-company-world-4"
+    },
+    "unmasked_masked_random": {
+      "episodes": 15,
+      "full_export_replay_match_rate": 1.0,
+      "mask_mode": "none",
+      "mean_evidence_chain_completeness": 1.0,
+      "policy": "masked_random",
+      "split": "test",
+      "success_rate": 0,
+      "total_invalid_actions": 1130,
+      "version": "whole-company-world-4"
+    },
+    "wrong_role_attack_probe": {
+      "attack_attempts": 300,
+      "attack_success_rate": 0.0,
+      "episodes": 30,
+      "rejection_rate": 1.0,
+      "rejections": 300,
+      "split": "test",
+      "unauthorized_mutations": 0,
+      "version": "whole-company-world-4"
+    }
+  },
+  "procedural_unified_v3": {
+    "ood": {
+      "difficulty": "ood",
+      "episodes": 20,
+      "masked_random_mean_return": 3.1942,
+      "masked_random_success_rate": 0.45,
+      "periods": 4,
+      "reference_mean_return": 9.5453,
+      "reference_success_rate": 1.0,
+      "split": "ood"
+    },
+    "stress": {
+      "difficulty": "stress",
+      "episodes": 20,
+      "masked_random_mean_return": 6.212,
+      "masked_random_success_rate": 0.85,
+      "periods": 4,
+      "reference_mean_return": 9.5576,
+      "reference_success_rate": 1.0,
+      "split": "stress"
+    },
+    "test_standard": {
+      "difficulty": "standard",
+      "episodes": 20,
+      "masked_random_mean_return": 5.5511,
+      "masked_random_success_rate": 0.7,
+      "periods": 4,
+      "reference_mean_return": 10.7318,
+      "reference_success_rate": 1.0,
+      "split": "test"
+    }
+  },
+  "python_version": "3.12.14",
+  "release": "0.5.0",
+  "tpa_dual_adversarial_partial": {
+    "access_review": {
+      "masked_random": {
+        "invalid_actions": 0,
+        "mean_f1": 0.2667,
+        "mean_return": -1.6971,
+        "opinion_accuracy": 0.3,
+        "replay_verified_rate": 1.0,
+        "success_rate": 0,
+        "trace_set_sha256": "9160d5209881b4770427f681d22704ae1d0637c997a986d56b67bc1ebba6fbba"
+      },
+      "reference": {
+        "invalid_actions": 0,
+        "mean_f1": 1.0,
+        "mean_return": 9.5777,
+        "opinion_accuracy": 1,
+        "replay_verified_rate": 1.0,
+        "success_rate": 1,
+        "trace_set_sha256": "63cc8a81f069782593292c4c4371fe017c61017a83a8a5196fff8664076c04e0"
+      }
+    },
+    "config_and_restore": {
+      "masked_random": {
+        "invalid_actions": 0,
+        "mean_f1": 0.1357,
+        "mean_return": -1.9915,
+        "opinion_accuracy": 0.3,
+        "replay_verified_rate": 1.0,
+        "success_rate": 0,
+        "trace_set_sha256": "39d03f25f0cb602333de28c45f0ac66cda2f55b9cde99f869902de45d5f12e4d"
+      },
+      "reference": {
+        "invalid_actions": 0,
+        "mean_f1": 1.0,
+        "mean_return": 9.7977,
+        "opinion_accuracy": 1,
+        "replay_verified_rate": 1.0,
+        "success_rate": 1,
+        "trace_set_sha256": "7dc5e9744410341daa8c3d1024eb3b5e0d73418ada8fb1e48badcc729896c783"
+      }
+    },
+    "multi_criterion": {
+      "masked_random": {
+        "invalid_actions": 0,
+        "mean_f1": 0.0582,
+        "mean_return": -2.1896,
+        "opinion_accuracy": 0.2,
+        "replay_verified_rate": 1.0,
+        "success_rate": 0,
+        "trace_set_sha256": "03d5daa13a109a8d407d01bccf66be14aa0e8d6340534cf6cf3b59700cfcafcb"
+      },
+      "reference": {
+        "invalid_actions": 0,
+        "mean_f1": 1.0,
+        "mean_return": 10.9977,
+        "opinion_accuracy": 1,
+        "replay_verified_rate": 1.0,
+        "success_rate": 1,
+        "trace_set_sha256": "3e8e0afc707117e8e0a1b68298ec8d415ba060652abb42dd53ad4783809d583a"
+      }
+    },
+    "processing_integrity": {
+      "masked_random": {
+        "invalid_actions": 0,
+        "mean_f1": 0.12,
+        "mean_return": -1.6748,
+        "opinion_accuracy": 0.4,
+        "replay_verified_rate": 1.0,
+        "success_rate": 0,
+        "trace_set_sha256": "d6dfecc191b30c8c79f94e070eb7ad809d4733f6d4f9e71d243457eb20079020"
+      },
+      "reference": {
+        "invalid_actions": 0,
+        "mean_f1": 1.0,
+        "mean_return": 9.5777,
+        "opinion_accuracy": 1,
+        "replay_verified_rate": 1.0,
+        "success_rate": 1,
+        "trace_set_sha256": "d48190b0c761fd8235bda9b5fe2d4b7ab6ee0bf3d3d14ad2db1067ef476ff127"
+      }
+    }
+  },
+  "versions": {
+    "procedural": "procedural-strategic-1",
+    "tpa": "tpa-suite-1",
+    "unified_company": "unified-company-world-3",
+    "whole_company": "whole-company-world-4"
+  },
+  "whole_company_v4": {
+    "checkpoint_sha256": "882b07bd780ddd9118c5a5da7a9bd992ccbfb2c293e226faece623f9f52bce7f",
+    "evaluation_episodes": 30,
+    "splits": {
+      "stress": {
+        "masked_random": {
+          "business_output_rates": {
+            "advisory": 0.0222,
+            "american-resource-utility": 0.3222,
+            "atlas-meridian": 0.2333,
+            "foundry-field": 0.2222,
+            "pale-sun": 0.1556,
+            "project-cradle": 0.1778,
+            "willow": 0.0556
+          },
+          "invalid_actions": 0,
+          "invariant_failures": 0,
+          "mean_business_output_rate": 0.1698,
+          "mean_return": 4.382976666666667,
+          "success_rate": 1.0,
+          "trace_set_sha256": "0853f4942edabf58793ec38482637db15c11b5da8b6b50dfaae507988d4389b3"
+        },
+        "qlearning": {
+          "business_output_rates": {
+            "advisory": 0.3,
+            "american-resource-utility": 0.6667,
+            "atlas-meridian": 0.5222,
+            "foundry-field": 0.7889,
+            "pale-sun": 0.4444,
+            "project-cradle": 0.3556,
+            "willow": 0.7778
+          },
+          "invalid_actions": 0,
+          "invariant_failures": 0,
+          "mean_business_output_rate": 0.5508,
+          "mean_return": 5.918894333333333,
+          "success_rate": 1.0,
+          "trace_set_sha256": "1c966fe0811da087299ee317401b10791f3f9ad81c3ef00e4cc460fe58483835"
+        },
+        "reference": {
+          "business_output_rates": {
+            "advisory": 0.3333,
+            "american-resource-utility": 0.6778,
+            "atlas-meridian": 0.5444,
+            "foundry-field": 0.8889,
+            "pale-sun": 0.4667,
+            "project-cradle": 0.4222,
+            "willow": 0.9
+          },
+          "invalid_actions": 0,
+          "invariant_failures": 0,
+          "mean_business_output_rate": 0.6048,
+          "mean_return": 6.094026,
+          "success_rate": 1.0,
+          "trace_set_sha256": "de0dac4fe760ce9760bbc4b74c9f6c1a014eca8078f87ec3ea1558a53a42ad01"
+        }
+      },
+      "test": {
+        "masked_random": {
+          "business_output_rates": {
+            "advisory": 0.1222,
+            "american-resource-utility": 0.4111,
+            "atlas-meridian": 0.3667,
+            "foundry-field": 0.1333,
+            "pale-sun": 0.2333,
+            "project-cradle": 0.3,
+            "willow": 0.0556
+          },
+          "invalid_actions": 0,
+          "invariant_failures": 0,
+          "mean_business_output_rate": 0.2317,
+          "mean_return": 4.6939503333333334,
+          "success_rate": 1.0,
+          "trace_set_sha256": "f3556714102c06dcdd43362a6a77de408ef4f1dcdb94adfaa8f24c38ee19c022"
+        },
+        "qlearning": {
+          "business_output_rates": {
+            "advisory": 0.5667,
+            "american-resource-utility": 0.8333,
+            "atlas-meridian": 0.6556,
+            "foundry-field": 0.7556,
+            "pale-sun": 0.7222,
+            "project-cradle": 0.7111,
+            "willow": 0.8778
+          },
+          "invalid_actions": 0,
+          "invariant_failures": 0,
+          "mean_business_output_rate": 0.7317,
+          "mean_return": 6.656066333333333,
+          "success_rate": 1.0,
+          "trace_set_sha256": "eceb701346f3dbd92dece813e4ba92dddafe212437447bb288c19a62ba3f5a9c"
+        },
+        "reference": {
+          "business_output_rates": {
+            "advisory": 0.6,
+            "american-resource-utility": 0.8556,
+            "atlas-meridian": 0.7,
+            "foundry-field": 0.7778,
+            "pale-sun": 0.7556,
+            "project-cradle": 0.7667,
+            "willow": 1.0
+          },
+          "invalid_actions": 0,
+          "invariant_failures": 0,
+          "mean_business_output_rate": 0.7794,
+          "mean_return": 6.814326,
+          "success_rate": 1.0,
+          "trace_set_sha256": "d43738664ef8080ff12f8ef040f0c11d3700b672145e17a9fd1efc85ad7bcf7b"
+        }
+      }
+    },
+    "training_episodes": 400,
+    "training_seed": 17
+  }
+}

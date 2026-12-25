@@ -1,12 +1,26 @@
-# Sable Harbor — public constraint results (v0.3.1 operational / v0.4.0 TPA)
+# Sable Harbor — public constraint results (v0.5.0 + retained v0.3.1 / v0.4.0)
 
 Standalone table. No composite score. All numbers from retained public JSON.
 
-**Repository:** https://github.com/SquirmyWormy275/SABLEHARBOR
+**Repository:** https://github.com/akaper275/SABLEHARBOR
 
 **Cards:** `environments/enterprise/benchmarks/`
 
-## Operating output (`whole-company-world-2`, 3 months, seeds 5000–5029, 400-episode Q)
+## v0.5.0 headline results (`v0.5.0-benchmark.json`)
+
+| Suite | Environment | Reference | Masked random | Learned (400-ep MC) | Replay verified |
+|---|---|---|---|---|---|
+| 7-line contention (std / stress output) | `whole-company-world-4` | 77.9% / 60.5% | 23.2% / 17.0% | 73.2% / 55.1% | 100% |
+| Wrong-role attack probe (300 attacks) | `whole-company-world-4` | 0.0% unauthorized mutations (100% rejected) | — | — | 100% |
+| Unmasked evaluation (`mask_mode="none"`) | `whole-company-world-4` | — | 0% success (1,130 invalid) | — | 100% |
+| Procedural liquidity (`test` / `stress` / `ood`) | `unified-company-world-3` | 100% / 100% / 100% | 70% / 85% / 45% | — | 100% |
+| Dual adversarial + `PARTIAL` TPA (4 suites, MESSY) | `tpa-suite-1` | 100% / 1.00 F1 | 0% / 0.06–0.27 F1 | — | 100% |
+
+Reproduce `v0.5.0`: `python environments/enterprise/examples/v050_benchmark.py --output /tmp/v0.5.0-benchmark.json`
+
+---
+
+## Retained operating output (`whole-company-world-2`, 3 months, seeds 5000–5029, 400-episode Q)
 
 | Policy | Output std | Output stress | Cradle std | Cradle stress | Completion |
 |--------|------------|---------------|------------|---------------|------------|
@@ -67,6 +81,6 @@ python environments/enterprise/examples/tpa_benchmark.py \
   --output /tmp/tpa-benchmark-v1.json
 ```
 
-Retained files: [whole-company-v2.json](../results/whole-company-v2.json), [unified-policy-v2.json](../results/unified-policy-v2.json), [tpa-benchmark-v1.json](../results/tpa-benchmark-v1.json).
+Retained files: [v0.5.0-benchmark.json](../results/v0.5.0-benchmark.json), [whole-company-v2.json](../results/whole-company-v2.json), [unified-policy-v2.json](../results/unified-policy-v2.json), [tpa-benchmark-v1.json](../results/tpa-benchmark-v1.json).
 
 Small public synthetic populations. Not a live ERP. Not real-company transfer. Not an overall score.
